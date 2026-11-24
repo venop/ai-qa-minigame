@@ -193,6 +193,10 @@ TC-ENH-010,GD-ENH-04,+0 실패 시 유지,정상,P1,reset → give {gold:9998999
 TC-ENH-011,GD-ENH-04,+6 실패 시 유지,경계값,P1,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=6이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급)",1. +6 아이템 POST /api/enhance를 result.success=false가 나올 때까지 반복(성공해 +7이 되면 다시 +6 아이템 준비),"실패 응답에서 result.level=6, state level=6",API,Y,Y,
 TC-ENH-012,GD-ENH-04,+7 실패 시 하락,경계값,P1,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=7이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급)",1. +7 아이템 POST /api/enhance를 result.success=false가 나올 때까지 반복,"실패 응답에서 result.level=6, state level=6",API,Y,Y,
 TC-ENH-013,GD-ENH-04,+9 실패 시 하락,경계값,P2,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=9이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급)",1. +9 아이템 POST /api/enhance를 result.success=false가 나올 때까지 반복,"실패 응답에서 result.level=8, state level=8",API,Y,N,
+TC-ENH-014,"GD-ENH-01, D-01",+10 강화 시 골드 0이어도 MAX_LEVEL 우선,예외,P1,"reset → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → level=10이 될 때까지 POST /api/enhance 반복. 매 강화 전 gold < 비용이면 give {gold: 비용 - gold}로 모자란 만큼만 지급 (+10까지 비용 합이 10,000을 넘으므로 마지막 강화 뒤 gold=0) → GET /api/state로 gold=0, level=10 확인","1. GET /api/state (전)
+2. +10 아이템 POST /api/enhance
+3. GET /api/state (후)","2: HTTP 400 {error:""MAX_LEVEL""} (INSUFFICIENT_GOLD가 아님)
+3: 행동 전후 GET /api/state 완전 일치 (gold=0, gems, pity, inventory 각 항목의 id·grade·level과 개수, level=10 유지)",API,Y,Y,D-01: 아이템 상태(MAX_LEVEL)가 재화(INSUFFICIENT_GOLD)보다 먼저
 TC-API-001,GD-API-01,state 형식,정상,P1,reset → POST /api/gacha {count:10},1. GET /api/state,"HTTP 200, JSON 키 gold·gems·pity(정수), inventory 배열
 inventory 각 항목 키 id·grade·level, grade ∈ {S,A,B,C}, level 0~10 정수",API,Y,Y,
 TC-API-002,GD-API-01,빈 상태,경계값,P2,reset,1. GET /api/state,"inventory = [], pity=0",API,Y,N,
@@ -254,7 +258,7 @@ TC-GM-014,"GD-GM-04, D-06",정수 아닌 값,예외,P3,reset → set-pity {count
 TC-GM-015,GD-GM-05,GM 켜짐,정상,P1,GM_ENABLED=true로 서버 실행,"1. reset, give, seed, set-pity 각각 호출",모두 HTTP 200,API,Y,Y,
 TC-GM-016,GD-GM-05,GM 꺼짐 시 404,예외,P1,GM_ENABLED 없이(또는 false로) 서버 재시작 — QA가 직접 수행,"1. POST /api/gm/reset, /api/gm/give {gold:1000}, /api/gm/seed {seed:1}, /api/gm/set-pity {count:79}
 2. GET /api/state","1: 4개 모두 HTTP 404
-2: 재화·pity 변화 없음 (give·set-pity가 반영되지 않음)",API,N,Y,"서버 재시작 필요 → 자동 스위트에서 제외, 수동 실행"
+2: 재화·pity 변화 없음 (give·set-pity가 반영되지 않음)",API,N,N,"서버 재시작 필요 → 현재 자동 스위트에서 제외, 수동 실행. 7.5단계 CI에서 GM 없는 서버를 따로 띄워서 자동화할 예정"
 TC-GM-017,"GD-GM-05, D-07",GM 꺼짐 시 일반 API,경계값,P2,GD-GM-05 꺼짐 상태 서버,"1. GET /api/state, POST /api/gacha {count:1}","일반 API는 HTTP 200으로 정상 동작 (state 조회, 뽑기 차감액 = 100)",API,N,N,D-07로 확정. 서버 재시작 필요
 TC-GM-018,"GD-GM-05, D-07",true 외 값,경계값,P3,"GM_ENABLED=TRUE, 1, yes 로 각각 서버 재시작",1. POST /api/gm/reset,"모두 HTTP 404 (소문자 ""true""일 때만 동작)",API,N,N,D-07로 확정. 서버 재시작 필요 → 수동
 TC-UI-001,GD-UI-01,상단 표시,정상,P1,reset → set-pity {count:30} → 브라우저 접속,"1. 상단 골드·젬·남은 횟수 읽기
