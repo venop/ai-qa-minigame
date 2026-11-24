@@ -70,6 +70,21 @@ TC-CUR-030,GD-CUR-05,골드 한도 직전 동시 판매,동시성,P2,"reset → 
 TC-CUR-031,GD-CUR-05,동시 요청 중 실패 요청 섞임,예외,P2,reset → set-pity {count:20},"1. POST /api/gacha {count:5}(잘못된 값), {count:1}, {count:5} 3건 동시
 2. GET /api/state","{count:5} 2건 HTTP 400 {error:""INVALID_COUNT""}, {count:1} 1건 HTTP 200
 최종 gems=2900 (차감액 = 100 한 번), 인벤 1칸, pity는 결과가 S면 0 아니면 21",API,Y,N,
+TC-CUR-032,GD-CUR-05,같은 아이템 판매·강화 동시 요청,동시성,P1,"reset → POST /api/gacha {count:1}(+0 아이템, 등급의 판매가 P 기록) → GET /api/state로 시작 골드 G0(=10,000) 기록","1. 같은 itemId로 POST /api/sell, POST /api/enhance를 Promise.all로 동시에 보냄
+2. GET /api/state
+3. 같은 itemId로 POST /api/enhance 한 번 더
+4. 사전조건부터 20회 반복 (처리 순서가 양쪽 모두 나오도록)","1: 판매는 HTTP 200(result.gold=P). 강화는 HTTP 200(판매보다 먼저 처리) 또는 HTTP 400 {error:""ITEM_NOT_FOUND""}(판매 뒤 처리) 중 하나
+2: 최종 gold = G0 - (강화가 200이면 1,000, 아니면 0) + P, inventory에 그 itemId 없음, 인벤 0칸
+3: HTTP 400 {error:""ITEM_NOT_FOUND""} (아이템이 다시 생기지 않음)
+4: 20회 모두 위 조건 만족",API,Y,Y,강화가 먼저여도 판매가는 단계와 무관(GD-INV-04)이라 P 그대로. 20회 중 처리 순서별 횟수를 annotations에 기록
+TC-CUR-033,"GD-CUR-01, GD-GACHA-01, GD-ENH-02, GD-INV-03",긴 플레이 재화 정합성,정상,P2,reset → seed {seed:12345} (give 사용 안 함),"1. 테스트 코드에 고정한 행동 목록(뽑기 1회·10연, 강화, 판매 섞어 60회 이상, 젬 3,000 안에서 뽑기 2,800 이상 사용)을 차례로 실행
+2. 매 응답에서 성공(200)한 행동만 장부에 기록: 판매 수익 = result.gold 합, 뽑기 비용 = 1회 100·10연 900 합, 강화 비용 = 1,000 × (강화 전 level + 1) 합. 에러(400) 응답은 비용 0
+3. GET /api/state","state.gold = 10,000 + 판매 수익 - 강화 비용
+state.gems = 3,000 - 뽑기 비용
+state.inventory 개수 = 뽑은 아이템 수 - 판매한 아이템 수
+매 응답의 state도 그 시점까지의 장부와 일치",API,Y,N,중간에 INSUFFICIENT_GOLD 등 에러가 나도 장부에서 비용 0으로 처리하고 계속. 어긋난 첫 행동 번호를 리포트
+TC-CUR-034,"GD-CUR-01, D-13",서버 재시작 시 시작 상태로 초기화,정상,P3,"reset → give {gold:5000, gems:5000} → POST /api/gacha {count:10} → 아이템 1개 POST /api/enhance → set-pity {count:50} → GET /api/state로 시작 상태와 다른지 확인","1. 서버 프로세스 종료 후 같은 설정(GM_ENABLED=true)으로 다시 실행 — QA가 직접 수행
+2. reset을 부르지 않고 GET /api/state","gold=10000, gems=3000, pity=0, inventory=[] (재시작 전 변경이 남지 않음)",API,N,N,"서버 재시작 필요 → 수동. ""시작 전 reset"" 규칙의 예외: 재시작 뒤에는 reset 없이 확인해야 의미가 있음"
 TC-GACHA-001,GD-GACHA-01,1회 뽑기 비용,정상,P1,reset,"1. GET /api/state (전)
 2. POST /api/gacha {count:1}
 3. GET /api/state (후)","HTTP 200, 차감액 = 100 (gems 3000→2900), result.items 1개, 인벤 +1, gold 변화 없음",API,Y,Y,
@@ -81,29 +96,29 @@ TC-GACHA-004,GD-GACHA-01,10연 젬 899,경계값,P1,"reset → POST /api/gacha {
 TC-GACHA-005,"GD-GACHA-01, D-08",뽑기 버튼 비용 표시 반영,UI,P2,reset → 브라우저 접속,"1. 뽑기 화면에서 1회 버튼 클릭 → 상단 젬 읽기
 2. 10연 버튼 클릭 → 상단 젬 읽기","1: 상단 젬 ""2,900""
 2: 상단 젬 ""2,000""",UI,Y,N,D-08
-TC-GACHA-006,GD-GACHA-02,등급 기본 확률,정상,P2,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
+TC-GACHA-006,GD-GACHA-02,등급 기본 확률,정상,P1,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
 반복 단위: reset → give {gems:1500} (젬 4,500)","1. 반복 단위마다 [set-pity {count:0} → POST /api/gacha {count:10}] ×5 (인벤 50칸)
 2. 각 10연의 1~9번째 자리만 표본으로 수집 (10번째는 보장 교체 대상이라 제외, 매 10연 전 pity 0이라 천장 미발동)
 3. 2,223단위 반복 → 10연 11,115회, 표본 100,035개","카이제곱 적합도(S 1%, A 9%, B 30%, C 60%) p ≥ 0.01
-참고 3σ 범위(N=10만): S 0.91~1.09%, A 8.73~9.27%, B 29.57~30.43%, C 59.54~60.46%",통계,Y,N,"@stats, 장시간 실행. 요청 약 2.7만 건"
+참고 3σ 범위(N=10만): S 0.91~1.09%, A 8.73~9.27%, B 29.57~30.43%, C 59.54~60.46%",통계,Y,N,"@stats, 장시간 실행. 요청 약 2.7만 건. P1: 확률형 아이템 확률 표기는 법적 의무 영역. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림"
 TC-GACHA-007,GD-GACHA-02,확률 안내 화면 문구,UI,P2,reset → 브라우저 접속,1. 확률 안내 화면 열기,"화면에 S 1%, A 9%, B 30%, C 60% 표시
 문구 ""80회 천장 포함 시 실제 S 획득 확률 약 1.8%"" 표시",UI,Y,N,
-TC-GACHA-008,GD-GACHA-02,천장 포함 실제 S 확률,경계값,P3,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
+TC-GACHA-008,GD-GACHA-02,천장 포함 실제 S 확률,경계값,P1,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
 reset → give {gems:996999} (pity 조작 없음)","1. POST /api/gacha {count:1} 반복, 인벤 50칸이 되면 전부 sell 후 계속 (젬 부족 시 give 재지급, reset 금지: pity 유지)
 2. 총 20,000회 S 비율과 S 사이 간격 집계","S 비율 1.6~2.0% (이론값 1.81% = 1 / Σ0.99^k, k=0~79)
-S 사이 간격 최대값 ≤ 80",통계,Y,N,판매 골드 누적은 약 800만으로 GOLD_CAP에 닿지 않음. @stats
+S 사이 간격 최대값 ≤ 80",통계,Y,N,판매 골드 누적은 약 800만으로 GOLD_CAP에 닿지 않음. @stats. P1: 확률형 아이템 확률 표기는 법적 의무 영역. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림
 TC-GACHA-009,GD-GACHA-03,10연 A 이상 보장,정상,P1,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
 반복 단위: reset → set-pity {count:0} (천장 미개입)","1. 반복 단위마다 POST /api/gacha {count:10} 3회 (각 회 전 set-pity {count:0})
-2. 334단위 반복 → 10연 1,002회 집계",모든 10연에서 grade A 또는 S가 1개 이상 (위반 0건),통계,Y,N,@stats
+2. 334단위 반복 → 10연 1,002회 집계",모든 10연에서 grade A 또는 S가 1개 이상 (위반 0건),통계,Y,N,@stats. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림
 TC-GACHA-010,GD-GACHA-03,보장 교체 위치는 10번째,경계값,P2,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
 TC-GACHA-009와 같은 데이터 사용","1. 10연 1,002회의 자리별 A 이상 비율 집계","1~9번째 자리 A 이상 비율 각 약 10% (3σ 7.2~12.8%)
 10번째 자리 A 이상 비율 약 44.9% (= 10% + 0.9^10)
-10번째 자리 S 비율 약 1% (교체는 A로만)",통계,Y,N,@stats
+10번째 자리 S 비율 약 1% (교체는 A로만)",통계,Y,N,@stats. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림
 TC-GACHA-011,GD-GACHA-03,천장 S가 10번째면 그대로 S,경계값,P1,reset → set-pity {count:70},1. POST /api/gacha {count:10},"HTTP 200, result.items[9].grade=""S"" (A로 바뀌지 않음)",API,Y,Y,
 TC-GACHA-012,GD-GACHA-03,천장 S 포함 10연은 교체 없음,예외,P2,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
 반복 단위: reset → set-pity {count:79}","1. 반복 단위마다 POST /api/gacha {count:10} 1회
 2. 1,000단위 반복, 10번째 자리 등급 집계","모든 회차 result.items[0].grade=""S""
-10번째 자리 A 이상 비율 약 10% (3σ 7.2~12.8%, 보장 교체가 일어나면 44.9% 근처가 됨)",통계,Y,N,@stats
+10번째 자리 A 이상 비율 약 10% (3σ 7.2~12.8%, 보장 교체가 일어나면 44.9% 근처가 됨)",통계,Y,N,@stats. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림
 TC-GACHA-013,GD-GACHA-04,천장 80회째 S 확정,정상,P1,reset → set-pity {count:79},"1. POST /api/gacha {count:1}
 2. GET /api/state","HTTP 200, result.items[0].grade=""S"", state.pity=0",API,Y,Y,
 TC-GACHA-014,GD-GACHA-04,10연도 1회씩 셈,정상,P1,reset → seed {seed:12345},"1. POST /api/gacha {count:10}
@@ -112,7 +127,7 @@ TC-GACHA-015,GD-GACHA-04,79→80 전환,경계값,P1,reset → set-pity {count:7
 2. POST /api/gacha {count:1} (응답 B)","A가 S가 아니면 A.state.pity=79 이고 B.result.items[0].grade=""S"", B.state.pity=0
 A가 S면 A.state.pity=0, B.state.pity는 B가 S면 0 아니면 1",API,Y,Y,
 TC-GACHA-016,GD-GACHA-04,10연 마지막 자리에서 천장,경계값,P1,reset → set-pity {count:70},"1. POST /api/gacha {count:10}
-2. GET /api/state","result.items[9].grade=""S"", state.pity=0",API,Y,Y,
+2. GET /api/state","result.items[9].grade=""S"", state.pity=0",API,Y,N,TC-GACHA-011와 같은 검증
 TC-GACHA-017,GD-GACHA-04,10연 도중 천장 후 다시 셈,경계값,P1,reset → set-pity {count:75} → seed {seed:12345},"1. POST /api/gacha {count:10}
 2. GET /api/state","result.items[4].grade=""S""
 state.pity = 10 - (마지막 S의 위치), 6~10번째에 S가 없으면 5",API,Y,Y,
@@ -135,6 +150,11 @@ TC-GACHA-024,GD-GACHA-06,화면 결과 = 서버 응답,정상,P2,reset → seed 
 TC-GACHA-025,"GD-GACHA-06, D-03",클라이언트 값으로 결과 조작 불가,예외,P2,reset → seed {seed:12345},"1. POST /api/gacha {count:1} → 등급 X 기록
 2. reset → seed {seed:12345}
 3. POST /api/gacha {count:1, grade:""S"", pity:79, items:[{grade:""S""}]}","4: HTTP 200, 등급 = X (정의되지 않은 필드 무시), pity는 서버 값 기준(사전조건 0 → 결과가 S가 아니면 1)",API,Y,N,D-03로 확정
+TC-GACHA-026,GD-GACHA-02,1회 뽑기 경로 등급 기본 확률,정상,P1,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
+반복 단위: reset → give {gems:2000} (젬 5,000, pity 0)","1. 반복 단위마다 POST /api/gacha {count:1} 50회 (인벤 50칸). reset으로 pity가 0에서 시작해 최대 49 → 천장 미발동, 10연 보장 미개입
+2. 2,000단위 반복 → 1회 뽑기 표본 100,000개 등급 집계","카이제곱 적합도(S 1%, A 9%, B 30%, C 60%, 자유도 3) p ≥ 0.01
+참고 3σ 범위(N=10만): S 0.91~1.09%, A 8.73~9.27%, B 29.57~30.43%, C 59.54~60.46%
+참고: TC-GACHA-006(10연 1~9번째 자리) 분포와 2표본 카이제곱 p ≥ 0.01 (1회·10연 경로 차이 없음)",통계,Y,N,"@stats, 장시간 실행. 요청 약 10.4만 건. 1회와 10연이 다른 경로로 구현됐을 가능성 대비. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림"
 TC-INV-001,GD-INV-01,아이템 1개당 1칸,정상,P1,reset,"1. POST /api/gacha {count:10}
 2. GET /api/state","inventory 길이 10, id 10개 모두 서로 다름, 각 level=0, grade ∈ {S,A,B,C}",API,Y,Y,
 TC-INV-002,GD-INV-01,50칸 가득,경계값,P1,"reset → give {gems:2000} → POST /api/gacha {count:10} ×5 (인벤 50칸, 젬 500)","1. GET /api/state
@@ -184,11 +204,11 @@ TC-ENH-006,GD-ENH-02,실패해도 비용 차감,경계값,P1,"reset → give {go
 2. 실패 회차의 전후 gold 비교","실패 응답(result.success=false)에서도 차감액 = 10,000",API,Y,Y,
 TC-ENH-007,GD-ENH-03,성공 확률 +0~+3,정상,P2,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
 reset → give {gold:99989999} (골드 부족 시 give 재지급)","1. 여러 아이템을 반복 강화하며 (강화 전 level, result.success) 기록
-2. 단계별 시도 1,000회 이상 모일 때까지","단계별 성공률이 기대값의 3σ 이내: +0 95% (93.0~97.0%), +1 90% (87.2~92.8%), +2 85% (81.6~88.4%), +3 75% (70.9~79.1%)",통계,Y,N,"@stats, 3σ = 3×√(p(1-p)/1000)"
+2. 단계별 시도 1,000회 이상 모일 때까지","단계별 성공률이 기대값의 3σ 이내: +0 95% (93.0~97.0%), +1 90% (87.2~92.8%), +2 85% (81.6~88.4%), +3 75% (70.9~79.1%)",통계,Y,N,"@stats, 3σ = 3×√(p(1-p)/1000). 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림"
 TC-ENH-008,GD-ENH-03,성공 확률 +4~+6,정상,P2,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
-TC-ENH-007과 같은 데이터","1. +4~+6 시도 각 1,000회 이상 집계","+4 65% (60.5~69.5%), +5 55% (50.3~59.7%), +6 45% (40.3~49.7%)",통계,Y,N,@stats
+TC-ENH-007과 같은 데이터","1. +4~+6 시도 각 1,000회 이상 집계","+4 65% (60.5~69.5%), +5 55% (50.3~59.7%), +6 45% (40.3~49.7%)",통계,Y,N,@stats. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림
 TC-ENH-009,GD-ENH-03,성공 확률 +7~+9,경계값,P2,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
-TC-ENH-007과 같은 데이터","1. +7~+9 시도 각 1,000회 이상 집계","+7 35% (30.5~39.5%), +8 25% (20.9~29.1%), +9 15% (11.6~18.4%)",통계,Y,N,"@stats, 고단계 표본 확보에 시간 많이 듦"
+TC-ENH-007과 같은 방식으로 수집하되 +7~+9 표본이 각 5,000회가 될 때까지 계속 (골드 부족 시 give 재지급)","1. +7~+9 시도 각 5,000회 이상 집계 (강화 전 level, result.success)","단계별 성공률이 3σ 이내(N=5,000): +7 35% (32.98~37.02%), +8 25% (23.16~26.84%), +9 15% (13.49~16.51%)",통계,Y,N,"@stats, 3σ = 3×√(p(1-p)/5000). 고단계 표본 확보에 시간 많이 듦(시도 약 1.5만 회 + 재도달 강화). 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림"
 TC-ENH-010,GD-ENH-04,+0 실패 시 유지,정상,P1,reset → give {gold:99989999} → seed {seed:12345} → POST /api/gacha {count:1}(+0 아이템),"1. +0 아이템 POST /api/enhance, 성공하면 새 아이템을 뽑아 result.success=false가 나올 때까지 반복","실패 응답에서 result.level=0, state level=0",API,Y,Y,
 TC-ENH-011,GD-ENH-04,+6 실패 시 유지,경계값,P1,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=6이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급)",1. +6 아이템 POST /api/enhance를 result.success=false가 나올 때까지 반복(성공해 +7이 되면 다시 +6 아이템 준비),"실패 응답에서 result.level=6, state level=6",API,Y,Y,
 TC-ENH-012,GD-ENH-04,+7 실패 시 하락,경계값,P1,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=7이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급)",1. +7 아이템 POST /api/enhance를 result.success=false가 나올 때까지 반복,"실패 응답에서 result.level=6, state level=6",API,Y,Y,
@@ -223,11 +243,11 @@ TC-API-015,GD-API-05,강화 성공 응답 형식,정상,P1,reset → POST /api/g
 2. 바로 GET /api/state","HTTP 200, result.success는 boolean, result.level = state의 해당 아이템 level, 응답 state = GET /api/state",API,Y,Y,
 TC-API-016,GD-API-05,판매 성공 응답 형식,정상,P1,reset → POST /api/gacha {count:1},"1. POST /api/sell
 2. 바로 GET /api/state","HTTP 200, result.gold = 등급 판매가, 응답 state = GET /api/state",API,Y,Y,
-TC-API-017,GD-API-05,뽑은 순서,경계값,P2,reset → set-pity {count:75},1. POST /api/gacha {count:10},"result.items[4].grade=""S"" (천장 자리가 뽑은 순서 5번째에 놓임), items 10개 id 중복 없음",API,Y,N,
+TC-API-017,GD-API-05,뽑은 순서,경계값,P2,reset → set-pity {count:75},1. POST /api/gacha {count:10},"result.items[4].grade=""S"" (천장 자리가 뽑은 순서 5번째에 놓임), items 10개 id 중복 없음",API,Y,N,TC-GACHA-017와 같은 검증
 TC-GM-001,GD-GM-01,초기화,정상,P1,"reset → give {gold:5000, gems:5000} → POST /api/gacha {count:10} → set-pity {count:50}","1. reset
 2. GET /api/state","reset HTTP 200, gold=10000, gems=3000, pity=0, inventory=[]",API,Y,Y,
 TC-GM-002,GD-GM-01,reset 시 시드 해제,경계값,P1,reset,"1. seed {seed:12345} → POST /api/gacha {count:10} → 등급 순서 X 기록
-2. reset → POST /api/gacha {count:10} 을 5번 반복(매번 reset, 시드 없음)",5번 중 1번 이상 등급 순서가 X와 다름 (5번 모두 같을 확률은 사실상 0),통계,Y,N,
+2. reset → POST /api/gacha {count:10} 을 5번 반복(매번 reset, 시드 없음)",5번 중 1번 이상 등급 순서가 X와 다름 (5번 모두 같을 확률은 사실상 0),통계,Y,N,판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림
 TC-GM-003,GD-GM-02,재화 지급,정상,P1,reset,"1. give {gold:500, gems:200}
 2. GET /api/state","HTTP 200, gold=10500, gems=3200",API,Y,Y,
 TC-GM-004,GD-GM-02,최대치 초과 지급,경계값,P1,"reset → give {gold:99989000}(골드 99,999,000)","1. give {gold:5000, gems:2000000}
@@ -289,3 +309,18 @@ TC-UI-018,"GD-UI-02, D-12",1회 뽑기 버튼 연타,동시성,P1,reset → 브�
 2: 1회 버튼 disabled
 3: 1회 버튼 다시 enabled, 상단 젬 ""2,900""
 4: gems=2900 (차감액 = 100 한 번), 인벤 1칸",UI,Y,Y,"D-12. 요청 수는 page.on(""request"")로 집계"
+TC-UI-019,GD-INV-01,인벤토리 칸 수 표시 n/50,정상,P1,reset → 브라우저 접속,"1. 인벤토리 탭의 칸 수 표시 읽기
+2. UI로 10연 → 표시 읽기
+3. UI로 아이템 1개 판매 → 표시 읽기
+4. API로 give {gems:2000} → POST /api/gacha {count:10} ×4, {count:1} ×1 (9칸 + 41칸 = 50칸) → 새로고침 → 표시 읽기
+5. 각 단계마다 GET /api/state","1: ""0/50""
+2: ""10/50""
+3: ""9/50""
+4: ""50/50""
+5: 매번 표시의 n = state.inventory 개수",UI,Y,Y,4의 give는 칸 수 표시와 무관한 젬 보충
+TC-UI-020,"GD-ENH-02, GD-ENH-03",강화 버튼 성공 확률·비용 표시,정상,P1,reset → give {gold:99989999} → seed {seed:12345} → POST /api/gacha {count:1}(+0 아이템) → 브라우저 접속,"1. 그 아이템의 강화 버튼에 표시된 성공 확률과 비용 읽기
+2. API로 POST /api/enhance → 새로고침 → 현재 단계의 표시 읽기
+3. +0~+9 모든 단계의 표시를 한 번씩 확인할 때까지 2 반복 (실패로 하락해도 계속, +10이 되면 새 아이템으로 남은 단계 확인)","각 단계 L(+0~+9)에서 성공 확률 숫자 = GD-ENH-03 값(+0 95, +1 90, +2 85, +3 75, +4 65, +5 55, +6 45, +7 35, +8 25, +9 15), 비용 = 1,000 × (L + 1) 천 단위 쉼표 표기(""1,000"" ~ ""10,000"")",UI,Y,Y,"D-08. 확률 표기 형식(%, 소수점)은 정해지지 않아 숫자만 비교"
+TC-UI-021,GD-INV-03,판매 버튼 금액 표시,정상,P1,"reset → seed {seed:12345} → POST /api/gacha {count:10} (C·B·A 확보, 없으면 시드 변경 후 비고에 기록) → set-pity {count:79} → POST /api/gacha {count:1} (S 확보) → 브라우저 접속","1. 인벤토리에서 C·B·A·S 아이템 각 1개의 판매 버튼 금액 읽기
+2. API로 C 아이템을 강화해 level ≥ 1로 만든 뒤 새로고침 → 그 아이템 판매 버튼 금액 읽기","1: C ""100"", B ""300"", A ""1,000"", S ""5,000"" (GD-INV-03, 천 단위 쉼표)
+2: 강화 후에도 C ""100"" (GD-INV-04)",UI,Y,Y,D-08
