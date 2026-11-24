@@ -114,7 +114,9 @@ TC-GACHA-010,GD-GACHA-03,보장 교체 위치는 10번째,경계값,P2,"확률 �
 TC-GACHA-009와 같은 데이터 사용","1. 10연 1,002회의 자리별 A 이상 비율 집계","1~9번째 자리 A 이상 비율 각 약 10% (3σ 7.2~12.8%)
 10번째 자리 A 이상 비율 약 44.9% (= 10% + 0.9^10)
 10번째 자리 S 비율 약 1% (교체는 A로만)",통계,Y,N,@stats. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림
-TC-GACHA-011,GD-GACHA-03,천장 S가 10번째면 그대로 S,경계값,P1,reset → set-pity {count:70},1. POST /api/gacha {count:10},"HTTP 200, result.items[9].grade=""S"" (A로 바뀌지 않음)",API,Y,Y,
+TC-GACHA-011,GD-GACHA-03,천장 S가 10번째면 그대로 S,경계값,P1,reset → set-pity {count:70},"1. POST /api/gacha {count:10}
+2. GET /api/state","1: HTTP 200, result.items[9].grade=""S"" (A로 바뀌지 않음)
+2: state.pity=0",API,Y,Y,TC-GACHA-016을 1차 대상에서 빼면서 그 TC의 state.pity=0 확인을 여기로 옮김
 TC-GACHA-012,GD-GACHA-03,천장 S 포함 10연은 교체 없음,예외,P2,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
 반복 단위: reset → set-pity {count:79}","1. 반복 단위마다 POST /api/gacha {count:10} 1회
 2. 1,000단위 반복, 10번째 자리 등급 집계","모든 회차 result.items[0].grade=""S""
