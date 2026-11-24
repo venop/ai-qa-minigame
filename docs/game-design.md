@@ -122,3 +122,32 @@
 
 | GOLD\_CAP | 보유 골드 한도를 넘어 판매할 수 없습니다 |
 
+| INVALID\_VALUE | 잘못된 값입니다 |
+
+
+
+## 결정 사항 (2026-11-24, 빌드 이후 확정)
+
+- D-01 (Q1) 에러가 겹치면 입력 형식(INVALID_COUNT, ITEM_NOT_FOUND) → 아이템·인벤 상태(MAX_LEVEL, INVENTORY_FULL) → 재화(INSUFFICIENT_GEMS, INSUFFICIENT_GOLD, GOLD_CAP) 순서로 하나만 반환
+
+- D-02 (Q2) count가 숫자 1이나 10이 아니면 문자열·누락 포함 INVALID_COUNT. itemId가 없거나 형식이 틀리면 ITEM_NOT_FOUND
+
+- D-03 (Q3) 요청의 정의되지 않은 필드는 무시
+
+- D-04 (Q4) give에 음수나 숫자가 아닌 값은 HTTP 400 INVALID_VALUE, 재화 변화 없음. 생략한 필드는 0
+
+- D-05 (Q5) seed는 0 이상 정수, 아니면 INVALID_VALUE. reset하면 아이템 id도 1부터 다시 시작하고, 같은 시드면 id까지 같다
+
+- D-06 (Q6) set-pity가 0~79 정수가 아니면 HTTP 400 INVALID_VALUE, pity 유지
+
+- D-07 (Q7) GM_ENABLED는 소문자 "true"일 때만 켜짐. GM이 꺼져도 일반 API는 정상
+
+- D-08 (Q8) 화면 숫자는 천 단위 쉼표
+
+- D-09 (Q9) 에러 문구는 다음 행동 때 갱신, 성공하면 사라짐
+
+- D-10 (Q10) give는 최대치로 맞추고 판매는 GOLD_CAP으로 거부하는 차이는 의도된 것
+
+- D-11 (Q11) inventory는 획득 순서(id 오름차순)
+
+- D-12 (Q12) 요청 처리 중에는 해당 버튼을 비활성화하고 응답 후 다시 활성화
