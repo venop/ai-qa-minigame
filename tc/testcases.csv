@@ -219,6 +219,7 @@ TC-INV-021,GD-INV-02,"남은 칸 11, 10연",경계값,P2,"reset → give {gems:2
 TC-INV-022,GD-INV-02,"남은 칸 2, 1회",경계값,P2,"reset → give {gems:2000} → POST /api/gacha {count:10} ×4 → {count:1} ×8 (인벤 48칸, 젬 600)",1. POST /api/gacha {count:1},"HTTP 200, 인벤 49칸, gems=500",API,Y,N,남은 칸 0(TC-INV-002)·1(TC-INV-003)·2 세 지점
 TC-INV-023,GD-INV-05,판매 후 최대치-1,경계값,P1,"reset → seed {seed:12345} → POST /api/gacha {count:10} → state.inventory에서 grade=C 아이템 1개 선택(없으면 시드를 바꿔 다시 확보, 사용한 시드를 비고에 기록) → give {gold:99989898}(골드 99,999,898)",1. C 아이템 POST /api/sell,"HTTP 200, result.gold=100, state.gold=99999998, 아이템 인벤에서 사라짐",API,Y,Y,판매 후 최대치-1(이 TC)·정확히(TC-INV-017)·+1(TC-INV-018)
 TC-INV-024,GD-INV-05,S 판매 후 최대치+1,경계값,P2,"reset → set-pity {count:79} → POST /api/gacha {count:1} → result.items[0](S) 확보 → give {gold:99985000}(골드 99,995,000)",1. S 아이템 POST /api/sell,"HTTP 400 {error:""GOLD_CAP""}, gold=99995000 유지, 아이템 인벤에 남음",API,Y,N,S 판매 경계: 정확히(TC-INV-019)·+1(이 TC)
+TC-INV-025,GD-INV-05,S 판매 후 최대치-1,경계값,P2,"reset → set-pity {count:79} → POST /api/gacha {count:1} → result.items[0](S) 확보 → give {gold:99984998}(골드 99,994,998 = 최대 - 5,001)",1. S 아이템 POST /api/sell,"HTTP 200, result.gold=5000, state.gold=99999998, 아이템 인벤에서 사라짐",API,Y,N,S 판매 경계: 최대치-1(이 TC)·정확히(TC-INV-019)·+1(TC-INV-024)
 TC-ENH-001,GD-ENH-01,강화 결과와 단계,정상,P1,reset → seed {seed:12345} → POST /api/gacha {count:1}(+0 아이템),"1. 그 아이템 POST /api/enhance
 2. GET /api/state","HTTP 200, result.success=true면 result.level=1, false면 0
 state의 해당 아이템 level = result.level",API,Y,Y,
@@ -332,6 +333,11 @@ TC-GM-020,"GD-GM-03, D-05",seed 경계 (-1·0·1),경계값,P2,reset,"1. seed {s
 TC-GM-021,"GD-GM-04, D-06",set-pity 경계 안쪽 (1·78),경계값,P2,reset,"1. set-pity {count:1} → GET /api/state
 2. set-pity {count:78} → GET /api/state","1: HTTP 200, pity=1
 2: HTTP 200, pity=78",API,Y,N,"하한 -1(TC-GM-013)·0(TC-GM-011)·1, 상한 78·79(TC-GM-011)·80(TC-GM-012)"
+TC-GM-022,"GD-GM-02, D-04",give 생략 필드는 0,정상,P1,reset,"1. give {gold:500} (gems 생략) → GET /api/state
+2. give {gems:200} (gold 생략) → GET /api/state
+3. give {} (둘 다 생략) → GET /api/state","1: HTTP 200, gold=10500, gems=3000
+2: HTTP 200, gold=10500, gems=3200
+3: HTTP 200, gold=10500, gems=3200 (변화 없음)",API,Y,Y,"사전조건 도구(utils/preconditions.ts)가 한 종류만 give하므로 P1. 겹치는 TC: TC-GM-005(gems 생략만, P3), TC-GM-006 스텝 2(give {})"
 TC-UI-001,GD-UI-01,상단 표시,정상,P1,reset → set-pity {count:30} → 브라우저 접속,"1. 상단 골드·젬·남은 횟수 읽기
 2. GET /api/state","골드 숫자=state.gold, 젬 숫자=state.gems, 문구 ""천장까지 남은 횟수: 50""",UI,Y,Y,후보 C-01 영향
 TC-UI-002,GD-UI-01,행동 후 즉시 갱신,경계값,P2,reset → seed {seed:12345} → 브라우저 접속,"1. UI로 10연 → 강화 1회 → 판매 1회, 각 행동 뒤 상단과 GET /api/state 비교 (새로고침 없음)","매 행동 뒤 상단 골드·젬 = state 값, 남은 횟수 = 80 - state.pity",UI,Y,N,
