@@ -1,0 +1,248 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      ".\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/ui/double-click.spec.ts"
+    ],
+    "configFile": ".\\playwright.config.ts",
+    "rootDir": "./tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "./test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "./tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": ".\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": ".\\tests",
+        "snapshotDir": ".\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "testIdAttribute": "data-test",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui\\double-click.spec.ts",
+      "file": "ui/double-click.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-UI-018 1회 뽑기 버튼 연타",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "C-10",
+                  "description": "C-10: 뽑기 요청 처리 중에 버튼이 비활성화되지 않아 연타 시 요청이 중복 전송됨 (D-12)",
+                  "location": {
+                    "file": ".\\tests\\ui\\double-click.spec.ts",
+                    "line": 21,
+                    "column": 6
+                  }
+                },
+                {
+                  "type": "fail",
+                  "location": {
+                    "file": ".\\tests\\ui\\double-click.spec.ts",
+                    "line": 21,
+                    "column": 6
+                  }
+                },
+                {
+                  "type": "observation",
+                  "description": "/api/gacha 2건: #1: HTTP 200 아이템 id 1 응답 state.gems 2900 / #2: HTTP 200 아이템 id 2 응답 state.gems 2900 → 최종 state gems 2900, 인벤 1칸 (id 2)"
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5550,
+                  "error": {
+                    "message": "Error: C-10: 2: 응답 대기 중 1회 버튼 disabled (D-12)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('btn-gacha-1')\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-10: 2: 응답 대기 중 1회 버튼 disabled (D-12) getByTestId('btn-gacha-1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('btn-gacha-1')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-count=\"1\" class=\"btn primary\" data-test=\"btn-gacha-1\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n",
+                    "stack": "Error: C-10: 2: 응답 대기 중 1회 버튼 disabled (D-12)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('btn-gacha-1')\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-10: 2: 응답 대기 중 1회 버튼 disabled (D-12) getByTestId('btn-gacha-1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('btn-gacha-1')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-count=\"1\" class=\"btn primary\" data-test=\"btn-gacha-1\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n\n    at .\\tests\\ui\\double-click.spec.ts:45:82",
+                    "location": {
+                      "file": ".\\tests\\ui\\double-click.spec.ts",
+                      "column": 82,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m     \u001b[90m// 2: 응답을 붙잡은 상태에서 1회 버튼 상태\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m held\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m'붙잡은 /api/gacha 요청'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mgacha\u001b[33m.\u001b[39mbtn1\u001b[33m,\u001b[39m \u001b[32m'C-10: 2: 응답 대기 중 1회 버튼 disabled (D-12)'\u001b[39m)\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m\n \u001b[90m 47 |\u001b[39m     \u001b[90m// 3: 응답을 풀어 준 뒤\u001b[39m\n \u001b[90m 48 |\u001b[39m     released \u001b[33m=\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": ".\\tests\\ui\\double-click.spec.ts",
+                        "column": 82,
+                        "line": 45
+                      },
+                      "message": "Error: C-10: 2: 응답 대기 중 1회 버튼 disabled (D-12)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('btn-gacha-1')\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-10: 2: 응답 대기 중 1회 버튼 disabled (D-12) getByTestId('btn-gacha-1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('btn-gacha-1')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-count=\"1\" class=\"btn primary\" data-test=\"btn-gacha-1\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n\n\n  43 |     // 2: 응답을 붙잡은 상태에서 1회 버튼 상태\n  44 |     await expect.poll(() => held.length, '붙잡은 /api/gacha 요청').toBeGreaterThan(0);\n> 45 |     await expect.soft(game.gacha.btn1, 'C-10: 2: 응답 대기 중 1회 버튼 disabled (D-12)').toBeDisabled();\n     |                                                                                  ^\n  46 |\n  47 |     // 3: 응답을 풀어 준 뒤\n  48 |     released = true;\n    at .\\tests\\ui\\double-click.spec.ts:45:82"
+                    },
+                    {
+                      "location": {
+                        "file": ".\\tests\\ui\\double-click.spec.ts",
+                        "column": 67,
+                        "line": 60
+                      },
+                      "message": "Error: C-10: 1: /api/gacha 요청 수\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\n  58 |\n  59 |     // 1: 요청 수 (응답까지 끝난 뒤에 센다: 두 번째 클릭의 요청이 늦게 나와도 포함되도록)\n> 60 |     expect.soft(gachaRequests.length, 'C-10: 1: /api/gacha 요청 수').toBe(1);\n     |                                                                   ^\n  61 |\n  62 |     if (gachaRequests.length > 1) {\n  63 |       const detail = await Promise.all(\n    at .\\tests\\ui\\double-click.spec.ts:60:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T06:03:31.159Z",
+                  "annotations": [
+                    {
+                      "type": "C-10",
+                      "description": "C-10: 뽑기 요청 처리 중에 버튼이 비활성화되지 않아 연타 시 요청이 중복 전송됨 (D-12)",
+                      "location": {
+                        "file": ".\\tests\\ui\\double-click.spec.ts",
+                        "line": 21,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": ".\\tests\\ui\\double-click.spec.ts",
+                        "line": 21,
+                        "column": 6
+                      }
+                    },
+                    {
+                      "type": "observation",
+                      "description": "/api/gacha 2건: #1: HTTP 200 아이템 id 1 응답 state.gems 2900 / #2: HTTP 200 아이템 id 2 응답 state.gems 2900 → 최종 state gems 2900, 인벤 1칸 (id 2)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": ".\\test-results\\ui-double-click-TC-UI-018-1회-뽑기-버튼-연타-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": ".\\tests\\ui\\double-click.spec.ts",
+                    "column": 82,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c4d0b9152f45da3964a6-b9d4e33cd2b573a54868",
+          "file": "ui/double-click.spec.ts",
+          "line": 21,
+          "column": 6
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-25T06:03:30.852Z",
+    "duration": 5973.709,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

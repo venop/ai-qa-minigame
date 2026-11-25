@@ -1,0 +1,1288 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      ".\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/ui"
+    ],
+    "configFile": ".\\playwright.config.ts",
+    "rootDir": "./tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "./test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "./tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": ".\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": ".\\tests",
+        "snapshotDir": ".\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "testIdAttribute": "data-test",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui\\double-click.spec.ts",
+      "file": "ui/double-click.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-UI-018 1회 뽑기 버튼 연타",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "observation",
+                  "description": "/api/gacha 2건: #1: HTTP 200 아이템 id 1 응답 state.gems 2900 / #2: HTTP 200 아이템 id 2 응답 state.gems 2900 → 최종 state gems 2900, 인벤 1칸 (id 2)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5798,
+                  "error": {
+                    "message": "Error: 2: 응답 대기 중 1회 버튼 disabled (D-12)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('btn-gacha-1')\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - 2: 응답 대기 중 1회 버튼 disabled (D-12) getByTestId('btn-gacha-1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('btn-gacha-1')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-count=\"1\" class=\"btn primary\" data-test=\"btn-gacha-1\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n",
+                    "stack": "Error: 2: 응답 대기 중 1회 버튼 disabled (D-12)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('btn-gacha-1')\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - 2: 응답 대기 중 1회 버튼 disabled (D-12) getByTestId('btn-gacha-1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('btn-gacha-1')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-count=\"1\" class=\"btn primary\" data-test=\"btn-gacha-1\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n\n    at .\\tests\\ui\\double-click.spec.ts:40:74",
+                    "location": {
+                      "file": ".\\tests\\ui\\double-click.spec.ts",
+                      "column": 74,
+                      "line": 40
+                    },
+                    "snippet": " \u001b[90m 38 |\u001b[39m   \u001b[90m// 2: 응답을 붙잡은 상태에서 1회 버튼 상태\u001b[39m\n \u001b[90m 39 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m held\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m'붙잡은 /api/gacha 요청'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 40 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mgacha\u001b[33m.\u001b[39mbtn1\u001b[33m,\u001b[39m \u001b[32m'2: 응답 대기 중 1회 버튼 disabled (D-12)'\u001b[39m)\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 41 |\u001b[39m\n \u001b[90m 42 |\u001b[39m   \u001b[90m// 3: 응답을 풀어 준 뒤\u001b[39m\n \u001b[90m 43 |\u001b[39m   released \u001b[33m=\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": ".\\tests\\ui\\double-click.spec.ts",
+                        "column": 74,
+                        "line": 40
+                      },
+                      "message": "Error: 2: 응답 대기 중 1회 버튼 disabled (D-12)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('btn-gacha-1')\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - 2: 응답 대기 중 1회 버튼 disabled (D-12) getByTestId('btn-gacha-1') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('btn-gacha-1')\u001b[22m\n\u001b[2m    14 × locator resolved to <button data-count=\"1\" class=\"btn primary\" data-test=\"btn-gacha-1\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n\n\n  38 |   // 2: 응답을 붙잡은 상태에서 1회 버튼 상태\n  39 |   await expect.poll(() => held.length, '붙잡은 /api/gacha 요청').toBeGreaterThan(0);\n> 40 |   await expect.soft(game.gacha.btn1, '2: 응답 대기 중 1회 버튼 disabled (D-12)').toBeDisabled();\n     |                                                                          ^\n  41 |\n  42 |   // 3: 응답을 풀어 준 뒤\n  43 |   released = true;\n    at .\\tests\\ui\\double-click.spec.ts:40:74"
+                    },
+                    {
+                      "location": {
+                        "file": ".\\tests\\ui\\double-click.spec.ts",
+                        "column": 59,
+                        "line": 55
+                      },
+                      "message": "Error: 1: /api/gacha 요청 수\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\n  53 |\n  54 |   // 1: 요청 수 (응답까지 끝난 뒤에 센다: 두 번째 클릭의 요청이 늦게 나와도 포함되도록)\n> 55 |   expect.soft(gachaRequests.length, '1: /api/gacha 요청 수').toBe(1);\n     |                                                           ^\n  56 |\n  57 |   if (gachaRequests.length > 1) {\n  58 |     const detail = await Promise.all(\n    at .\\tests\\ui\\double-click.spec.ts:55:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T05:52:43.488Z",
+                  "annotations": [
+                    {
+                      "type": "observation",
+                      "description": "/api/gacha 2건: #1: HTTP 200 아이템 id 1 응답 state.gems 2900 / #2: HTTP 200 아이템 id 2 응답 state.gems 2900 → 최종 state gems 2900, 인벤 1칸 (id 2)"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": ".\\test-results\\ui-double-click-TC-UI-018-1회-뽑기-버튼-연타-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": ".\\test-results\\ui-double-click-TC-UI-018-1회-뽑기-버튼-연타-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": ".\\test-results\\ui-double-click-TC-UI-018-1회-뽑기-버튼-연타-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": ".\\tests\\ui\\double-click.spec.ts",
+                    "column": 74,
+                    "line": 40
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c4d0b9152f45da3964a6-b9d4e33cd2b573a54868",
+          "file": "ui/double-click.spec.ts",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ui\\error-messages.spec.ts",
+      "file": "ui/error-messages.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "GD-UI-04 에러 문구",
+          "file": "ui/error-messages.spec.ts",
+          "line": 50,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-UI-011 INSUFFICIENT_GEMS 문구",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fixme",
+                      "description": "BLOCKED: C-02 (사전조건 \"젬 0\"을 만들 수 없음: 젬이 비용과 같으면 뽑기가 거부되어 젬이 항상 1 이상 남음. 젬 99 문구 확인은 TC-UI-022)",
+                      "location": {
+                        "file": ".\\tests\\ui\\error-messages.spec.ts",
+                        "line": 51,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "fixme",
+                      "location": {
+                        "file": ".\\tests\\ui\\error-messages.spec.ts",
+                        "line": 51,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:52:49.753Z",
+                      "annotations": [
+                        {
+                          "type": "fixme",
+                          "description": "BLOCKED: C-02 (사전조건 \"젬 0\"을 만들 수 없음: 젬이 비용과 같으면 뽑기가 거부되어 젬이 항상 1 이상 남음. 젬 99 문구 확인은 TC-UI-022)",
+                          "location": {
+                            "file": ".\\tests\\ui\\error-messages.spec.ts",
+                            "line": 51,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "fixme",
+                          "location": {
+                            "file": ".\\tests\\ui\\error-messages.spec.ts",
+                            "line": 51,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "48d13785be615ffb548f-c263649c8413ba258380",
+              "file": "ui/error-messages.spec.ts",
+              "line": 51,
+              "column": 8
+            },
+            {
+              "title": "TC-UI-012 INSUFFICIENT_GOLD 문구",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 632,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:52:49.753Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d13785be615ffb548f-31e640080d392720d6ae",
+              "file": "ui/error-messages.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "TC-UI-013 INVENTORY_FULL 문구",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1776,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:52:50.460Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d13785be615ffb548f-1a76435f43a4711525d9",
+              "file": "ui/error-messages.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "TC-UI-016 MAX_LEVEL 문구",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "precondition",
+                      "description": "아이템 1 +10 강화: 시도 36회, 골드 재지급 0회(총 0)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 624,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:52:52.241Z",
+                      "annotations": [
+                        {
+                          "type": "precondition",
+                          "description": "아이템 1 +10 강화: 시도 36회, 골드 재지급 0회(총 0)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d13785be615ffb548f-c4375da65d1da5a8b2b8",
+              "file": "ui/error-messages.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "TC-UI-017 GOLD_CAP 문구",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 534,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:52:52.869Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d13785be615ffb548f-74b15165a98c5e8f1e20",
+              "file": "ui/error-messages.spec.ts",
+              "line": 96,
+              "column": 3
+            },
+            {
+              "title": "TC-UI-022 INSUFFICIENT_GEMS 문구 (젬 99)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2061,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:52:53.408Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d13785be615ffb548f-0c3a6d67d75f0b53a1f7",
+              "file": "ui/error-messages.spec.ts",
+              "line": 108,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui\\pity-display.spec.ts",
+      "file": "ui/pity-display.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "GD-GACHA-05 천장까지 남은 횟수 표시",
+          "file": "ui/pity-display.spec.ts",
+          "line": 18,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-GACHA-020 남은 횟수 초기 표시",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "C-01",
+                      "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 19,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 19,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5131,
+                      "error": {
+                        "message": "Error: C-01: 상단 문구 (state.pity 0)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m80\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m79\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 상단 문구 (state.pity 0) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 79\"\u001b[22m\n",
+                        "stack": "Error: C-01: 상단 문구 (state.pity 0)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m80\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m79\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 상단 문구 (state.pity 0) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 79\"\u001b[22m\n\n    at .\\tests\\ui\\pity-display.spec.ts:25:79",
+                        "location": {
+                          "file": ".\\tests\\ui\\pity-display.spec.ts",
+                          "column": 79,
+                          "line": 25
+                        },
+                        "snippet": " \u001b[90m 23 |\u001b[39m     pre(state\u001b[33m.\u001b[39mpity \u001b[33m===\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`pity 0 기대, 실제 ${state.pity}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mpityBox\u001b[33m,\u001b[39m \u001b[32m`C-01: 상단 문구 (state.pity ${state.pity})`\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(pityText(\u001b[35m80\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 27 |\u001b[39m\n \u001b[90m 28 |\u001b[39m   test\u001b[33m.\u001b[39mfail(\u001b[32m'TC-GACHA-021 뽑기 후 남은 횟수 = 80 - pity'\u001b[39m\u001b[33m,\u001b[39m { annotation\u001b[33m:\u001b[39m \u001b[33mC01\u001b[39m }\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m api }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "column": 79,
+                            "line": 25
+                          },
+                          "message": "Error: C-01: 상단 문구 (state.pity 0)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m80\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m79\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 상단 문구 (state.pity 0) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 79\"\u001b[22m\n\n\n  23 |     pre(state.pity === 0, `pity 0 기대, 실제 ${state.pity}`);\n  24 |\n> 25 |     await expect.soft(game.pityBox, `C-01: 상단 문구 (state.pity ${state.pity})`).toHaveText(pityText(80));\n     |                                                                               ^\n  26 |   });\n  27 |\n  28 |   test.fail('TC-GACHA-021 뽑기 후 남은 횟수 = 80 - pity', { annotation: C01 }, async ({ page, api }) => {\n    at .\\tests\\ui\\pity-display.spec.ts:25:79"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:52:55.476Z",
+                      "annotations": [
+                        {
+                          "type": "C-01",
+                          "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 19,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "fail",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 19,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": ".\\test-results\\ui-pity-display-GD-GACHA-0-d8d22-표시-TC-GACHA-020-남은-횟수-초기-표시-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "column": 79,
+                        "line": 25
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "79f7cba79d45871dc0ce-f818955f329308bb9a61",
+              "file": "ui/pity-display.spec.ts",
+              "line": 19,
+              "column": 8
+            },
+            {
+              "title": "TC-GACHA-021 뽑기 후 남은 횟수 = 80 - pity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "C-01",
+                      "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 28,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 28,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5471,
+                      "error": {
+                        "message": "Error: C-01: 3: 상단 남은 횟수 = 80 - state.pity (state.pity 10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-remaining')\nExpected: \u001b[32m\"70\"\u001b[39m\nReceived: \u001b[31m\"69\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 3: 상단 남은 횟수 = 80 - state.pity (state.pity 10) getByTestId('pity-remaining') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-remaining')\u001b[22m\n\u001b[2m    14 × locator resolved to <span data-test=\"pity-remaining\">69</span>\u001b[22m\n\u001b[2m       - unexpected value \"69\"\u001b[22m\n",
+                        "stack": "Error: C-01: 3: 상단 남은 횟수 = 80 - state.pity (state.pity 10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-remaining')\nExpected: \u001b[32m\"70\"\u001b[39m\nReceived: \u001b[31m\"69\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 3: 상단 남은 횟수 = 80 - state.pity (state.pity 10) getByTestId('pity-remaining') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-remaining')\u001b[22m\n\u001b[2m    14 × locator resolved to <span data-test=\"pity-remaining\">69</span>\u001b[22m\n\u001b[2m       - unexpected value \"69\"\u001b[22m\n\n    at .\\tests\\ui\\pity-display.spec.ts:38:109",
+                        "location": {
+                          "file": ".\\tests\\ui\\pity-display.spec.ts",
+                          "column": 109,
+                          "line": 38
+                        },
+                        "snippet": " \u001b[90m 36 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mgems\u001b[33m,\u001b[39m \u001b[32m'상단 젬 = state.gems'\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(formatNumber(state\u001b[33m.\u001b[39mgems))\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 38 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mpityRemaining\u001b[33m,\u001b[39m \u001b[32m`C-01: 3: 상단 남은 횟수 = 80 - state.pity (state.pity ${state.pity})`\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(\u001b[33mString\u001b[39m(\u001b[35m80\u001b[39m \u001b[33m-\u001b[39m state\u001b[33m.\u001b[39mpity))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 39 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m\n \u001b[90m 41 |\u001b[39m   test\u001b[33m.\u001b[39mfail(\u001b[32m'TC-GACHA-022 천장 직전 표시'\u001b[39m\u001b[33m,\u001b[39m { annotation\u001b[33m:\u001b[39m \u001b[33mC01\u001b[39m }\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m api }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "column": 109,
+                            "line": 38
+                          },
+                          "message": "Error: C-01: 3: 상단 남은 횟수 = 80 - state.pity (state.pity 10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-remaining')\nExpected: \u001b[32m\"70\"\u001b[39m\nReceived: \u001b[31m\"69\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 3: 상단 남은 횟수 = 80 - state.pity (state.pity 10) getByTestId('pity-remaining') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-remaining')\u001b[22m\n\u001b[2m    14 × locator resolved to <span data-test=\"pity-remaining\">69</span>\u001b[22m\n\u001b[2m       - unexpected value \"69\"\u001b[22m\n\n\n  36 |     await expect.soft(game.gems, '상단 젬 = state.gems').toHaveText(formatNumber(state.gems));\n  37 |\n> 38 |     await expect.soft(game.pityRemaining, `C-01: 3: 상단 남은 횟수 = 80 - state.pity (state.pity ${state.pity})`).toHaveText(String(80 - state.pity));\n     |                                                                                                             ^\n  39 |   });\n  40 |\n  41 |   test.fail('TC-GACHA-022 천장 직전 표시', { annotation: C01 }, async ({ page, api }) => {\n    at .\\tests\\ui\\pity-display.spec.ts:38:109"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:53:00.616Z",
+                      "annotations": [
+                        {
+                          "type": "C-01",
+                          "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 28,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "fail",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 28,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": ".\\test-results\\ui-pity-display-GD-GACHA-0-5b320-HA-021-뽑기-후-남은-횟수-80---pity-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "column": 109,
+                        "line": 38
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "79f7cba79d45871dc0ce-5fa2c552f237d9e1c86b",
+              "file": "ui/pity-display.spec.ts",
+              "line": 28,
+              "column": 8
+            },
+            {
+              "title": "TC-GACHA-022 천장 직전 표시",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "C-01",
+                      "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 41,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 41,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5140,
+                      "error": {
+                        "message": "Error: C-01: 상단 문구 (state.pity 79)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m1\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m0\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 상단 문구 (state.pity 79) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 0\"\u001b[22m\n",
+                        "stack": "Error: C-01: 상단 문구 (state.pity 79)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m1\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m0\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 상단 문구 (state.pity 79) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 0\"\u001b[22m\n\n    at .\\tests\\ui\\pity-display.spec.ts:48:79",
+                        "location": {
+                          "file": ".\\tests\\ui\\pity-display.spec.ts",
+                          "column": 79,
+                          "line": 48
+                        },
+                        "snippet": " \u001b[90m 46 |\u001b[39m     pre(state\u001b[33m.\u001b[39mpity \u001b[33m===\u001b[39m \u001b[35m79\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`pity 79 기대, 실제 ${state.pity}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 48 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mpityBox\u001b[33m,\u001b[39m \u001b[32m`C-01: 상단 문구 (state.pity ${state.pity})`\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(pityText(\u001b[35m1\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 49 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 50 |\u001b[39m\n \u001b[90m 51 |\u001b[39m   test\u001b[33m.\u001b[39mfail(\u001b[32m'TC-GACHA-023 S 획득 후 표시 초기화'\u001b[39m\u001b[33m,\u001b[39m { annotation\u001b[33m:\u001b[39m \u001b[33mC01\u001b[39m }\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m api }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "column": 79,
+                            "line": 48
+                          },
+                          "message": "Error: C-01: 상단 문구 (state.pity 79)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m1\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m0\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 상단 문구 (state.pity 79) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 0\"\u001b[22m\n\n\n  46 |     pre(state.pity === 79, `pity 79 기대, 실제 ${state.pity}`);\n  47 |\n> 48 |     await expect.soft(game.pityBox, `C-01: 상단 문구 (state.pity ${state.pity})`).toHaveText(pityText(1));\n     |                                                                               ^\n  49 |   });\n  50 |\n  51 |   test.fail('TC-GACHA-023 S 획득 후 표시 초기화', { annotation: C01 }, async ({ page, api }) => {\n    at .\\tests\\ui\\pity-display.spec.ts:48:79"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:53:06.092Z",
+                      "annotations": [
+                        {
+                          "type": "C-01",
+                          "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 41,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "fail",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 41,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": ".\\test-results\\ui-pity-display-GD-GACHA-0-a4286-횟수-표시-TC-GACHA-022-천장-직전-표시-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "column": 79,
+                        "line": 48
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "79f7cba79d45871dc0ce-f1e0b6f03f5652c1bbc6",
+              "file": "ui/pity-display.spec.ts",
+              "line": 41,
+              "column": 8
+            },
+            {
+              "title": "TC-GACHA-023 S 획득 후 표시 초기화",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "C-01",
+                      "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 51,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 51,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5479,
+                      "error": {
+                        "message": "Error: C-01: 2: 상단 문구 (state.pity 0)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m80\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m79\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 2: 상단 문구 (state.pity 0) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 79\"\u001b[22m\n",
+                        "stack": "Error: C-01: 2: 상단 문구 (state.pity 0)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m80\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m79\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 2: 상단 문구 (state.pity 0) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 79\"\u001b[22m\n\n    at .\\tests\\ui\\pity-display.spec.ts:63:82",
+                        "location": {
+                          "file": ".\\tests\\ui\\pity-display.spec.ts",
+                          "column": 82,
+                          "line": 63
+                        },
+                        "snippet": " \u001b[90m 61 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mgacha\u001b[33m.\u001b[39mresultItems\u001b[33m.\u001b[39mfirst()\u001b[33m,\u001b[39m \u001b[32m'결과 등급 S'\u001b[39m)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-grade'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'S'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 62 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(state\u001b[33m.\u001b[39mpity\u001b[33m,\u001b[39m \u001b[32m'S 획득 후 state.pity 0'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 63 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mpityBox\u001b[33m,\u001b[39m \u001b[32m`C-01: 2: 상단 문구 (state.pity ${state.pity})`\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(pityText(\u001b[35m80\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 64 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 65 |\u001b[39m\n \u001b[90m 66 |\u001b[39m   test\u001b[33m.\u001b[39mfail(\u001b[32m'TC-GACHA-032 남은 횟수 표시 경계 (pity 1·78)'\u001b[39m\u001b[33m,\u001b[39m { annotation\u001b[33m:\u001b[39m \u001b[33mC01\u001b[39m }\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m api }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "column": 82,
+                            "line": 63
+                          },
+                          "message": "Error: C-01: 2: 상단 문구 (state.pity 0)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m80\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m79\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 2: 상단 문구 (state.pity 0) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 79\"\u001b[22m\n\n\n  61 |     await expect.soft(game.gacha.resultItems.first(), '결과 등급 S').toHaveAttribute('data-grade', 'S');\n  62 |     expect.soft(state.pity, 'S 획득 후 state.pity 0').toBe(0);\n> 63 |     await expect.soft(game.pityBox, `C-01: 2: 상단 문구 (state.pity ${state.pity})`).toHaveText(pityText(80));\n     |                                                                                  ^\n  64 |   });\n  65 |\n  66 |   test.fail('TC-GACHA-032 남은 횟수 표시 경계 (pity 1·78)', { annotation: C01 }, async ({ page, api }) => {\n    at .\\tests\\ui\\pity-display.spec.ts:63:82"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:53:11.238Z",
+                      "annotations": [
+                        {
+                          "type": "C-01",
+                          "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 51,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "fail",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 51,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": ".\\test-results\\ui-pity-display-GD-GACHA-0-575d5--TC-GACHA-023-S-획득-후-표시-초기화-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "column": 82,
+                        "line": 63
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "79f7cba79d45871dc0ce-1ea336033a831ab93273",
+              "file": "ui/pity-display.spec.ts",
+              "line": 51,
+              "column": 8
+            },
+            {
+              "title": "TC-GACHA-032 남은 횟수 표시 경계 (pity 1·78)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "C-01",
+                      "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 66,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 66,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10200,
+                      "error": {
+                        "message": "Error: C-01: 1: 상단 문구 (state.pity 1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: 7\u001b[7m9\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: 7\u001b[7m8\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 1: 상단 문구 (state.pity 1) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 78\"\u001b[22m\n",
+                        "stack": "Error: C-01: 1: 상단 문구 (state.pity 1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: 7\u001b[7m9\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: 7\u001b[7m8\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 1: 상단 문구 (state.pity 1) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 78\"\u001b[22m\n\n    at .\\tests\\ui\\pity-display.spec.ts:73:79",
+                        "location": {
+                          "file": ".\\tests\\ui\\pity-display.spec.ts",
+                          "column": 79,
+                          "line": 73
+                        },
+                        "snippet": " \u001b[90m 71 |\u001b[39m     \u001b[36mconst\u001b[39m s1 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m stateOf(api)\u001b[33m;\u001b[39m\n \u001b[90m 72 |\u001b[39m     pre(s1\u001b[33m.\u001b[39mpity \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`pity 1 기대, 실제 ${s1.pity}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 73 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mpityBox\u001b[33m,\u001b[39m \u001b[32m`C-01: 1: 상단 문구 (state.pity ${s1.pity})`\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(pityText(\u001b[35m79\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 74 |\u001b[39m\n \u001b[90m 75 |\u001b[39m     must(\u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39msetPity(\u001b[35m78\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'set-pity {count:78}'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 76 |\u001b[39m     \u001b[36mawait\u001b[39m game\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "column": 79,
+                            "line": 73
+                          },
+                          "message": "Error: C-01: 1: 상단 문구 (state.pity 1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: 7\u001b[7m9\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: 7\u001b[7m8\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 1: 상단 문구 (state.pity 1) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 78\"\u001b[22m\n\n\n  71 |     const s1 = await stateOf(api);\n  72 |     pre(s1.pity === 1, `pity 1 기대, 실제 ${s1.pity}`);\n> 73 |     await expect.soft(game.pityBox, `C-01: 1: 상단 문구 (state.pity ${s1.pity})`).toHaveText(pityText(79));\n     |                                                                               ^\n  74 |\n  75 |     must(await api.setPity(78), 'set-pity {count:78}');\n  76 |     await game.reload();\n    at .\\tests\\ui\\pity-display.spec.ts:73:79"
+                        },
+                        {
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "column": 79,
+                            "line": 79
+                          },
+                          "message": "Error: C-01: 2: 상단 문구 (state.pity 78)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m2\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m1\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 2: 상단 문구 (state.pity 78) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 1\"\u001b[22m\n\n\n  77 |     const s2 = await stateOf(api);\n  78 |     pre(s2.pity === 78, `pity 78 기대, 실제 ${s2.pity}`);\n> 79 |     await expect.soft(game.pityBox, `C-01: 2: 상단 문구 (state.pity ${s2.pity})`).toHaveText(pityText(2));\n     |                                                                               ^\n  80 |   });\n  81 | });\n  82 |\n    at .\\tests\\ui\\pity-display.spec.ts:79:79"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:53:16.722Z",
+                      "annotations": [
+                        {
+                          "type": "C-01",
+                          "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 66,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "fail",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 66,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": ".\\test-results\\ui-pity-display-GD-GACHA-0-06016--032-남은-횟수-표시-경계-pity-1·78--chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "column": 79,
+                        "line": 73
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "79f7cba79d45871dc0ce-b6be8a282fb5878a716d",
+              "file": "ui/pity-display.spec.ts",
+              "line": 66,
+              "column": 8
+            }
+          ]
+        },
+        {
+          "title": "GD-UI-01 상단 표시",
+          "file": "ui/pity-display.spec.ts",
+          "line": 83,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-UI-001 상단 표시",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "C-01",
+                      "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 84,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "fail",
+                      "location": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "line": 84,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5139,
+                      "error": {
+                        "message": "Error: C-01: 상단 문구 (state.pity 30)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m50\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m49\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 상단 문구 (state.pity 30) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 49\"\u001b[22m\n",
+                        "stack": "Error: C-01: 상단 문구 (state.pity 30)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m50\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m49\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 상단 문구 (state.pity 30) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 49\"\u001b[22m\n\n    at .\\tests\\ui\\pity-display.spec.ts:93:79",
+                        "location": {
+                          "file": ".\\tests\\ui\\pity-display.spec.ts",
+                          "column": 79,
+                          "line": 93
+                        },
+                        "snippet": " \u001b[90m 91 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mgold\u001b[33m,\u001b[39m \u001b[32m'골드 숫자 = state.gold'\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(formatNumber(state\u001b[33m.\u001b[39mgold))\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mgems\u001b[33m,\u001b[39m \u001b[32m'젬 숫자 = state.gems'\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(formatNumber(state\u001b[33m.\u001b[39mgems))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(game\u001b[33m.\u001b[39mpityBox\u001b[33m,\u001b[39m \u001b[32m`C-01: 상단 문구 (state.pity ${state.pity})`\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(pityText(\u001b[35m50\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 95 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 96 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "column": 79,
+                            "line": 93
+                          },
+                          "message": "Error: C-01: 상단 문구 (state.pity 30)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('pity-box')\nExpected: \u001b[32m\"천장까지 남은 횟수: \u001b[7m50\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"천장까지 남은 횟수: \u001b[7m49\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - C-01: 상단 문구 (state.pity 30) getByTestId('pity-box') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pity-box')\u001b[22m\n\u001b[2m    14 × locator resolved to <div class=\"stat pity\" data-test=\"pity-box\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"천장까지 남은 횟수: 49\"\u001b[22m\n\n\n  91 |     await expect.soft(game.gold, '골드 숫자 = state.gold').toHaveText(formatNumber(state.gold));\n  92 |     await expect.soft(game.gems, '젬 숫자 = state.gems').toHaveText(formatNumber(state.gems));\n> 93 |     await expect.soft(game.pityBox, `C-01: 상단 문구 (state.pity ${state.pity})`).toHaveText(pityText(50));\n     |                                                                               ^\n  94 |   });\n  95 | });\n  96 |\n    at .\\tests\\ui\\pity-display.spec.ts:93:79"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T05:53:26.927Z",
+                      "annotations": [
+                        {
+                          "type": "C-01",
+                          "description": "C-01: \"천장까지 남은 횟수\"가 80 - pity보다 1 적게 표시됨",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 84,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "fail",
+                          "location": {
+                            "file": ".\\tests\\ui\\pity-display.spec.ts",
+                            "line": 84,
+                            "column": 8
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": ".\\test-results\\ui-pity-display-GD-UI-01-상단-표시-TC-UI-001-상단-표시-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": ".\\tests\\ui\\pity-display.spec.ts",
+                        "column": 79,
+                        "line": 93
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "79f7cba79d45871dc0ce-c77d186f1d8864ff64ca",
+              "file": "ui/pity-display.spec.ts",
+              "line": 84,
+              "column": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui\\screens.spec.ts",
+      "file": "ui/screens.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-UI-004 화면 구성",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 638,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T05:53:32.079Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d578a0107bcc8f35a97-289c625d69bfb46357c6",
+          "file": "ui/screens.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "TC-UI-019 인벤토리 칸 수 표시 n/50",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2193,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T05:53:32.723Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d578a0107bcc8f35a97-5b996b8f340248dc7240",
+          "file": "ui/screens.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "TC-UI-020 강화 버튼 성공 확률·비용 표시",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "precondition",
+                  "description": "seed 12345: 강화 35회, 새 아이템 0개로 +0~+9 확인"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1127,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T05:53:34.920Z",
+                  "annotations": [
+                    {
+                      "type": "precondition",
+                      "description": "seed 12345: 강화 35회, 새 아이템 0개로 +0~+9 확인"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d578a0107bcc8f35a97-c9587a86ef7faa3400ea",
+          "file": "ui/screens.spec.ts",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "TC-UI-021 판매 버튼 금액 표시",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "precondition",
+                  "description": "아이템 1 +1 강화: 시도 1회, 골드 재지급 0회(총 0)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 901,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T05:53:36.051Z",
+                  "annotations": [
+                    {
+                      "type": "precondition",
+                      "description": "아이템 1 +1 강화: 시도 1회, 골드 재지급 0회(총 0)"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d578a0107bcc8f35a97-a37ef1dd0495885ddcc1",
+          "file": "ui/screens.spec.ts",
+          "line": 139,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-25T05:52:43.218Z",
+    "duration": 53820.43,
+    "expected": 15,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

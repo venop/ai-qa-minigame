@@ -9,3 +9,6 @@ node_modules/
 
 # Claude 로컬 설정
 .claude/settings.local.json
+
+# Playwright MCP 탐색 로그
+.playwright-mcp/
