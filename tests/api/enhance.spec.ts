@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import type { GameApi, Grade, SuccessBody } from '../../utils/game-api';
-import { expectError, expectOk, failPrecondition, must, pre, stateOf } from '../../utils/checks';
+import { expectError, expectOk, expectStateUnchanged, failStep, must, pre, stateOf } from '../../utils/checks';
 import { enhanceCost, enhanceToLevel, setGoldExact } from '../../utils/preconditions';
 
 /**
@@ -53,15 +53,17 @@ test.describe('GD-ENH-01 강화 단계', () => {
     const id = await itemAtLevel(api, 12345, 9);
 
     // +9에서 성공할 때까지 반복. 실패로 +8이 되면 다시 +9까지 (TC 절차)
+    // 반복은 확인 대상(스텝) → 한도를 넘으면 Fail. 실패 뒤 +9 재준비는 사전조건 → 실패하면 Blocked
+    const LIMIT = 50;
     let attempts = 0;
     let body: SuccessBody<EnhanceResult> | undefined;
-    while (attempts < 50) {
+    for (;;) {
+      if (attempts >= LIMIT) failStep(`+9 강화 ${LIMIT}회 동안 성공 없음`);
       body = expectOk<EnhanceResult>(await api.enhance(id), `+9 강화 ${attempts + 1}회째`);
       attempts++;
       if (body.result.success) break;
       await enhanceToLevel(api, id, 9);
     }
-    pre(!!body?.result.success, `+9 강화 ${attempts}회 동안 성공 없음`);
     branch(`seed 12345: +9 강화 ${attempts}회째 성공`);
 
     expect(body!.result.level, 'result.level').toBe(10);
@@ -76,6 +78,7 @@ test.describe('GD-ENH-01 강화 단계', () => {
     const after = await stateOf(api);
     expect(after.gold, 'gold 변화 없음').toBe(before.gold);
     expect(after.inventory.find((i) => i.id === id)?.level, 'level 10 유지').toBe(10);
+    await expectStateUnchanged(api, before);
   });
 
   test('TC-ENH-014 +10 강화 시 골드 0이어도 MAX_LEVEL 우선', async ({ api }) => {
@@ -120,7 +123,8 @@ test.describe('GD-ENH-02 강화 비용', () => {
     const ok = new Set<number>();
     const ng = new Set<number>();
     while (level < 10) {
-      pre(n < 400, `400회 강화해도 +10 도달 못함 (현재 +${level})`);
+      // 반복은 확인 대상(스텝) → 한도를 넘으면 Fail
+      if (n >= 400) failStep(`400회 강화해도 +10 도달 못함 (현재 +${level})`);
       const body = expectOk<EnhanceResult>(await api.enhance(id), `${n + 1}회째 (+${level})`);
       n++;
       (body.result.success ? ok : ng).add(level);
@@ -157,11 +161,12 @@ test.describe('GD-ENH-02 강화 비용', () => {
   }
 
   test('TC-ENH-016 +9 골드 비용-1 (9,999)', async ({ api }) => {
-    const { x } = await xAtNineWithGold(api, 9999);
+    const { x, before } = await xAtNineWithGold(api, 9999);
     expectError(await api.enhance(x), 'INSUFFICIENT_GOLD');
     const after = await stateOf(api);
     expect(after.gold, 'gold 유지').toBe(9999);
     expect(after.inventory.find((i) => i.id === x)?.level, 'X level 9 유지').toBe(9);
+    await expectStateUnchanged(api, before);
   });
 
   test('TC-ENH-017 +9 골드 정확히 비용 (10,000)', async ({ api }) => {
@@ -179,6 +184,7 @@ test.describe('GD-ENH-02 강화 비용', () => {
 /**
  * level에서 실패가 나올 때까지 강화. 성공하면 TC 절차대로 새 아이템을 level까지 다시 준비(renew=true) 하거나 계속(renew=false).
  * 시드로 첫 시도가 실패하도록 골라 두었으므로 보통 1회에 끝난다.
+ * 반복은 확인 대상(스텝)이라 한도를 넘으면 Fail. 새 아이템을 level까지 다시 준비하는 부분은 사전조건이라 실패하면 Blocked.
  */
 async function enhanceUntilFail(api: GameApi, seed: number, level: number, renew: boolean) {
   let id = await itemAtLevel(api, seed, level);
@@ -195,7 +201,7 @@ async function enhanceUntilFail(api: GameApi, seed: number, level: number, renew
       await enhanceToLevel(api, id, level);
     }
   }
-  return failPrecondition(`+${level} 실패 분기`, `+${level}에서 30회 동안 실패가 나오지 않음`);
+  return failStep(`+${level}에서 30회 동안 실패가 나오지 않음`);
 }
 
 test.describe('GD-ENH-04 실패 시 단계 변화', () => {
@@ -207,7 +213,8 @@ test.describe('GD-ENH-04 실패 시 단계 변화', () => {
     let fail: { id: number; body: SuccessBody<EnhanceResult> } | undefined;
     let items = 0;
     while (!fail) {
-      pre(items < 29, '1회 뽑기 29개 동안 +0 실패가 나오지 않음 (젬 부족)');
+      // 반복은 확인 대상(스텝) → 한도(젬 3,000으로 뽑을 수 있는 29개)를 넘으면 Fail
+      if (items >= 29) failStep('1회 뽑기 29개 동안 +0 실패가 나오지 않음');
       const id = await drawOne(api);
       items++;
       const body = expectOk<EnhanceResult>(await api.enhance(id), `${items}번째 아이템 +0 강화`);
@@ -229,8 +236,8 @@ test.describe('GD-ENH-04 실패 시 단계 변화', () => {
     { annotation: { type: 'C-07', description: 'C-07 재현 TC: +7에서 강화에 실패해도 단계가 떨어지지 않음 (+7 유지, 기대 +6)' } },
     async ({ api }) => {
       const { id, body } = await enhanceUntilFail(api, 12345, 7, false);
-      expect(body.result.level, 'result.level').toBe(6);
-      expect(await levelOf(api, id), 'state level').toBe(6);
+      expect.soft(body.result.level, 'C-07: result.level').toBe(6);
+      expect.soft(await levelOf(api, id), 'C-07: state level').toBe(6);
     },
   );
 

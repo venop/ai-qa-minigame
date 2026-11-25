@@ -55,3 +55,41 @@ export function expectError(res: ApiResult, code: string, label = '') {
   expect(res.status, `${label} HTTP 상태 (body: ${JSON.stringify(res.body)})`).toBe(400);
   expect(res.body, `${label} 에러 body`).toEqual({ error: code });
 }
+
+// ---------- soft 확인 (알려진 버그가 다른 확인을 가리지 않게) ----------
+//
+// test.fail()로 표시한 테스트 규칙 (docs/test-result-definitions.md "알려진 버그 테스트"):
+// - 알려진 버그의 증상을 확인하는 assertion은 expect.soft + 메시지 맨 앞에 버그 번호 ("C-08: ...")
+// - 그 밖의 확인도 soft로 끝까지 실행한다. 버그 번호가 없는 실패가 하나라도 있으면
+//   update-test-run.ts가 비고에 "추가 실패: 원인 조사 필요"를 적는다.
+
+/** 메시지 앞에 버그 번호를 붙인다 (bug가 없으면 그대로) */
+export const tag = (bug: string | undefined, message: string) => (bug ? `${bug}: ${message}` : message);
+
+/** soft: HTTP 200 확인. 200이면 성공 body, 아니면 undefined (뒤 확인에서 body를 쓰지 않도록) */
+export function softOk<R>(res: ApiResult<SuccessBody<R> | { error: string }>, label = '', bug?: string): SuccessBody<R> | undefined {
+  expect.soft(res.status, tag(bug, `${label} HTTP 상태 (body: ${JSON.stringify(res.body)})`)).toBe(200);
+  return res.status === 200 ? (res.body as SuccessBody<R>) : undefined;
+}
+
+/**
+ * soft: HTTP 400 {error: code} 확인.
+ * bugs.status: 상태 코드가 다를 때 알려진 버그 번호, bugs.code: 에러 코드가 다를 때 알려진 버그 번호
+ */
+export function softError(res: ApiResult, code: string, label = '', bugs: { status?: string; code?: string } = {}) {
+  expect.soft(res.status, tag(bugs.status, `${label} HTTP 상태 (body: ${JSON.stringify(res.body)})`)).toBe(400);
+  expect.soft(res.body, tag(bugs.code ?? bugs.status, `${label} 에러 body`)).toEqual({ error: code });
+}
+
+/** soft: 실패 응답 뒤 GET /api/state 전체가 요청 전과 같은지 (GD-CUR-04) */
+export async function expectStateUnchanged(api: GameApi, before: GameState, label = '', bug?: string) {
+  expect.soft(await stateOf(api), tag(bug, `${label} 행동 전후 state 완전 일치 (GD-CUR-04)`)).toEqual(before);
+}
+
+/**
+ * 확인 대상인 스텝("~가 나올 때까지 반복")이 한도 안에 끝나지 않았을 때 부른다.
+ * 사전조건 실패가 아니라 기대결과 실패(Fail)로 기록된다 (docs/test-result-definitions.md "반복 한도").
+ */
+export function failStep(message: string): never {
+  throw new Error(`스텝 반복 한도 초과: ${message}`);
+}

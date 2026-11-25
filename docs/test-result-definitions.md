@@ -38,6 +38,34 @@ TC 수행 결과는 `tc/test-run.csv`에 기록한다. TC 정의(`tc/testcases.c
 - **통계 TC**: 한 번 걸리고 재검증(새 표본)에서 통과하면 Pass, 두 번 다 걸리면 Fail.
   통계 재검증은 TC에 정해 둔 절차이므로 위의 "재시도"로 보지 않는다.
 
+## 알려진 버그 테스트 (`test.fail()`)
+
+`test.fail()`은 어떤 assertion이 실패해도 "예상한 실패"로 처리하므로, 알려진 버그가 같은 TC의 다른 실패를 가릴 수 있다 (독립 검토 R-01·R-05). 그래서 아래처럼 쓴다.
+
+- 알려진 버그의 **증상**을 확인하는 assertion은 `expect.soft`로 쓰고, 메시지 맨 앞에 버그 번호를 붙인다.
+  - 예: `expect.soft(res.body, 'C-08: 1: give {gold:-1} 에러 body')`, `softError(res, 'INVALID_VALUE', label, { code: 'C-08' })`
+  - 증상이 조건부일 때는 그 조건에서만 번호를 붙인다. 예: TC-CUR-032는 강화가 먼저 처리된 회차의 판매가에만 C-04를 붙인다.
+- 그 밖의 확인(거부 여부, 상태 유지, 경계 안쪽 값 등)도 soft로 쓰고 **끝까지 실행**한다. 버그 번호는 붙이지 않는다.
+- `npm run test-run`은 results.json의 에러 목록에서 **첫 줄에 버그 번호가 없는 실패**를 찾는다. 하나라도 있으면 Fail은 그대로 두고 비고에 `추가 실패: 원인 조사 필요 (<첫 실패>)`를 적는다.
+  - assertion이 아닌 예외(TypeError, 반복 한도 초과 등)도 번호가 없으므로 추가 실패로 잡힌다.
+  - 추가 실패가 나오면 새 후보인지 조사해 `reports/candidates.md`에 올리거나, 알려진 버그의 증상이면 메시지에 번호를 붙이고 근거를 조사 메모에 적는다.
+
+## 실패 응답 확인
+
+- 에러 응답(HTTP 400)을 확인하는 TC는 요청 전 `stateOf`로 state를 읽고, 응답 뒤 `expectStateUnchanged`로 GET /api/state **전체**가 같은지 확인한다 (GD-CUR-04, 독립 검토 R-06).
+
+## 반복 한도 ("~가 나올 때까지 반복")
+
+| 반복의 역할 | 한도를 넘으면 | 쓰는 함수 |
+| --- | --- | --- |
+| 사전조건 (상태를 만들기 위한 반복: 강화로 목표 단계 만들기, 시드 바꿔 등급 확보, 골드 소진, 실패 뒤 다시 준비) | **Blocked** | `failPrecondition` (`enhanceToLevel`, `obtainItemOfGrade`, `setGoldExact` 등) |
+| 확인 대상 스텝 (TC 스텝에 적힌 "성공/실패가 나올 때까지 반복") | **Fail** | `failStep` ("스텝 반복 한도 초과: ...") |
+
+## 결과 파일 보관
+
+- `npm run test-run`은 기록에 쓴 `test-results/results.json`을 `reports/runs/results-<실행 시작 시각>.json`으로 복사해 보관한다 (독립 검토 R-03). test-run.csv의 자동 결과는 이 파일로 근거를 확인한다.
+- 영역별로 따로 실행하면 results.json이 덮어써지므로, 기록용 실행은 `npx playwright test tests/api`로 한 번에 한다.
+
 ## 자동 테스트에서 남기는 annotation
 
 | type | 뜻 | 결과 반영 |
@@ -52,7 +80,7 @@ TC 수행 결과는 `tc/test-run.csv`에 기록한다. TC 정의(`tc/testcases.c
 | `branch` | 시드 고정 TC에서 기대결과의 어느 분기를 확인했는지 기록 (GACHA) | 결과에 영향 없음 |
 
 - 사전조건 실패는 `utils/checks.ts`의 `failPrecondition`(또는 이를 쓰는 `must`, `pre`, `utils/preconditions.ts`의 사전조건 함수, fixture의 reset)으로만 낸다. 이 함수가 `precondition-failed` annotation을 남긴다.
-  - 판정 우선순위: `fixme` → `precondition-failed` → `test.fail()` → 그 밖의 결과.
+  - 판정 우선순위: `fixme` → `precondition-failed` → `test.fail()`(버그 번호 없는 실패가 있으면 비고에 "추가 실패") → 그 밖의 결과.
   - annotation 없이 "사전조건 실패" 메시지로 실패한 경우도 예비로 Blocked 처리한다.
 - 막은 원인 번호(후보·버그)는 사람이 확인해 채운다.
 - `npm run test-run`은 자동 TC의 비고를 자동 문구로 덮어쓴다. 사람이 남길 내용은 조사 메모에 적는다 (위 "비고와 조사 메모").

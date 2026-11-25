@@ -4,6 +4,7 @@
  *   npm run test-run                      # 기본 경로
  *   node scripts/update-test-run.ts <results.json> <test-run.csv>
  *
+ * 기록에 쓴 results.json은 reports/runs/results-<실행 시작 시각>.json으로 복사해 보관한다.
  * 연결: 테스트 이름(describe 포함)에 들어 있는 TC ID(TC-XXX-000)로 행을 찾는다.
  * 판정 기준: docs/test-result-definitions.md
  *   - 처음 실행에서 통과                     → Pass
@@ -15,6 +16,7 @@
  *                                            → Fail, 비고에 재시도 횟수·첫 실패 내용·"원인 조사 필요"
  *   - 통계 재검증(annotation "stats-recheck") 후 통과 → Pass, 비고에 1차 판정 기록
  *   - test.fail()로 표시, 실제 실패          → Fail, 관련 버그는 annotation(type "fail" 등)의 설명에서
+ *                                            에러 목록 중 첫 줄에 버그 번호가 없는 실패가 있으면 비고에 "추가 실패: 원인 조사 필요"
  *   - test.fail()로 표시, 실제 통과          → Fail, 비고에 "버그 수정 여부 확인 필요" (Playwright도 실패로 본다)
  *   - test.fixme()                           → Blocked, 사유는 fixme annotation 설명에서
  *   - test.skip()                            → 갱신하지 않고 경고만 출력
@@ -23,7 +25,7 @@
  * 같은 TC ID가 여러 테스트(프로젝트)에 있으면 Fail > Blocked > Pass 순으로 나쁜 결과를 쓴다.
  * results.json에 없는 TC 행은 그대로 둔다.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { readCsv, writeCsv, type Row } from './csv.ts';
 
 const resultsPath = process.argv[2] ?? 'test-results/results.json';
@@ -31,6 +33,8 @@ const csvPath = process.argv[3] ?? 'tc/test-run.csv';
 
 const TC_ID = /TC-[A-Z]+-\d{3}/g;
 const BUG_ID = /\b(?:C|BUG)-\d+\b/g;
+/** 한 줄에 버그 번호가 있는지 판별 (g 플래그 없음: test()가 lastIndex에 영향받지 않게) */
+const HAS_BUG_ID = /\b(?:C|BUG)-\d+\b/;
 
 type Outcome = 'Pass' | 'Fail' | 'Blocked';
 const SEVERITY: Record<Outcome, number> = { Pass: 0, Blocked: 1, Fail: 2 };
@@ -112,6 +116,13 @@ function judge(t: PwTest, title: string): Verdict | 'skip' {
     const reason = mark?.description ? ` (${mark.description})` : '';
     if (t.status === 'expected') {
       notes.unshift(`test.fail()로 표시한 알려진 실패${reason}`);
+      // 알려진 버그 증상은 assertion 메시지 맨 앞에 버그 번호("C-08: ...")를 붙인다 (utils/checks.ts).
+      // 버그 번호가 없는 실패가 하나라도 있으면 알려진 버그가 아닌 다른 실패가 섞인 것 → 원인 조사 필요
+      const errors = last.errors?.length ? last.errors : last.error ? [last.error] : [];
+      const unknown = errors.filter((e) => !HAS_BUG_ID.test(stripAnsi(e.message ?? '').split('\n')[0]));
+      if (unknown.length > 0) {
+        notes.push(`추가 실패: 원인 조사 필요 (${firstLine(unknown[0].message)}${unknown.length > 1 ? ` 외 ${unknown.length - 1}건` : ''})`);
+      }
     } else {
       notes.unshift(`test.fail()로 표시했으나 통과함 → 버그 수정 여부 확인 필요${reason}`);
     }
@@ -152,6 +163,13 @@ const report = JSON.parse(readFileSync(resultsPath, 'utf8'));
 const runDate = new Date(report.stats?.startTime ?? Date.now());
 const pad = (n: number) => String(n).padStart(2, '0');
 const date = `${runDate.getFullYear()}-${pad(runDate.getMonth() + 1)}-${pad(runDate.getDate())}`;
+
+// 근거 보관: 기록에 쓴 results.json을 실행 시각별로 reports/runs/에 복사한다 (같은 실행은 한 번만)
+const ARCHIVE_DIR = 'reports/runs';
+const stamp = `${date}_${pad(runDate.getHours())}${pad(runDate.getMinutes())}${pad(runDate.getSeconds())}`;
+const archivePath = `${ARCHIVE_DIR}/results-${stamp}.json`;
+mkdirSync(ARCHIVE_DIR, { recursive: true });
+if (!existsSync(archivePath)) copyFileSync(resultsPath, archivePath);
 
 const verdicts = new Map<string, Verdict[]>();
 const warnings: string[] = [];
@@ -222,7 +240,7 @@ writeCsv(csvPath, table);
 
 const total: Record<string, number> = {};
 for (const r of table.rows) total[r['결과']] = (total[r['결과']] ?? 0) + 1;
-console.log(`${csvPath} 갱신 (${date}, results: ${resultsPath})`);
+console.log(`${csvPath} 갱신 (${date}, results: ${resultsPath}, 보관: ${archivePath})`);
 console.log('  이번에 갱신:', Object.keys(summary).length ? summary : '없음');
 console.log('  전체 결과  :', total);
 for (const w of warnings) console.warn('  [경고]', w);

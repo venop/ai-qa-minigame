@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import type { Grade, SuccessBody } from '../../utils/game-api';
-import { expectError, expectOk, must, pre, stateOf } from '../../utils/checks';
+import { expectError, expectOk, expectStateUnchanged, must, pre, softOk, stateOf } from '../../utils/checks';
 import { fillInventory } from '../../utils/preconditions';
 
 /**
@@ -54,9 +54,11 @@ test.describe('GD-GACHA-01 뽑기 비용', () => {
     async ({ api }) => {
       const before = await fillInventory(api, 33, 900);
       pre(before.gems === 900, `젬 900 기대, 실제 ${before.gems}`);
-      const body = expectOk<GachaResult>(await api.gacha(10));
-      expect(body.state.gems).toBe(0);
-      expect(body.state.inventory, '인벤 칸 수').toHaveLength(43);
+      // 거부되면 젬 900·인벤 33칸이 그대로 남으므로 세 확인 모두 C-02 증상
+      softOk<GachaResult>(await api.gacha(10), '', 'C-02');
+      const after = await stateOf(api);
+      expect.soft(after.gems, 'C-02: gems').toBe(0);
+      expect.soft(after.inventory, 'C-02: 인벤 칸 수').toHaveLength(43);
     },
   );
 
@@ -67,6 +69,7 @@ test.describe('GD-GACHA-01 뽑기 비용', () => {
     const after = await stateOf(api);
     expect(after.gems, 'gems 유지').toBe(899);
     expect(after.inventory, '인벤 칸 수 유지').toHaveLength(33);
+    await expectStateUnchanged(api, before);
   });
 
   test('TC-GACHA-027 10연 젬 901', async ({ api }) => {
@@ -89,15 +92,17 @@ test.describe('GD-GACHA-03 10연 보장', () => {
       must(await api.setPity(70), 'set-pity {count:70}');
       must(await api.seed(12346), 'seed {seed:12346}');
 
-      const body = expectOk<GachaResult>(await api.gacha(10));
+      const body = softOk<GachaResult>(await api.gacha(10));
+      if (!body) return; // 200이 아니면 뒤 확인 불가 (버그 번호 없는 실패로 남음)
       const gs = grades(body);
       // seed 12346은 1~9번째에 A 이상이 없어 보장 교체 조건을 항상 만족하도록 고른 시드.
       // 조건이 깨지면 TC 의도(교체 조건에서 천장 S 유지)를 확인할 수 없으므로 Pass가 아니라 사전조건 실패로 멈춘다
       pre(!gs.slice(0, 9).some(isAPlus), `seed 12346의 1~9번째에 A 이상이 있음 (${gs.join('')}). 보장 교체 조건이 아님`);
       branch(`결과 ${gs.join('')}: 1~9번째 A 이상 없음 (보장 교체 조건 만족)`);
 
-      expect(gs[9], 'result.items[9].grade (A로 바뀌지 않음)').toBe('S');
-      expect((await stateOf(api)).pity, 'state.pity').toBe(0);
+      expect.soft(gs[9], 'C-05: result.items[9].grade (A로 바뀌지 않음)').toBe('S');
+      // pity 0은 C-05 상태에서도 기대대로 (천장 판정 뒤 교체) → 버그 번호 없음
+      expect.soft((await stateOf(api)).pity, 'state.pity').toBe(0);
     },
   );
 
@@ -174,8 +179,10 @@ test.describe('GD-GACHA-04 천장', () => {
     must(await api.setPity(79), 'set-pity {count:79}');
 
     // 1. 젬 부족 → 실패, pity 유지
+    const before1 = await stateOf(api);
     expectError(await api.gacha(1), 'INSUFFICIENT_GEMS', '스텝 1');
     expect((await stateOf(api)).pity, '스텝 1 후 pity 유지').toBe(79);
+    await expectStateUnchanged(api, before1, '스텝 1');
 
     // 2. give {gems:2} → 젬 101 (C-02 회피 경로)
     must(await api.give({ gems: 2 }), 'give {gems:2}');

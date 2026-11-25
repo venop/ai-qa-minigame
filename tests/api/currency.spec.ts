@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import type { GameApi, Grade, SuccessBody } from '../../utils/game-api';
-import { expectError, expectOk, must, pre, stateOf } from '../../utils/checks';
+import { expectError, expectOk, expectStateUnchanged, must, pre, softError, softOk, stateOf, tag } from '../../utils/checks';
 import {
   MAX_GOLD,
   enhanceToLevel,
@@ -45,17 +45,20 @@ test.describe('GD-CUR-02 재화 부족 거부', () => {
       const body = expectOk<GachaResult>(await api.gacha(10), `${i + 1}회`);
       expect(body.state.gems, `${i + 1}회 후 gems`).toBe(expected[i]);
     }
+    const before4 = await stateOf(api);
     expectError(await api.gacha(10), 'INSUFFICIENT_GEMS', '4회');
     expect((await stateOf(api)).gems, '4회 후 gems 유지').toBe(300);
+    await expectStateUnchanged(api, before4, '4회');
   });
 
   test.fixme(
     'TC-CUR-005 젬 부족',
     { annotation: { type: 'fixme', description: 'BLOCKED: C-02 (사전조건 "젬 0"을 만들 수 없음: 젬이 비용과 같으면 뽑기가 거부되어 젬이 항상 1 이상 남음)' } },
     async ({ api }) => {
-      await makeGemsZeroInventory33(api);
+      const before = await makeGemsZeroInventory33(api);
       expectError(await api.gacha(1), 'INSUFFICIENT_GEMS');
       expect((await stateOf(api)).gems).toBe(0);
+      await expectStateUnchanged(api, before);
     },
   );
 
@@ -63,6 +66,7 @@ test.describe('GD-CUR-02 재화 부족 거부', () => {
     const s = await makeGoldZeroInventory10(api);
     expectError(await api.enhance(s.inventory[0].id), 'INSUFFICIENT_GOLD');
     expect((await stateOf(api)).gold).toBe(0);
+    await expectStateUnchanged(api, s);
   });
 
   test.fail(
@@ -71,9 +75,11 @@ test.describe('GD-CUR-02 재화 부족 거부', () => {
     async ({ api }) => {
       const before = await fillInventory(api, 33, 100);
       pre(before.gems === 100, `젬 100 기대, 실제 ${before.gems}`);
-      const body = expectOk<GachaResult>(await api.gacha(1));
-      expect(body.state.gems, 'gems (음수 아님)').toBe(0);
-      expect(before.gems - body.state.gems, '차감액').toBe(100);
+      // 거부되면 gems 100이 그대로 남으므로 세 확인 모두 C-02 증상
+      softOk<GachaResult>(await api.gacha(1), '', 'C-02');
+      const after = await stateOf(api);
+      expect.soft(after.gems, 'C-02: gems (음수 아님)').toBe(0);
+      expect.soft(before.gems - after.gems, 'C-02: 차감액').toBe(100);
     },
   );
 
@@ -82,6 +88,7 @@ test.describe('GD-CUR-02 재화 부족 거부', () => {
     pre(before.gems === 99, `젬 99 기대, 실제 ${before.gems}`);
     expectError(await api.gacha(1), 'INSUFFICIENT_GEMS');
     expect((await stateOf(api)).gems, 'gems 유지').toBe(99);
+    await expectStateUnchanged(api, before);
   });
 
   /** reset → 골드 0·인벤 10칸 → 1회 뽑기(새 +0 아이템) → give {gold} */
@@ -104,11 +111,12 @@ test.describe('GD-CUR-02 재화 부족 거부', () => {
   });
 
   test('TC-CUR-010 골드 비용-1', async ({ api }) => {
-    const { itemId } = await goldZeroThenNewItem(api, 999);
+    const { itemId, before } = await goldZeroThenNewItem(api, 999);
     expectError(await api.enhance(itemId), 'INSUFFICIENT_GOLD');
     const after = await stateOf(api);
     expect(after.gold, 'gold 유지').toBe(999);
     expect(after.inventory.find((i) => i.id === itemId)?.level, '아이템 level 유지').toBe(0);
+    await expectStateUnchanged(api, before);
   });
 
   test('TC-CUR-035 젬 비용+1 (1회, 101)', async ({ api }) => {
@@ -261,13 +269,14 @@ test.describe('GD-CUR-05 요청 순차 처리', () => {
       const results = await Promise.all([api.gacha(10), api.gacha(10)]);
       const ok = results.filter((r) => r.status === 200);
       const ng = results.filter((r) => r.status !== 200);
-      expect(ok, `200 응답 수 (${JSON.stringify(results.map((r) => r.status))})`).toHaveLength(1);
-      expect(ng, '실패 응답 수').toHaveLength(1);
-      expectError(ng[0], 'INSUFFICIENT_GEMS');
+      // 동시 요청 처리 결과는 모두 C-03(동시 요청이 순서대로 처리되지 않음) 증상
+      expect.soft(ok, `C-03: 200 응답 수 (${JSON.stringify(results.map((r) => r.status))})`).toHaveLength(1);
+      expect.soft(ng, 'C-03: 실패 응답 수').toHaveLength(1);
+      if (ng[0]) softError(ng[0], 'INSUFFICIENT_GEMS', '실패 응답', { status: 'C-03' });
 
       const after = await stateOf(api);
-      expect(after.gems, '최종 gems (차감 900 한 번)').toBe(100);
-      expect(after.inventory).toHaveLength(43);
+      expect.soft(after.gems, 'C-03: 최종 gems (차감 900 한 번)').toBe(100);
+      expect.soft(after.inventory, 'C-03: 최종 인벤 칸 수').toHaveLength(43);
     },
   );
 
@@ -276,16 +285,17 @@ test.describe('GD-CUR-05 요청 순차 처리', () => {
     { annotation: { type: 'C-03', description: 'C-03 재현 TC: 동시 뽑기 10건이 모두 젬 2900을 응답하고 최종 차감 100·인벤 1칸만 남음' } },
     async ({ api }) => {
       const results = await Promise.all(Array.from({ length: 10 }, () => api.gacha(1)));
-      const bodies = results.map((r, i) => expectOk<GachaResult>(r, `${i + 1}번째`));
+      // 10건 모두 200은 C-03 상태에서도 기대대로라 버그 번호 없음
+      const bodies = results.map((r, i) => softOk<GachaResult>(r, `${i + 1}번째`));
 
-      const gems = bodies.map((b) => b.state.gems).sort((x, y) => y - x);
-      expect(gems, '응답 gems가 2900~2000의 서로 다른 값').toEqual([2900, 2800, 2700, 2600, 2500, 2400, 2300, 2200, 2100, 2000]);
+      const gems = bodies.map((b) => b?.state.gems).sort((x, y) => (y ?? 0) - (x ?? 0));
+      expect.soft(gems, 'C-03: 응답 gems가 2900~2000의 서로 다른 값').toEqual([2900, 2800, 2700, 2600, 2500, 2400, 2300, 2200, 2100, 2000]);
 
       const after = await stateOf(api);
-      expect(after.gems, '최종 gems').toBe(2000);
-      expect(after.inventory).toHaveLength(10);
+      expect.soft(after.gems, 'C-03: 최종 gems').toBe(2000);
+      expect.soft(after.inventory, 'C-03: 최종 인벤 칸 수').toHaveLength(10);
       const ids = after.inventory.map((i) => i.id);
-      expect(new Set(ids).size, 'id 중복 없음').toBe(ids.length);
+      expect.soft(new Set(ids).size, 'id 중복 없음').toBe(ids.length);
     },
   );
 
@@ -313,13 +323,13 @@ test.describe('GD-CUR-05 요청 순차 처리', () => {
       must(await api.setPity(78), 'set-pity {count:78}');
 
       const results = await Promise.all([api.gacha(1), api.gacha(1)]);
-      const bodies = results.map((r, i) => expectOk<GachaResult>(r, `${i + 1}번째`));
-      const grades = bodies.map((b) => b.result.items[0].grade);
-      expect(grades, '두 결과 중 S가 1개 이상').toContain('S');
+      const bodies = results.map((r, i) => softOk<GachaResult>(r, `${i + 1}번째`));
+      const grades = bodies.map((b) => b?.result.items[0].grade);
+      expect.soft(grades, 'C-03: 두 결과 중 S가 1개 이상').toContain('S');
 
       const after = await stateOf(api);
-      expect([0, 1], `최종 pity (${after.pity})`).toContain(after.pity);
-      expect(after.gems).toBe(2800);
+      expect.soft([0, 1], `C-03: 최종 pity (${after.pity})`).toContain(after.pity);
+      expect.soft(after.gems, 'C-03: 최종 gems').toBe(2800);
     },
   );
 
@@ -354,25 +364,28 @@ test.describe('GD-CUR-05 요청 순차 처리', () => {
             order === 'sell→enhance'
               ? await Promise.all([api.sell(itemId), api.enhance(itemId)])
               : await Promise.all([api.enhance(itemId), api.sell(itemId)]).then(([e, s]) => [s, e] as const);
-          const sellBody = expectOk<SellResult>(sell, `${r} 판매`);
-          // 판매가·최종 골드는 soft: C-04(강화 단계가 판매가에 반영)로 실패해도 20회를 끝까지 돌려 처리 순서 횟수를 남긴다
-          expect.soft(sellBody.result.gold, `${r} 판매 result.gold (등급 ${grade})`).toBe(P);
-          if (enhance.status === 200) {
+          const enhanceFirst = enhance.status === 200;
+          // C-04는 강화가 먼저 처리된 회차(강화된 아이템 판매)에서만 판매가 증상으로 본다.
+          // 판매가 먼저 처리된 회차의 판매가 불일치는 C-04가 아니므로 버그 번호를 붙이지 않는다 (추가 실패로 드러나게)
+          const c04 = enhanceFirst ? 'C-04' : undefined;
+          const sellBody = softOk<SellResult>(sell, `${r} 판매`);
+          expect.soft(sellBody?.result.gold, tag(c04, `${r} 판매 result.gold (등급 ${grade})`)).toBe(P);
+          if (enhanceFirst) {
             processed[order].enhanceFirst++;
           } else {
-            expectError(enhance, 'ITEM_NOT_FOUND', `${r} 강화`);
+            softError(enhance, 'ITEM_NOT_FOUND', `${r} 강화`);
             processed[order].sellFirst++;
           }
 
           // 2. 최종 상태
           const after = await stateOf(api);
-          const expectedGold = g0 - (enhance.status === 200 ? 1000 : 0) + P;
-          expect.soft(after.gold, `${r} 최종 gold`).toBe(expectedGold);
-          expect(after.inventory.some((i) => i.id === itemId), `${r} 아이템 ${itemId} 없음`).toBe(false);
-          expect(after.inventory, `${r} 인벤 0칸`).toHaveLength(0);
+          const expectedGold = g0 - (enhanceFirst ? 1000 : 0) + P;
+          expect.soft(after.gold, tag(c04, `${r} 최종 gold`)).toBe(expectedGold);
+          expect.soft(after.inventory.some((i) => i.id === itemId), `${r} 아이템 ${itemId} 없음`).toBe(false);
+          expect.soft(after.inventory, `${r} 인벤 0칸`).toHaveLength(0);
 
           // 3. 다시 강화 → 아이템이 다시 생기지 않음
-          expectError(await api.enhance(itemId), 'ITEM_NOT_FOUND', `${r} 판매 후 강화`);
+          softError(await api.enhance(itemId), 'ITEM_NOT_FOUND', `${r} 판매 후 강화`);
         }
       } finally {
         // 결과 판정에 쓰지 않는 기록용 annotation (update-test-run.ts는 이 type을 보지 않는다)

@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import type { GameApi, Grade, SuccessBody } from '../../utils/game-api';
-import { expectError, expectOk, must, pre, stateOf } from '../../utils/checks';
+import { expectError, expectOk, expectStateUnchanged, must, pre, softOk, stateOf } from '../../utils/checks';
 import { MAX_GOLD, enhanceToLevel, fillInventory, makeInventory50, obtainItemOfGrade } from '../../utils/preconditions';
 
 /**
@@ -40,6 +40,7 @@ test.describe('GD-INV-01 인벤토리 칸', () => {
     // 2. 1회 뽑기
     expectError(await api.gacha(1), 'INVENTORY_FULL', '2:');
     expect((await stateOf(api)).gems, '2: gems 유지').toBe(500);
+    await expectStateUnchanged(api, s, '2:');
   });
 
   test('TC-INV-003 49칸에서 1회', async ({ api }) => {
@@ -61,6 +62,7 @@ test.describe('GD-INV-02 남은 칸 부족 거부', () => {
     const after = await stateOf(api);
     expect(after.gems, 'gems 유지').toBe(1300);
     expect(after.inventory, '인벤 칸 수 유지').toHaveLength(41);
+    await expectStateUnchanged(api, before);
   });
 
   test('TC-INV-006 남은 칸 10, 10연', async ({ api }) => {
@@ -123,6 +125,7 @@ test.describe('GD-INV-03 판매 가격', () => {
 
     expectError(await api.sell(item.id), 'ITEM_NOT_FOUND');
     expect((await stateOf(api)).gold, 'gold 변화 없음').toBe(before.gold);
+    await expectStateUnchanged(api, before);
   });
 });
 
@@ -138,10 +141,10 @@ test.describe('GD-INV-04 강화 단계는 판매가에 영향 없음', () => {
       pre(enhanced.level >= 3, `level 3 이상 기대, 실제 +${enhanced.level}`);
       const before = await stateOf(api);
 
-      const body = expectOk<SellResult>(await api.sell(item.id));
+      const body = softOk<SellResult>(await api.sell(item.id));
       const after = await stateOf(api);
-      expect(body.result.gold, `result.gold (+${enhanced.level})`).toBe(100);
-      expect(after.gold - before.gold, '골드 증가액 (단계 무관)').toBe(100);
+      expect.soft(body?.result.gold, `C-04: result.gold (+${enhanced.level})`).toBe(100);
+      expect.soft(after.gold - before.gold, 'C-04: 골드 증가액 (단계 무관)').toBe(100);
     },
   );
 
@@ -158,10 +161,11 @@ test.describe('GD-INV-04 강화 단계는 판매가에 영향 없음', () => {
       const before = await stateOf(api);
       pre(before.inventory.find((i) => i.id === id)?.level === 10, `아이템 ${id} +10 기대`);
 
-      const body = expectOk<SellResult>(await api.sell(id));
+      const body = softOk<SellResult>(await api.sell(id));
       const after = await stateOf(api);
-      expect(body.result.gold, `result.gold (${grade} +10, 기본가)`).toBe(SELL_PRICE[grade]);
-      expect(after.gold - before.gold, '골드 증가액 = result.gold').toBe(body.result.gold);
+      expect.soft(body?.result.gold, `C-04: result.gold (${grade} +10, 기본가)`).toBe(SELL_PRICE[grade]);
+      // 증가액 = result.gold는 C-04 상태에서도 성립해야 함 → 버그 번호 없음
+      expect.soft(after.gold - before.gold, '골드 증가액 = result.gold').toBe(body?.result.gold);
     },
   );
 });
@@ -192,15 +196,18 @@ test.describe('GD-INV-05 판매 후 골드 최대치', () => {
     { annotation: { type: 'C-06', description: 'C-06 재현 TC: 판매 후 골드가 정확히 최대치가 되면 GOLD_CAP으로 거부됨' } },
     async ({ api }) => {
       const item = await cItemWithGold(api, 99_999_899);
-      const body = expectOk<SellResult>(await api.sell(item.id));
-      expect(body.result.gold).toBe(100);
-      expect(body.state.gold).toBe(MAX_GOLD);
+      // GOLD_CAP으로 거부되면 세 확인 모두 C-06 증상
+      const body = softOk<SellResult>(await api.sell(item.id), '', 'C-06');
+      expect.soft(body?.result.gold, 'C-06: result.gold').toBe(100);
+      expect.soft((await stateOf(api)).gold, 'C-06: state.gold').toBe(MAX_GOLD);
     },
   );
 
   test('TC-INV-018 판매 후 최대치+1', async ({ api }) => {
     const item = await cItemWithGold(api, 99_999_900);
+    const before = await stateOf(api);
     expectError(await api.sell(item.id), 'GOLD_CAP');
+    await expectStateUnchanged(api, before);
     const after = await stateOf(api);
     expect(after.gold, 'gold 유지').toBe(99_999_900);
     expect(after.inventory.some((i) => i.id === item.id), '아이템 인벤에 남음').toBe(true);

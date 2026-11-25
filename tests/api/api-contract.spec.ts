@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import type { GameApi, GameState, Grade, SuccessBody } from '../../utils/game-api';
-import { expectError, expectOk, must, pre, stateOf } from '../../utils/checks';
+import { expectError, expectOk, expectStateUnchanged, must, pre, stateOf } from '../../utils/checks';
 import { fillInventory, makeGoldZeroInventory10 } from '../../utils/preconditions';
 
 /**
@@ -45,10 +45,12 @@ test.describe('GD-API-02 뽑기 횟수 입력', () => {
   });
 
   test('TC-API-005 허용 외 정수', async ({ api }) => {
+    const before = await stateOf(api);
     for (const count of [0, 2, 9, 11, -1, 100]) {
       const res = await api.gacha(count);
       expect.soft(res.status, `count ${count} HTTP 상태`).toBe(400);
       expect.soft(res.body, `count ${count} body`).toEqual({ error: 'INVALID_COUNT' });
+      await expectStateUnchanged(api, before, `count ${count}`);
     }
     expect((await stateOf(api)).gems, 'gems 유지').toBe(3000);
   });
@@ -63,10 +65,12 @@ test.describe('GD-API-02 뽑기 횟수 입력', () => {
       ['필드 없음', () => api.post('/api/gacha', {})],
       ['body 없음', () => api.post('/api/gacha')],
     ];
+    const before = await stateOf(api);
     for (const [label, send] of cases) {
       const res = await send();
       expect.soft(res.status, `${label} HTTP 상태 (body: ${JSON.stringify(res.body)})`).toBe(400);
       expect.soft(res.body, `${label} body`).toEqual({ error: 'INVALID_COUNT' });
+      await expectStateUnchanged(api, before, label);
     }
     expect((await stateOf(api)).gems, 'gems 유지').toBe(3000);
   });
@@ -83,24 +87,30 @@ test.describe('GD-API-03 itemId', () => {
   });
 
   test('TC-API-008 없는 itemId 강화', async ({ api }) => {
+    const before = await stateOf(api);
     expectError(await api.enhance(9999), 'ITEM_NOT_FOUND');
+    await expectStateUnchanged(api, before);
   });
 
   test('TC-API-009 없는 itemId 판매', async ({ api }) => {
+    const before = await stateOf(api);
     expectError(await api.sell(9999), 'ITEM_NOT_FOUND');
+    await expectStateUnchanged(api, before);
   });
 });
 
 // ---------- GD-API-04·05 응답 형식 ----------
 
 test.describe('GD-API-04·05 응답 형식', () => {
-  test('TC-API-012 에러 응답 형식', async ({ request }) => {
+  test('TC-API-012 에러 응답 형식', async ({ request, api }) => {
+    const before = await stateOf(api);
     const res = await request.post('/api/gacha', { data: { count: 5 } });
     expect(res.status()).toBe(400);
     expect(res.headers()['content-type'] ?? '', 'Content-Type').toContain('application/json');
     const body = await res.json();
     expect(Object.keys(body), 'body 키는 error 하나').toEqual(['error']);
     expect(body).toEqual({ error: 'INVALID_COUNT' });
+    await expectStateUnchanged(api, before);
   });
 
   test('TC-API-014 뽑기 성공 응답 형식', async ({ api }) => {
