@@ -18,6 +18,8 @@
  *   - test.fail()로 표시, 실제 통과          → Fail, 비고에 "버그 수정 여부 확인 필요" (Playwright도 실패로 본다)
  *   - test.fixme()                           → Blocked, 사유는 fixme annotation 설명에서
  *   - test.skip()                            → 갱신하지 않고 경고만 출력
+ * 쓰는 열: 수행일, 결과, 수행 방식, 관련 후보·버그, 비고(자동 판정 문구, 매번 덮어씀).
+ * "조사 메모" 열(사람이 적는 조사 경위·확인 분기)은 읽지도 쓰지도 않는다. 열이 없으면 멈춘다.
  * 같은 TC ID가 여러 테스트(프로젝트)에 있으면 Fail > Blocked > Pass 순으로 나쁜 결과를 쓴다.
  * results.json에 없는 TC 행은 그대로 둔다.
  */
@@ -174,7 +176,14 @@ function walk(suite: PwSuite, path: string[]) {
 for (const s of report.suites ?? []) walk(s, []);
 
 // ---------- test-run.csv 갱신 ----------
+const MEMO_COLUMN = '조사 메모';
 const table = readCsv(csvPath);
+if (!table.header.includes(MEMO_COLUMN)) {
+  console.error(`${csvPath}에 "${MEMO_COLUMN}" 열이 없습니다. 사람이 적은 메모를 비고와 섞지 않도록 열을 먼저 추가하세요.`);
+  process.exit(1);
+}
+/** 이 스크립트가 쓰는 열. 그 밖의 열(조사 메모 등)은 그대로 둔다 */
+const WRITABLE = new Set(['수행일', '결과', '수행 방식', '관련 후보·버그', '비고']);
 const byId = new Map<string, Row>(table.rows.map((r) => [r['TC_ID'], r]));
 const summary: Record<string, number> = {};
 
@@ -192,14 +201,20 @@ for (const [id, vs] of verdicts) {
     notes.push(`이전 결과 ${prev}${prevBugs ? `(${prevBugs})` : ''}`);
   }
 
-  row['수행일'] = date;
-  row['결과'] = worst.outcome;
-  row['수행 방식'] = '자동';
   const bugs = uniq(vs.flatMap((v) => (v.outcome === worst.outcome ? v.bugs : []))).join(', ');
   const keepPrev = vs.every((v) => v.outcome !== worst.outcome || v.keepPrevBugs !== false);
-  // Fail/Blocked인데 annotation에 버그 ID가 없으면 기존 연결을 유지한다
-  row['관련 후보·버그'] = bugs || (worst.outcome === 'Pass' || !keepPrev ? '' : prevBugs);
-  row['비고'] = notes.join(' / ');
+  const update: Row = {
+    수행일: date,
+    결과: worst.outcome,
+    '수행 방식': '자동',
+    // Fail/Blocked인데 annotation에 버그 ID가 없으면 기존 연결을 유지한다
+    '관련 후보·버그': bugs || (worst.outcome === 'Pass' || !keepPrev ? '' : prevBugs),
+    비고: notes.join(' / '),
+  };
+  for (const [k, v] of Object.entries(update)) {
+    if (!WRITABLE.has(k)) throw new Error(`쓰면 안 되는 열: ${k}`);
+    row[k] = v;
+  }
   summary[worst.outcome] = (summary[worst.outcome] ?? 0) + 1;
 }
 
