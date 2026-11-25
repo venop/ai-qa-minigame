@@ -50,6 +50,13 @@
 - 원격에 푸시할 때는 main만 푸시한다 (`--all`, `--mirror` 금지).
 - `backup/` 브랜치는 로컬 전용이다 (예: `backup/before-history-cleanup`는 이력 정리 전 상태라 정리 전 결과 파일이 남아 있음).
 
+## 작업 방식
+- 파일 수정은 편집 도구(Edit/Write)로 한다. sed 같은 셸 명령으로 고치지 않는다. CSV 줄바꿈은 `.gitattributes`(`*.csv text eol=crlf`)가 맞춘다.
+- 반복해서 쓰는 코드는 `node -e`로 쓰지 말고 `scripts/` 아래 파일로 만들어 `node scripts/...`로 실행한다.
+  - 결과 요약: `node scripts/summarize-results.ts [results.json] [--errors] [--ann[=type,...]] [--received]`
+  - 조사 메모 기록: `node scripts/set-memo.ts <TC_ID> <메모> [--append]`
+- 커밋 전에는 반드시 멈추고, 테스트 결과 요약과 바뀐 파일 목록(`git diff --stat`)을 보여준 뒤 사용자가 승인하면 커밋한다. auto 모드에서도 동일.
+
 ## 회고
 - 단계가 끝나면 `docs/retro-log.md`에 AI가 틀린 것, 잘한 것, QA가 막은 곳을 추가한다.
 
