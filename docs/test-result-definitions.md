@@ -36,6 +36,7 @@ TC 수행 결과는 `tc/test-run.csv`에 기록한다. TC 정의(`tc/testcases.c
 | `stats-recheck` | 통계 TC 1차 판정에 걸려 새 표본으로 재검증함 | 재검증 통과면 Pass, 비고에 기록 |
 | `seed-change`, `precondition` | TC 사전조건에 정해 둔 절차(시드 변경, 강화 반복, 골드 재지급 등) 기록 | 결과에 영향 없음 |
 | `order-count` | 동시성 TC에서 관찰한 처리 순서별 횟수 기록 (TC-CUR-032) | 결과에 영향 없음 |
+| `branch` | 시드 고정 TC에서 기대결과의 어느 분기를 확인했는지 기록 (GACHA) | 결과에 영향 없음 |
 
 - 사전조건 함수(`utils/preconditions.ts`)가 "사전조건 실패"로 멈추면 Blocked로 반영한다. 막은 원인 번호는 사람이 확인해 채운다.
 - 테스트 이름에 TC ID가 없는 테스트(공통 도구 확인 등)는 반영하지 않는다.

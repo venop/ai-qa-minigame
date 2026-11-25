@@ -119,9 +119,9 @@ TC-GACHA-010,GD-GACHA-03,보장 교체 위치는 10번째,경계값,P2,"확률 �
 TC-GACHA-009와 같은 데이터 사용","1. 10연 1,002회의 자리별 A 이상 비율 집계","1~9번째 자리 A 이상 비율 각 약 10% (3σ 7.2~12.8%)
 10번째 자리 A 이상 비율 약 44.9% (= 10% + 0.9^10)
 10번째 자리 S 비율 약 1% (교체는 A로만)",통계,Y,N,@stats. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림
-TC-GACHA-011,GD-GACHA-03,천장 S가 10번째면 그대로 S,경계값,P1,reset → set-pity {count:70},"1. POST /api/gacha {count:10}
+TC-GACHA-011,GD-GACHA-03,천장 S가 10번째면 그대로 S,경계값,P1,reset → set-pity {count:70} → seed {seed:12346},"1. POST /api/gacha {count:10}
 2. GET /api/state","1: HTTP 200, result.items[9].grade=""S"" (A로 바뀌지 않음)
-2: state.pity=0",API,Y,Y,TC-GACHA-016을 1차 대상에서 빼면서 그 TC의 state.pity=0 확인을 여기로 옮김
+2: state.pity=0",API,Y,Y,TC-GACHA-016을 1차 대상에서 빼면서 그 TC의 state.pity=0 확인을 여기로 옮김. seed 12346 추가 (2026-11-25): pity 70에서 1~9번째에 A 이상이 없어 보장 교체 조건을 항상 만족 (시드 없으면 1~9번째에 A 이상이 나올 때 교체가 일어나지 않아 TC 의도를 확인하지 못함)
 TC-GACHA-012,GD-GACHA-03,천장 S 포함 10연은 교체 없음,예외,P2,"확률 검증용 서버는 GACHA_DELAY_MS=0으로 실행
 반복 단위: reset → set-pity {count:79}","1. 반복 단위마다 POST /api/gacha {count:10} 1회
 2. 1,000단위 반복, 10번째 자리 등급 집계","모든 회차 result.items[0].grade=""S""
@@ -179,6 +179,9 @@ state.pity = 10 - (마지막 S의 위치), 3~10번째에 S가 없으면 8",API,Y
 TC-GACHA-032,GD-GACHA-05,남은 횟수 표시 경계 (pity 1·78),경계값,P1,reset → set-pity {count:1} → 브라우저 접속,"1. 상단 남은 횟수 읽기
 2. set-pity {count:78} → 새로고침 → 상단 남은 횟수 읽기","1: 화면 문구 ""천장까지 남은 횟수: 79""
 2: 화면 문구 ""천장까지 남은 횟수: 2""",UI,Y,Y,pity 0(TC-GACHA-020)·1·78·79(TC-GACHA-022). 후보 C-01 영향
+TC-GACHA-033,GD-GACHA-03,10연 보장 교체 (천장 무관),정상,P1,"reset → seed {seed:12346} (pity 0, 천장 미개입)","1. POST /api/gacha {count:10}
+2. GET /api/state","1: HTTP 200, result.items[0]~[8]에 A 이상 없음(시드 확인), result.items[9].grade는 A 또는 S (A 이상 최소 1개)
+2: state.pity는 10번째가 S면 0, 아니면 10",API,Y,Y,기본 10연 보장을 결정적으로 확인 (TC-GACHA-009·010은 통계 TC). seed 12346: 1~9번째에 A 이상이 없어 보장 교체 조건을 항상 만족. 1~9번째에 A 이상이 나오면 시드가 바뀐 것이므로 사전조건 실패로 멈춤
 TC-INV-001,GD-INV-01,아이템 1개당 1칸,정상,P1,reset,"1. POST /api/gacha {count:10}
 2. GET /api/state","inventory 길이 10, id 10개 모두 서로 다름, 각 level=0, grade ∈ {S,A,B,C}",API,Y,Y,
 TC-INV-002,GD-INV-01,50칸 가득,경계값,P1,"reset → give {gems:2000} → POST /api/gacha {count:10} ×5 (인벤 50칸, 젬 500)","1. GET /api/state

@@ -36,25 +36,25 @@ TC-CUR-034,,N/A,수동,,"자동화 대상 아님 (서버 재시작 필요, 수�
 TC-CUR-035,2026-11-25,Pass,자동,,
 TC-CUR-036,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-CUR-037,2026-11-25,Pass,자동,,
-TC-GACHA-001,,Not Run,자동,,
-TC-GACHA-002,,Not Run,자동,,
-TC-GACHA-003,,Not Run,자동,C-02,C-02 재현 TC (수행하면 Fail이 나와야 함). 사전조건 경로 변경 (C-02 회피)
-TC-GACHA-004,,Not Run,자동,,"사전조건 경로 변경 (C-02 회피, testcases.csv 비고 참고)"
+TC-GACHA-001,2026-11-25,Pass,자동,,
+TC-GACHA-002,2026-11-25,Pass,자동,,
+TC-GACHA-003,2026-11-25,Fail,자동,C-02,test.fail()로 표시한 알려진 실패
+TC-GACHA-004,2026-11-25,Pass,자동,,
 TC-GACHA-005,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-GACHA-006,,N/A,자동,,"1차 범위 밖 (통계 TC, 장시간 실행)"
 TC-GACHA-007,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-GACHA-008,,N/A,자동,,"1차 범위 밖 (통계 TC, 장시간 실행)"
 TC-GACHA-009,,N/A,자동,,"1차 범위 밖 (통계 TC, 장시간 실행)"
 TC-GACHA-010,,N/A,자동,,"1차 범위 밖 (통계 TC, 장시간 실행)"
-TC-GACHA-011,,Not Run,자동,,
+TC-GACHA-011,2026-11-25,Fail,자동,C-05,"seed 12346 추가 후 수행 (testcases.csv 비고). 첫 실행에서 실패(10번째 A, pity 0) → curl 직접 호출로 재현해 게임 문제로 확인(C-05 등록) → test.fail()로 표시한 알려진 실패"
 TC-GACHA-012,,N/A,자동,,"1차 범위 밖 (통계 TC, 장시간 실행)"
-TC-GACHA-013,,Not Run,자동,,
-TC-GACHA-014,,Not Run,자동,,
-TC-GACHA-015,,Not Run,자동,,
+TC-GACHA-013,2026-11-25,Pass,자동,,
+TC-GACHA-014,2026-11-25,Pass,자동,,"확인 분기: seed 12345 결과 CBCCCBACCC, S 없음 → pity 10 (S 있는 분기는 TC-GACHA-017에서 확인)"
+TC-GACHA-015,2026-11-25,Pass,자동,,"확인 분기: A=C(pity 79) → B=S(pity 0), 79→80 전환 분기"
 TC-GACHA-016,,N/A,자동,,"1차 범위 밖 (TC-GACHA-011와 같은 검증, 중복 정리)"
-TC-GACHA-017,,Not Run,자동,,
+TC-GACHA-017,2026-11-25,Pass,자동,,"확인 분기: 결과 CBCCSCBACC, 5번째 S → pity 5"
 TC-GACHA-018,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
-TC-GACHA-019,,Not Run,자동,,C-02 때문에 사전조건 경로 변경 (99 → give 2 → 101)
+TC-GACHA-019,2026-11-25,Pass,자동,,
 TC-GACHA-020,2026-11-25,Fail,수동,C-01,브라우저 확인: pity 0에서 화면 79 (기대 80)
 TC-GACHA-021,2026-11-25,Fail,수동,C-01,"브라우저 확인: seed 12345, 10연 후 pity 10에서 화면 69 (기대 70)"
 TC-GACHA-022,2026-11-25,Fail,수동,C-01,브라우저 확인: pity 79에서 화면 0 (기대 1)
@@ -62,12 +62,13 @@ TC-GACHA-023,2026-11-25,Fail,수동,C-01,"브라우저 확인: pity 79에서 1�
 TC-GACHA-024,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-GACHA-025,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-GACHA-026,,N/A,자동,,"1차 범위 밖 (통계 TC, 장시간 실행)"
-TC-GACHA-027,,Not Run,자동,,
+TC-GACHA-027,2026-11-25,Pass,자동,,
 TC-GACHA-028,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
-TC-GACHA-029,,Not Run,자동,,
+TC-GACHA-029,2026-11-25,Pass,자동,,"확인 분기: 결과 CBCCCBACCC, S 없음 → pity 79 (10번째는 79회째라 확정 아님)"
 TC-GACHA-030,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-GACHA-031,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-GACHA-032,,Not Run,자동,,
+TC-GACHA-033,2026-11-25,Pass,자동,,"확인 분기: seed 12346 결과 BCBBCCBCCA, 1~9번째 A 이상 없음 → 10번째 A, pity 10"
 TC-INV-001,,Not Run,자동,,
 TC-INV-002,,Not Run,자동,,
 TC-INV-003,,Not Run,자동,,
