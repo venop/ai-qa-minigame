@@ -147,3 +147,11 @@
   - tests/api 전체를 한 번에 수행해 기록하고, results.json을 reports/runs/에 보관하게 함.
 - QA가 막은 곳
   - 독립 검토를 따로 돌려 위 문제를 찾고, 22개 항목 중 이번에 처리할 범위(R-01·02·03·05·06·07)를 정함.
+
+## 4단계 UI 준비: 권한 설정 (.claude/settings.json)
+- AI가 틀린 것
+  - deny 규칙을 넣은 뒤 실제로 시험해 보니 파일 도구는 상대 경로 규칙에 걸리지 않았음. 홈 기준 경로로 보완
+    - 상대 경로 `Read(../minigame-app/**)`만 있을 때: 셸 `ls ../minigame-app`은 거부됐지만, Read(폴더 경로)는 EISDIR까지 진행했고 Glob·Grep은 "No files found"·"0 files"라 막혔는지 판단할 수 없었음
+    - `Read(~/minigame-app/**)` 등 4줄 추가 후 minigame-app·minigame-secret 모두 Read·Glob·Grep에서 권한 거부 메시지 확인
+- QA가 막은 곳
+  - "결과 없음"을 차단으로 보지 않고, 세 도구 모두 권한 거부 메시지가 나와야 저장하도록 기준을 정함
