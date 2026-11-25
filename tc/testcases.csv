@@ -7,8 +7,8 @@ TC-CUR-004,GD-CUR-02,재화 부족 거부,정상,P1,reset,"1. POST /api/gacha {c
 4회: HTTP 400 {error:""INSUFFICIENT_GEMS""}, gems=300 유지",API,Y,Y,
 TC-CUR-005,GD-CUR-02,젬 부족,예외,P1,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸)",1. POST /api/gacha {count:1},"HTTP 400 {error:""INSUFFICIENT_GEMS""}, state.gems=0",API,Y,Y,
 TC-CUR-006,GD-CUR-02,골드 부족,예외,P1,"reset → POST /api/gacha {count:10} → 인벤 아이템 10개에 각각 POST /api/enhance 1회 (모두 +0이라 1회 비용 1,000 ×10 → 골드 0, 젬 2,100, 인벤 10칸)",1. 인벤 아이템 1개에 POST /api/enhance,"HTTP 400 {error:""INSUFFICIENT_GOLD""}, state.gold=0",API,Y,Y,
-TC-CUR-007,GD-CUR-02,젬 정확히 비용만큼,경계값,P1,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → give {gems:100}",1. POST /api/gacha {count:1},"HTTP 200, state.gems=0 (음수 아님), 차감액 = 100",API,Y,Y,
-TC-CUR-008,GD-CUR-02,젬 비용-1,경계값,P1,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → give {gems:99}",1. POST /api/gacha {count:1},"HTTP 400 {error:""INSUFFICIENT_GEMS""}, state.gems=99 유지",API,Y,Y,
+TC-CUR-007,GD-CUR-02,젬 정확히 비용만큼,경계값,P1,"reset → give {gems:100} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 100, 인벤 33칸)",1. POST /api/gacha {count:1},"HTTP 200, state.gems=0 (음수 아님), 차감액 = 100",API,Y,Y,C-02 때문에 사전조건 경로 변경 (give를 뽑기 앞으로 옮겨 젬 0을 거치지 않음. 최종 젬·인벤 칸 수·pity는 원래 경로와 같음)
+TC-CUR-008,GD-CUR-02,젬 비용-1,경계값,P1,"reset → give {gems:99} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 99, 인벤 33칸)",1. POST /api/gacha {count:1},"HTTP 400 {error:""INSUFFICIENT_GEMS""}, state.gems=99 유지",API,Y,Y,C-02 때문에 사전조건 경로 변경 (give를 뽑기 앞으로 옮겨 젬 0을 거치지 않음. 최종 젬·인벤 칸 수·pity는 원래 경로와 같음)
 TC-CUR-009,GD-CUR-02,골드 정확히 비용만큼,경계값,P1,"reset → POST /api/gacha {count:10} → 인벤 아이템 10개에 각각 POST /api/enhance 1회 (모두 +0이라 1회 비용 1,000 ×10 → 골드 0, 젬 2,100, 인벤 10칸) → POST /api/gacha {count:1}(새 +0 아이템) → give {gold:1000}",1. 새 +0 아이템에 POST /api/enhance,"HTTP 200, state.gold=0 (음수 아님), 차감액 = 1,000",API,Y,Y,
 TC-CUR-010,GD-CUR-02,골드 비용-1,경계값,P1,"reset → POST /api/gacha {count:10} → 인벤 아이템 10개에 각각 POST /api/enhance 1회 (모두 +0이라 1회 비용 1,000 ×10 → 골드 0, 젬 2,100, 인벤 10칸) → POST /api/gacha {count:1}(새 +0 아이템) → give {gold:999}",1. 새 +0 아이템에 POST /api/enhance,"HTTP 400 {error:""INSUFFICIENT_GOLD""}, state.gold=999 유지, 아이템 level=0 유지",API,Y,Y,
 TC-CUR-011,GD-CUR-03,최대 보유량 도달,정상,P2,reset,"1. give {gold:99989999, gems:996999}
@@ -19,9 +19,9 @@ TC-CUR-013,"GD-CUR-03, D-08",최대치 화면 표시,UI,P3,"reset → give {gold
 TC-CUR-014,GD-CUR-04,성공 행동은 반영,정상,P1,reset → seed {seed:12345},"1. GET /api/state (전)
 2. POST /api/gacha {count:1}
 3. GET /api/state (후)","HTTP 200, 차감액 = 100, inventory 개수 +1, pity는 결과가 S면 0 아니면 +1",API,Y,Y,실패 TC들과 대조용 기준
-TC-CUR-015,GD-CUR-04,젬 부족 시 상태 유지,예외,P1,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → give {gems:899} → set-pity {count:50}","1. GET /api/state (전)
+TC-CUR-015,GD-CUR-04,젬 부족 시 상태 유지,예외,P1,"reset → give {gems:899} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 899, 인벤 33칸) → set-pity {count:50}","1. GET /api/state (전)
 2. POST /api/gacha {count:10}
-3. GET /api/state (후)","HTTP 400 {error:""INSUFFICIENT_GEMS""}, 행동 전후 GET /api/state 완전 일치 (gold, gems, pity, inventory 각 항목의 id·grade·level과 개수) (gems=899, pity=50, 인벤 33칸)",API,Y,Y,일부만 뽑히는 부분 처리 없음 확인
+3. GET /api/state (후)","HTTP 400 {error:""INSUFFICIENT_GEMS""}, 행동 전후 GET /api/state 완전 일치 (gold, gems, pity, inventory 각 항목의 id·grade·level과 개수) (gems=899, pity=50, 인벤 33칸)",API,Y,Y,일부만 뽑히는 부분 처리 없음 확인. C-02 때문에 사전조건 경로 변경 (give를 뽑기 앞으로 옮겨 젬 0을 거치지 않음. 최종 젬·인벤 칸 수·pity는 원래 경로와 같음)
 TC-CUR-016,GD-CUR-04,인벤 가득 시 천장 유지(1회),예외,P1,"reset → give {gems:2000} → POST /api/gacha {count:10} ×5 (인벤 50칸, 젬 500) → set-pity {count:79}","1. GET /api/state (전)
 2. POST /api/gacha {count:1}
 3. GET /api/state (후)","HTTP 400 {error:""INVENTORY_FULL""}, 행동 전후 GET /api/state 완전 일치 (gold, gems, pity, inventory 각 항목의 id·grade·level과 개수) (pity=79, gems=500)",API,Y,Y,
@@ -46,9 +46,9 @@ TC-CUR-022,GD-CUR-04,없는 아이템 시 상태 유지,예외,P2,reset → POST
 4. GET /api/state (후)","2·3: HTTP 400 {error:""ITEM_NOT_FOUND""}, 행동 전후 GET /api/state 완전 일치 (gold, gems, pity, inventory 각 항목의 id·grade·level과 개수)",API,Y,N,
 TC-CUR-023,GD-CUR-05,순차 처리,정상,P1,reset,"1. POST /api/gacha {count:1} (응답 A)
 2. POST /api/gacha {count:1} (응답 B)","A.state.gems=2900, B.state.gems=2800, B.state.inventory에 A의 아이템 id 포함(앞 결과 반영)",API,Y,Y,
-TC-CUR-024,GD-CUR-05,"동시 10연 2건, 젬 1건분",동시성,P1,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → give {gems:1000}","1. POST /api/gacha {count:10} 2건을 Promise.all로 동시에 보냄
+TC-CUR-024,GD-CUR-05,"동시 10연 2건, 젬 1건분",동시성,P1,"reset → give {gems:1000} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 1,000, 인벤 33칸)","1. POST /api/gacha {count:10} 2건을 Promise.all로 동시에 보냄
 2. GET /api/state","정확히 1건 HTTP 200, 1건 HTTP 400 {error:""INSUFFICIENT_GEMS""}
-최종 gems=100 (차감액 = 900 한 번), 인벤 43칸",API,Y,Y,
+최종 gems=100 (차감액 = 900 한 번), 인벤 43칸",API,Y,Y,C-02 때문에 사전조건 경로 변경 (give를 뽑기 앞으로 옮겨 젬 0을 거치지 않음. 최종 젬·인벤 칸 수·pity는 원래 경로와 같음)
 TC-CUR-025,GD-CUR-05,동시 1회 뽑기 10건,동시성,P1,reset,"1. POST /api/gacha {count:1} 10건 동시
 2. GET /api/state","10건 모두 HTTP 200, 각 응답 state.gems가 2900~2000의 서로 다른 값
 최종 gems=2000 (차감액 = 1,000), 인벤 10칸, id 중복 없음",API,Y,Y,
@@ -91,8 +91,8 @@ TC-GACHA-001,GD-GACHA-01,1회 뽑기 비용,정상,P1,reset,"1. GET /api/state (
 TC-GACHA-002,GD-GACHA-01,10연 비용,정상,P1,reset,"1. GET /api/state (전)
 2. POST /api/gacha {count:10}
 3. GET /api/state (후)","HTTP 200, 차감액 = 900 (gems 3000→2100), result.items 10개, 인벤 +10",API,Y,Y,
-TC-GACHA-003,GD-GACHA-01,10연 젬 정확히 900,경계값,P1,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → give {gems:900}",1. POST /api/gacha {count:10},"HTTP 200, state.gems=0, 인벤 43칸",API,Y,Y,
-TC-GACHA-004,GD-GACHA-01,10연 젬 899,경계값,P1,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → give {gems:899}",1. POST /api/gacha {count:10},"HTTP 400 {error:""INSUFFICIENT_GEMS""}, gems=899 유지, 인벤 33칸 유지",API,Y,Y,1회 뽑기 8번 분량이 있어도 부분 처리 안 함
+TC-GACHA-003,GD-GACHA-01,10연 젬 정확히 900,경계값,P1,"reset → give {gems:900} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 900, 인벤 33칸)",1. POST /api/gacha {count:10},"HTTP 200, state.gems=0, 인벤 43칸",API,Y,Y,C-02 때문에 사전조건 경로 변경 (give를 뽑기 앞으로 옮겨 젬 0을 거치지 않음. 최종 젬·인벤 칸 수·pity는 원래 경로와 같음)
+TC-GACHA-004,GD-GACHA-01,10연 젬 899,경계값,P1,"reset → give {gems:899} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 899, 인벤 33칸)",1. POST /api/gacha {count:10},"HTTP 400 {error:""INSUFFICIENT_GEMS""}, gems=899 유지, 인벤 33칸 유지",API,Y,Y,1회 뽑기 8번 분량이 있어도 부분 처리 안 함. C-02 때문에 사전조건 경로 변경 (give를 뽑기 앞으로 옮겨 젬 0을 거치지 않음. 최종 젬·인벤 칸 수·pity는 원래 경로와 같음)
 TC-GACHA-005,"GD-GACHA-01, D-08",뽑기 버튼 비용 표시 반영,UI,P2,reset → 브라우저 접속,"1. 뽑기 화면에서 1회 버튼 클릭 → 상단 젬 읽기
 2. 10연 버튼 클릭 → 상단 젬 읽기","1: 상단 젬 ""2,900""
 2: 상단 젬 ""2,000""",UI,Y,N,D-08

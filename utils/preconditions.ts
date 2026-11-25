@@ -62,7 +62,32 @@ export async function fillInventory(api: GameApi, count: number, extraGems = 0):
   return after;
 }
 
-/** reset → 10연 ×3 → 1회 ×3 : 젬 0, 인벤 33칸 */
+/**
+ * reset → 10연 ×1 → 인벤 아이템 10개에 각각 강화 1회 : 골드 0, 젬 2,100, 인벤 10칸
+ * (모두 +0이라 1회 비용 1,000 × 10 = 10,000. 강화 성공·실패와 관계없이 골드는 0. 아이템 단계는 +0 또는 +1)
+ * 시작 상태는 reset 직후여야 한다.
+ */
+export async function makeGoldZeroInventory10(api: GameApi): Promise<GameState> {
+  const before = await getState(api);
+  if (before.gold !== 10000 || before.gems !== 3000 || before.inventory.length !== 0) {
+    throw new Error(`사전조건 실패: makeGoldZeroInventory10은 reset 직후에서 시작해야 함 (${JSON.stringify(before)})`);
+  }
+  const drawn = ok(await api.gacha(10), 'POST /api/gacha {count:10}') as any;
+  for (const { id } of drawn.result.items as { id: number }[]) {
+    ok(await api.enhance(id), `POST /api/enhance {itemId:${id}}`);
+  }
+  const after = await getState(api);
+  if (after.gold !== 0 || after.gems !== 2100 || after.inventory.length !== 10) {
+    throw new Error(`사전조건 실패: 골드 0·젬 2,100·인벤 10칸 기대, 실제 골드 ${after.gold}·젬 ${after.gems}·인벤 ${after.inventory.length}칸`);
+  }
+  return after;
+}
+
+/**
+ * reset → 10연 ×3 → 1회 ×3 : 젬 0, 인벤 33칸
+ * 주의: C-02(젬이 비용과 같으면 뽑기 거부) 때문에 현재 서버에서는 마지막 1회가 실패해 만들 수 없다.
+ * 젬 0이 아닌 값(예: 99, 899)이 필요하면 fillInventory(api, 33, 젬값)으로 give를 먼저 해서 만든다.
+ */
 export async function makeGemsZeroInventory33(api: GameApi): Promise<GameState> {
   const state = await fillInventory(api, 33, 0);
   if (state.gems !== 0) throw new Error(`사전조건 실패: 젬 0 기대, 실제 ${state.gems}`);
@@ -114,7 +139,8 @@ export async function obtainItemOfGrade(
     const hit = drawn.find((d) => d.grade === grade);
     if (hit) {
       if (n > 0) {
-        annotate('retry', `${grade}등급 확보: 시드 ${seeds.slice(0, n).join(', ')}에서 없어 시드 ${seed}로 변경 (reset 후 재시도)`);
+        // TC 사전조건에 정해 둔 절차라 실패 후 재시도("retry")가 아니다. 결과 판정에 쓰지 않는다
+        annotate('seed-change', `${grade}등급 확보: 시드 ${seeds.slice(0, n).join(', ')}에서 없어 시드 ${seed}로 변경 (reset 후 재시도)`);
       }
       const item = body.state.inventory.find((i: Item) => i.id === hit.id);
       return { item, seed, drawn };

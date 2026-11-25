@@ -1,7 +1,9 @@
 import { test, expect } from '../../fixtures';
 import {
   enhanceToLevel,
+  fillInventory,
   makeGemsZeroInventory33,
+  makeGoldZeroInventory10,
   makeInventory50,
   obtainItemOfGrade,
   setGoldExact,
@@ -24,10 +26,30 @@ test.describe('공통 도구 확인', () => {
     expect(res.body).toEqual({ error: 'INVALID_COUNT' });
   });
 
-  test('젬 0·인벤 33칸', async ({ api }) => {
-    const s = await makeGemsZeroInventory33(api);
-    expect(s.gems).toBe(0);
-    expect(s.inventory).toHaveLength(33);
+  test.fixme(
+    '젬 0·인벤 33칸',
+    { annotation: { type: 'fixme', description: 'BLOCKED: C-02 (사전조건을 만들 수 없음)' } },
+    async ({ api }) => {
+      const s = await makeGemsZeroInventory33(api);
+      expect(s.gems).toBe(0);
+      expect(s.inventory).toHaveLength(33);
+    },
+  );
+
+  test('젬 N·인벤 33칸 (give 먼저, C-02 회피 경로)', async ({ api }) => {
+    for (const gems of [99, 100, 899, 900, 1000]) {
+      await api.reset();
+      const s = await fillInventory(api, 33, gems);
+      expect(s.gems, `give ${gems} 먼저`).toBe(gems);
+      expect(s.inventory).toHaveLength(33);
+    }
+  });
+
+  test('골드 0·젬 2,100·인벤 10칸', async ({ api }) => {
+    const s = await makeGoldZeroInventory10(api);
+    expect(s.gold).toBe(0);
+    expect(s.gems).toBe(2100);
+    expect(s.inventory).toHaveLength(10);
   });
 
   test('인벤 50칸', async ({ api }) => {

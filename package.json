@@ -7,7 +7,8 @@
     "doc": "docs"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test-run": "node scripts/update-test-run.ts"
   },
   "keywords": [],
   "author": "",
