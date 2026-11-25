@@ -194,7 +194,7 @@ TC-INV-006,GD-INV-02,"남은 칸 10, 10연",경계값,P1,"reset → give {gems:2
 TC-INV-007,GD-INV-02,판매로 칸 확보 후 뽑기,정상,P2,"reset → give {gems:2000} → POST /api/gacha {count:10} ×5 (인벤 50칸, 젬 500)","1. 인벤 아이템 1개 POST /api/sell
 2. POST /api/gacha {count:1}","1: HTTP 200, 인벤 49칸
 2: HTTP 200, 인벤 50칸",API,Y,N,
-TC-INV-008,"GD-INV-02, D-01",젬 부족 + 인벤 가득 동시,예외,P3,"reset → give {gems:2000} → POST /api/gacha {count:10} ×5 (인벤 50칸, 젬 500)","1. POST /api/gacha {count:10} (젬 500 < 900, 남은 칸 0)","HTTP 400 {error:""INVENTORY_FULL""} (인벤 상태가 재화보다 먼저), 행동 전후 GET /api/state 완전 일치 (gold, gems, pity, inventory 각 항목의 id·grade·level과 개수)",API,Y,N,D-01로 확정
+TC-INV-008,"GD-INV-02, D-01",젬 부족 + 인벤 가득 동시,예외,P3,"reset → give {gems:2000} → POST /api/gacha {count:10} ×5 (인벤 50칸, 젬 500)","1. POST /api/gacha {count:10} (젬 500 < 900, 남은 칸 0)","HTTP 400 {error:""INVENTORY_FULL""} (인벤 상태가 재화보다 먼저), 행동 전후 GET /api/state 완전 일치 (gold, gems, pity, inventory 각 항목의 id·grade·level과 개수)",API,Y,Y,D-01로 확정. 1차 대상 Y로 변경 (2026-11-25): D-01 인벤 상태 > 재화 우선순위 확인
 TC-INV-009,GD-INV-03,C 판매 100,정상,P1,"reset → seed {seed:12345} → POST /api/gacha {count:10} → state.inventory에서 grade=C 아이템 1개 선택(없으면 시드를 바꿔 다시 확보, 사용한 시드를 비고에 기록)","1. GET /api/state (전)
 2. C 아이템 POST /api/sell
 3. GET /api/state (후)","HTTP 200, result.gold=100, 골드 증가액 = 100, 해당 id 인벤에서 사라짐, 인벤 -1",API,Y,Y,
@@ -262,7 +262,7 @@ TC-API-004,GD-API-02,허용 횟수 1·10,정상,P1,reset,"1. POST /api/gacha {co
 2. POST /api/gacha {count:10}","1: HTTP 200, result.items 1개
 2: HTTP 200, result.items 10개",API,Y,Y,
 TC-API-005,GD-API-02,허용 외 정수,경계값,P1,reset,"1. count = 0, 2, 9, 11, -1, 100 각각 POST /api/gacha","모두 HTTP 400 {error:""INVALID_COUNT""}, gems=3000 유지",API,Y,Y,유형 예외 → 경계값 (count 0·2·9·11은 허용값 1·10 바로 옆 값)
-TC-API-006,"GD-API-02, D-02",숫자 아닌 값,예외,P2,reset,"1. count = ""1""(문자열), 1.5, null, true, 필드 없음, body 없음 각각 POST /api/gacha","모두 HTTP 400 {error:""INVALID_COUNT""}, gems=3000 유지",API,Y,N,"D-02로 확정 (문자열 ""1""·""10""도 거부)"
+TC-API-006,"GD-API-02, D-02",숫자 아닌 값,예외,P2,reset,"1. count = ""1""(문자열), ""10""(문자열), 1.5, null, true, 필드 없음, body 없음 각각 POST /api/gacha","모두 HTTP 400 {error:""INVALID_COUNT""}, gems=3000 유지",API,Y,Y,"D-02로 확정 (문자열 ""1""·""10""도 거부). 1차 대상 Y로 변경 (2026-11-25): 자동화 비용이 낮고 형식 혼동은 흔한 버그 유형이라 포함. 스텝에 ""10""(문자열) 추가 (2026-11-25): 비고의 D-02 확정 내용(""1""·""10""도 거부)과 맞춤"
 TC-API-007,GD-API-03,있는 itemId,정상,P1,reset → POST /api/gacha {count:10},"1. 아이템 1개 POST /api/enhance
 2. 다른 아이템 1개 POST /api/sell",둘 다 HTTP 200,API,Y,Y,
 TC-API-008,GD-API-03,없는 itemId 강화,예외,P1,reset,1. POST /api/enhance {itemId:9999}(없는 번호),"HTTP 400 {error:""ITEM_NOT_FOUND""}",API,Y,Y,
@@ -286,6 +286,20 @@ TC-API-018,"GD-API-03, D-05",itemId 경계 (0·1·마지막·마지막+1),경계
 3. POST /api/enhance {itemId:1}
 4. POST /api/sell {itemId:10}","1·2: 모두 HTTP 400 {error:""ITEM_NOT_FOUND""}, 상태 변화 없음
 3·4: HTTP 200",API,Y,N,D-05(reset 후 id 1부터) 기준 경계
+TC-API-019,"D-01, GD-API-02, GD-API-03",입력 형식 에러가 상태·재화 에러보다 먼저,예외,P2,"reset → give {gems:1599} → POST /api/gacha {count:10} ×5 (인벤 50칸, 젬 99)","1. GET /api/state (전) → POST /api/gacha {count:5} → GET /api/state (후)
+2. reset → POST /api/gacha {count:10} → 인벤 아이템 10개에 각각 POST /api/enhance 1회 (골드 0) → GET /api/state (전) → POST /api/enhance {itemId:9999} → GET /api/state (후)","1: HTTP 400 {error:""INVALID_COUNT""} (INVENTORY_FULL·INSUFFICIENT_GEMS가 아님), 행동 전후 state 완전 일치
+2: HTTP 400 {error:""ITEM_NOT_FOUND""} (INSUFFICIENT_GOLD가 아님), 행동 전후 state 완전 일치",API,Y,Y,2026-11-25 추가: D-01의 입력 형식 단계가 아이템·인벤 상태와 재화보다 먼저인지 확인. C-02 때문에 젬 0을 만들 수 없어 젬 99로 재화 부족을 만듦 (목적상 99로 충분)
+TC-API-020,"D-03, GD-API-02, GD-API-03, GD-GM-02, GD-GM-03, GD-GM-04",정의되지 않은 필드 무시,예외,P2,reset,"1. POST /api/gacha {count:1, foo:1}
+2. 1의 아이템에 POST /api/enhance {itemId, extra:true}
+3. POST /api/gacha {count:1} → 새 아이템에 POST /api/sell {itemId, x:""y""}
+4. POST /api/gm/give {gold:1, gems:1, extra:""x""}
+5. POST /api/gm/set-pity {count:10, foo:1}
+6. reset → POST /api/gm/seed {seed:12345, foo:1} → POST /api/gacha {count:10} (결과 X) → reset → seed {seed:12345} → POST /api/gacha {count:10}","1: HTTP 200, items 1개, 차감 100
+2: HTTP 200, 차감 1,000
+3: HTTP 200, result.gold = 등급 판매가
+4: HTTP 200, gold·gems 각 +1
+5: HTTP 200, pity=10
+6: seed 응답 HTTP 200, 두 10연의 id·grade 순서 일치",API,Y,Y,2026-11-25 추가: D-03(정의되지 않은 필드는 무시)을 게임·GM API 전부에서 확인
 TC-GM-001,GD-GM-01,초기화,정상,P1,"reset → give {gold:5000, gems:5000} → POST /api/gacha {count:10} → set-pity {count:50}","1. reset
 2. GET /api/state","reset HTTP 200, gold=10000, gems=3000, pity=0, inventory=[]",API,Y,Y,
 TC-GM-002,GD-GM-01,reset 시 시드 해제,경계값,P1,reset,"1. seed {seed:12345} → POST /api/gacha {count:10} → 등급 순서 X 기록
@@ -298,7 +312,7 @@ TC-GM-005,"GD-GM-02, D-04",한 종류만 지급,경계값,P3,reset,"1. give {gol
 2. GET /api/state","HTTP 200, gold=10001, gems=3000 유지 (생략한 gems는 0으로 처리)",API,Y,N,D-04로 확정
 TC-GM-006,"GD-GM-02, D-04",음수·잘못된 값 지급,예외,P3,reset,"1. give {gold:-100}, {gems:-1}, {gold:""abc""}, {gems:null} 각각 → 매번 GET /api/state
 2. give {} → GET /api/state","1: 모두 HTTP 400 {error:""INVALID_VALUE""}, gold=10000·gems=3000 유지
-2: HTTP 200, gold=10000·gems=3000 (생략 필드는 0)",API,Y,N,D-04로 확정
+2: HTTP 200, gold=10000·gems=3000 (생략 필드는 0)",API,Y,Y,D-04로 확정. 1차 대상 Y로 변경 (2026-11-25): 자동화 비용이 낮고 형식 혼동은 흔한 버그 유형이라 포함
 TC-GM-007,"GD-GM-03, D-05",같은 시드 같은 결과,정상,P1,reset,"1. seed {seed:12345} → POST /api/gacha {count:10} ×3 → 등급 순서 X1~X3 기록
 2. reset → seed {seed:12345} → POST /api/gacha {count:10} ×3","두 번째 3회의 id·grade 순서가 X1~X3와 각각 일치, 첫 아이템 id=1 (reset 후 id 1부터, 시드 유지)",API,Y,Y,D-05
 TC-GM-008,GD-GM-03,강화도 시드 재현,정상,P2,reset → give {gold:99989999},"1. seed {seed:12345} → POST /api/gacha {count:1} → POST /api/enhance ×10 → success 순서 Y 기록
@@ -307,16 +321,16 @@ TC-GM-009,GD-GM-03,새 시드로 교체,경계값,P2,reset,"1. seed {seed:111} �
 2. reset → seed {seed:222} → POST /api/gacha {count:10}",2의 등급 순서 = Z (나중 시드가 적용됨),API,Y,N,
 TC-GM-010,"GD-GM-03, D-05",잘못된 시드 값,예외,P3,reset → seed {seed:12345},"1. seed {seed:""abc""}, {seed:null}, {seed:-1}, {seed:1.5}, {} 각각
 2. POST /api/gacha {count:10} → reset → seed {seed:12345} → POST /api/gacha {count:10} 결과와 비교","1: 모두 HTTP 400 {error:""INVALID_VALUE""}
-2: 두 10연의 id·grade 순서 일치 (잘못된 시드가 기존 시드 12345를 바꾸지 않음)",API,Y,N,D-05로 확정. 2는 실패 시 상태 유지(GD-CUR-04) 관점
+2: 두 10연의 id·grade 순서 일치 (잘못된 시드가 기존 시드 12345를 바꾸지 않음)",API,Y,Y,D-05로 확정. 2는 실패 시 상태 유지(GD-CUR-04) 관점. 1차 대상 Y로 변경 (2026-11-25): 자동화 비용이 낮고 형식 혼동은 흔한 버그 유형이라 포함
 TC-GM-011,GD-GM-04,천장 카운터 설정 0·79,정상,P1,reset,"1. set-pity {count:79} → GET /api/state
 2. set-pity {count:0} → GET /api/state","1: pity=79
 2: pity=0",API,Y,Y,
 TC-GM-012,"GD-GM-04, D-06",범위 초과 80,경계값,P2,reset → set-pity {count:10},"1. set-pity {count:80}
-2. GET /api/state","HTTP 400 {error:""INVALID_VALUE""}, pity=10 유지",API,Y,N,D-06로 확정
+2. GET /api/state","HTTP 400 {error:""INVALID_VALUE""}, pity=10 유지",API,Y,Y,D-06로 확정. 1차 대상 Y로 변경 (2026-11-25): C-02·C-06·C-07이 모두 정확히 경계에서만 틀려 입력 검증 경계 세 지점을 모두 확인
 TC-GM-013,"GD-GM-04, D-06",범위 미만 -1,경계값,P2,reset → set-pity {count:10},"1. set-pity {count:-1}
-2. GET /api/state","HTTP 400 {error:""INVALID_VALUE""}, pity=10 유지",API,Y,N,D-06로 확정
+2. GET /api/state","HTTP 400 {error:""INVALID_VALUE""}, pity=10 유지",API,Y,Y,D-06로 확정. 1차 대상 Y로 변경 (2026-11-25): C-02·C-06·C-07이 모두 정확히 경계에서만 틀려 입력 검증 경계 세 지점을 모두 확인
 TC-GM-014,"GD-GM-04, D-06",정수 아닌 값,예외,P3,reset → set-pity {count:10},"1. set-pity {count:1.5}, {count:""10""}, {} 각각
-2. GET /api/state","모두 HTTP 400 {error:""INVALID_VALUE""}, pity=10 유지",API,Y,N,D-06로 확정
+2. GET /api/state","모두 HTTP 400 {error:""INVALID_VALUE""}, pity=10 유지",API,Y,Y,D-06로 확정. 1차 대상 Y로 변경 (2026-11-25): 자동화 비용이 낮고 형식 혼동은 흔한 버그 유형이라 포함
 TC-GM-015,GD-GM-05,GM 켜짐,정상,P1,GM_ENABLED=true로 서버 실행,"1. reset, give, seed, set-pity 각각 호출",모두 HTTP 200,API,Y,Y,
 TC-GM-016,GD-GM-05,GM 꺼짐 시 404,예외,P1,GM_ENABLED 없이(또는 false로) 서버 재시작 — QA가 직접 수행,"1. POST /api/gm/reset, /api/gm/give {gold:1000}, /api/gm/seed {seed:1}, /api/gm/set-pity {count:79}
 2. GET /api/state","1: 4개 모두 HTTP 404
@@ -327,15 +341,15 @@ TC-GM-019,"GD-GM-02, D-04",give 경계 (-1·0·1),경계값,P2,reset,"1. give {g
 2. give {gold:0, gems:0} → GET /api/state
 3. give {gold:1, gems:1} → GET /api/state","1: HTTP 400 {error:""INVALID_VALUE""}, gold=10000 유지
 2: HTTP 200, gold=10000, gems=3000
-3: HTTP 200, gold=10001, gems=3001",API,Y,N,D-04 음수 거부 경계 0. TC-GM-006은 -100 등 대표값 위주라 -1·0을 따로 둠
+3: HTTP 200, gold=10001, gems=3001",API,Y,Y,D-04 음수 거부 경계 0. TC-GM-006은 -100 등 대표값 위주라 -1·0을 따로 둠. 1차 대상 Y로 변경 (2026-11-25): C-02·C-06·C-07이 모두 정확히 경계에서만 틀려 입력 검증 경계 세 지점을 모두 확인
 TC-GM-020,"GD-GM-03, D-05",seed 경계 (-1·0·1),경계값,P2,reset,"1. seed {seed:-1}
 2. reset → seed {seed:0} → POST /api/gacha {count:10} → id·grade 순서 X 기록 → reset → seed {seed:0} → POST /api/gacha {count:10}
 3. reset → seed {seed:1}","1: HTTP 400 {error:""INVALID_VALUE""}
 2: seed 응답 HTTP 200, 두 10연의 id·grade 순서가 X와 일치 (0도 유효한 시드)
-3: HTTP 200",API,Y,N,"D-05 ""0 이상 정수""의 하한 경계. TC-GM-010의 -1은 잘못된 값 묶음 안에 있음"
+3: HTTP 200",API,Y,Y,"D-05 ""0 이상 정수""의 하한 경계. TC-GM-010의 -1은 잘못된 값 묶음 안에 있음. 1차 대상 Y로 변경 (2026-11-25): C-02·C-06·C-07이 모두 정확히 경계에서만 틀려 입력 검증 경계 세 지점을 모두 확인"
 TC-GM-021,"GD-GM-04, D-06",set-pity 경계 안쪽 (1·78),경계값,P2,reset,"1. set-pity {count:1} → GET /api/state
 2. set-pity {count:78} → GET /api/state","1: HTTP 200, pity=1
-2: HTTP 200, pity=78",API,Y,N,"하한 -1(TC-GM-013)·0(TC-GM-011)·1, 상한 78·79(TC-GM-011)·80(TC-GM-012)"
+2: HTTP 200, pity=78",API,Y,Y,"하한 -1(TC-GM-013)·0(TC-GM-011)·1, 상한 78·79(TC-GM-011)·80(TC-GM-012). 1차 대상 Y로 변경 (2026-11-25): C-02·C-06·C-07이 모두 정확히 경계에서만 틀려 입력 검증 경계 세 지점을 모두 확인"
 TC-GM-022,"GD-GM-02, D-04",give 생략 필드는 0,정상,P1,reset,"1. give {gold:500} (gems 생략) → GET /api/state
 2. give {gems:200} (gold 생략) → GET /api/state
 3. give {} (둘 다 생략) → GET /api/state","1: HTTP 200, gold=10500, gems=3000

@@ -70,6 +70,16 @@ test.describe('GD-INV-02 남은 칸 부족 거부', () => {
     expect(body.state.inventory, '인벤 칸 수').toHaveLength(50);
     expect(body.state.gems).toBe(500);
   });
+
+  test('TC-INV-008 젬 부족 + 인벤 가득 동시', async ({ api }) => {
+    await makeInventory50(api);
+    const before = await stateOf(api);
+    pre(before.gems === 500 && before.inventory.length === 50, `젬 500·인벤 50칸 기대, 실제 ${before.gems}·${before.inventory.length}칸`);
+
+    // D-01: 인벤 상태(INVENTORY_FULL)가 재화(INSUFFICIENT_GEMS)보다 먼저 (젬 500 < 900, 남은 칸 0)
+    expectError(await api.gacha(10), 'INVENTORY_FULL', '(INSUFFICIENT_GEMS가 아님)');
+    expect(await stateOf(api), '행동 전후 state 완전 일치').toEqual(before);
+  });
 });
 
 // ---------- GD-INV-03 판매 가격 ----------
