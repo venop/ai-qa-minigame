@@ -45,6 +45,10 @@
 - 수정은 원래 세션이 사람이 고른 항목만 한다. 고르지 않은 항목은 손대지 않는다.
 - 7단계 봉인 해제 전에는 `/review 7stage`로 후보 목록(`reports/candidates.md`) 전체를 독립 검토한다 (중복 후보, 근거가 약한 후보 포함).
 
+## git
+- 원격에 푸시할 때는 main만 푸시한다 (`--all`, `--mirror` 금지).
+- `backup/` 브랜치는 로컬 전용이다 (예: `backup/before-history-cleanup`는 이력 정리 전 상태라 정리 전 결과 파일이 남아 있음).
+
 ## 회고
 - 단계가 끝나면 `docs/retro-log.md`에 AI가 틀린 것, 잘한 것, QA가 막은 곳을 추가한다.
 
