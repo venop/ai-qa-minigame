@@ -1,5 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 import { GameApi } from '../utils/game-api';
+import { failPrecondition } from '../utils/checks';
 
 /**
  * 공통 fixture.
@@ -19,9 +20,7 @@ export const test = base.extend<Fixtures>({
     async ({ request }, use) => {
       const res = await new GameApi(request).reset();
       if (res.status !== 200) {
-        throw new Error(
-          `사전조건 실패: /api/gm/reset 응답 ${res.status} ${JSON.stringify(res.body)} (GM_ENABLED=true로 서버가 켜져 있는지 확인)`,
-        );
+        failPrecondition('fixture resetServer (POST /api/gm/reset)', `HTTP ${res.status} ${JSON.stringify(res.body)} (GM_ENABLED=true로 서버가 켜져 있는지 확인)`);
       }
       await use();
     },

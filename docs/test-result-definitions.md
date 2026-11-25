@@ -15,6 +15,8 @@ TC 수행 결과는 `tc/test-run.csv`에 기록한다. TC 정의(`tc/testcases.c
 
 - `test.fail()`로 표시한 알려진 버그도 test-run.csv에는 **Fail + 관련 버그 번호**로 기록한다.
 - 사전조건 단계에서 다른 버그를 만나면 Fail이 아니라 **Blocked**로 기록한다.
+- **사전조건 실패는 항상 Blocked**: 일반 테스트든 `test.fail()`로 표시한 테스트든, 사전조건을 만들지 못해 멈췄으면 Blocked다.
+  `test.fail()`의 버그 번호는 기대결과에 대한 것이므로 막은 원인으로 쓰지 않는다.
 
 ## 판단이 애매한 경우
 
@@ -30,6 +32,7 @@ TC 수행 결과는 `tc/test-run.csv`에 기록한다. TC 정의(`tc/testcases.c
 
 | type | 뜻 | 결과 반영 |
 | --- | --- | --- |
+| `precondition-failed` | 사전조건 실패. 설명에 `<단계>: <이유>` (예: `POST /api/gacha {count:1}: HTTP 400 {"error":"INSUFFICIENT_GEMS"}`) | **Blocked** (`test.fail()` 여부와 상관없이). 비고에 `사전조건 실패: <설명>`. 막은 원인 번호는 이 설명에 있는 것만 쓰고, 없으면 "막은 원인 확인 필요" |
 | `fail` (`test.fail(true, '설명')`) | 알려진 버그로 실패 예상. 설명에 후보·버그 번호(C-xx) | Fail + 번호 |
 | `fixme` (`test.fixme`) | 막혀서 수행 불가. 설명에 `BLOCKED: C-xx (사유)` | Blocked + 번호 |
 | `retry` | 테스트 안에서 실패 후 다시 시도함 | Fail + 원인 조사 필요 |
@@ -38,5 +41,9 @@ TC 수행 결과는 `tc/test-run.csv`에 기록한다. TC 정의(`tc/testcases.c
 | `order-count` | 동시성 TC에서 관찰한 처리 순서별 횟수 기록 (TC-CUR-032) | 결과에 영향 없음 |
 | `branch` | 시드 고정 TC에서 기대결과의 어느 분기를 확인했는지 기록 (GACHA) | 결과에 영향 없음 |
 
-- 사전조건 함수(`utils/preconditions.ts`)가 "사전조건 실패"로 멈추면 Blocked로 반영한다. 막은 원인 번호는 사람이 확인해 채운다.
+- 사전조건 실패는 `utils/checks.ts`의 `failPrecondition`(또는 이를 쓰는 `must`, `pre`, `utils/preconditions.ts`의 사전조건 함수, fixture의 reset)으로만 낸다. 이 함수가 `precondition-failed` annotation을 남긴다.
+  - 판정 우선순위: `fixme` → `precondition-failed` → `test.fail()` → 그 밖의 결과.
+  - annotation 없이 "사전조건 실패" 메시지로 실패한 경우도 예비로 Blocked 처리한다.
+- 막은 원인 번호(후보·버그)는 사람이 확인해 채운다.
+- `npm run test-run`은 비고를 자동 문구로 덮어쓴다. 사람이 적은 조사 경위·확인 분기 비고는 다시 수행한 뒤 확인해 복원한다.
 - 테스트 이름에 TC ID가 없는 테스트(공통 도구 확인 등)는 반영하지 않는다.

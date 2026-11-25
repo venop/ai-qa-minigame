@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures';
-import type { ApiResult, GameApi, GameState, Grade, SuccessBody } from '../../utils/game-api';
+import type { Grade, SuccessBody } from '../../utils/game-api';
+import { expectError, expectOk, must, pre, stateOf } from '../../utils/checks';
 import { fillInventory } from '../../utils/preconditions';
 
 /**
@@ -9,35 +10,6 @@ import { fillInventory } from '../../utils/preconditions';
  *
  * 시드를 고정한 TC는 기대결과의 어느 분기를 확인했는지 annotation "branch"로 남긴다 (결과 판정에 영향 없음).
  */
-
-// ---------- 테스트 안의 작은 도구 (currency.spec.ts와 같음) ----------
-
-/** 사전조건 단계 API 호출: 200이 아니면 "사전조건 실패"로 멈춘다 (Blocked로 반영) */
-function must<T>(res: ApiResult<T>, what: string): T {
-  if (res.status !== 200) {
-    throw new Error(`사전조건 실패: ${what} → HTTP ${res.status} ${JSON.stringify(res.body)}`);
-  }
-  return res.body;
-}
-
-/** 사전조건 값 확인: 다르면 "사전조건 실패"로 멈춘다 */
-function pre(cond: boolean, message: string) {
-  if (!cond) throw new Error(`사전조건 실패: ${message}`);
-}
-
-async function stateOf(api: GameApi): Promise<GameState> {
-  return must(await api.state(), 'GET /api/state');
-}
-
-function expectOk<R>(res: ApiResult<SuccessBody<R> | { error: string }>, label = ''): SuccessBody<R> {
-  expect(res.status, `${label} HTTP 상태 (body: ${JSON.stringify(res.body)})`).toBe(200);
-  return res.body as SuccessBody<R>;
-}
-
-function expectError(res: ApiResult, code: string, label = '') {
-  expect(res.status, `${label} HTTP 상태 (body: ${JSON.stringify(res.body)})`).toBe(400);
-  expect(res.body, `${label} 에러 body`).toEqual({ error: code });
-}
 
 function branch(description: string) {
   test.info().annotations.push({ type: 'branch', description });

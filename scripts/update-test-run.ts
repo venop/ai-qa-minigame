@@ -8,7 +8,9 @@
  * 판정 기준: docs/test-result-definitions.md
  *   - 처음 실행에서 통과                     → Pass
  *   - 실패(타임아웃 포함)                    → Fail
- *   - 사전조건 함수 실패("사전조건 실패")    → Blocked, 막은 원인 번호는 annotation 또는 기존 값에서
+ *   - annotation "precondition-failed"     → Blocked (test.fail() 여부와 상관없이), 비고에 "사전조건 실패: <단계>: <이유>"
+ *                                            막은 원인 번호는 그 annotation 설명에서만 (없으면 "확인 필요")
+ *   - annotation 없이 "사전조건 실패" 메시지로 실패 → Blocked (예비 판정, 막은 원인 번호는 annotation 또는 기존 값에서)
  *   - 재실행(flaky)이나 테스트 안 재시도(annotation "retry")로 통과
  *                                            → Fail, 비고에 재시도 횟수·첫 실패 내용·"원인 조사 필요"
  *   - 통계 재검증(annotation "stats-recheck") 후 통과 → Pass, 비고에 1차 판정 기록
@@ -64,6 +66,8 @@ interface Verdict {
   bugs: string[];
   notes: string[];
   title: string;
+  /** false면 Fail/Blocked여도 기존 "관련 후보·버그" 값을 이어 쓰지 않는다 */
+  keepPrevBugs?: boolean;
 }
 
 const stripAnsi = (s: string) => s.replace(/\u001b\[[0-9;]*m/g, '');
@@ -90,6 +94,16 @@ function judge(t: PwTest, title: string): Verdict | 'skip' {
     return { outcome: 'Blocked', bugs, notes, title };
   }
   if (t.status === 'skipped' || !last) return 'skip';
+
+  // 사전조건 실패(utils/checks.ts의 failPrecondition)는 test.fail() 여부와 상관없이 Blocked.
+  // 막은 원인 번호는 이 annotation 설명에 있는 것만 쓴다 (test.fail()의 버그 번호는 막은 원인이 아님)
+  const preFailed = (last.annotations ?? t.annotations ?? []).filter((a) => a.type === 'precondition-failed');
+  if (preFailed.length > 0) {
+    for (const a of preFailed) notes.push(`사전조건 실패: ${a.description ?? '(설명 없음)'}`);
+    const causes = uniq(preFailed.flatMap((a) => a.description?.match(BUG_ID) ?? []));
+    if (causes.length === 0) notes.push('막은 원인(후보·버그 번호) 확인 필요');
+    return { outcome: 'Blocked', bugs: causes, notes, title, keepPrevBugs: false };
+  }
 
   if (t.expectedStatus === 'failed') {
     const mark = annotations.find((a) => a.type === 'fail');
@@ -182,8 +196,9 @@ for (const [id, vs] of verdicts) {
   row['결과'] = worst.outcome;
   row['수행 방식'] = '자동';
   const bugs = uniq(vs.flatMap((v) => (v.outcome === worst.outcome ? v.bugs : []))).join(', ');
+  const keepPrev = vs.every((v) => v.outcome !== worst.outcome || v.keepPrevBugs !== false);
   // Fail/Blocked인데 annotation에 버그 ID가 없으면 기존 연결을 유지한다
-  row['관련 후보·버그'] = bugs || (worst.outcome === 'Pass' ? '' : prevBugs);
+  row['관련 후보·버그'] = bugs || (worst.outcome === 'Pass' || !keepPrev ? '' : prevBugs);
   row['비고'] = notes.join(' / ');
   summary[worst.outcome] = (summary[worst.outcome] ?? 0) + 1;
 }

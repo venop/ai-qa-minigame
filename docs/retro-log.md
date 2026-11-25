@@ -80,3 +80,11 @@
   - C-05에 정상 범위("보장 교체가 일어날 때만 천장 S가 A로 바뀜")와 심각도(Critical)를 적게 함.
 - 남은 확인
   - test.fail()로 표시한 TC 안에서 사전조건 실패가 나면(예: TC-GACHA-011의 seed 12346 결과가 바뀌어 1~9번째에 A 이상이 나옴) Playwright는 "예상대로 실패"로 보고, update-test-run.ts는 Blocked가 아니라 Fail(알려진 실패)로 기록함. 지금은 시드가 결정적이라 일어나지 않지만 판정 스크립트 보완 여부 결정 필요.
+
+## 4단계 보완: 사전조건 실패 Blocked 처리, 공통 검증 도구 분리
+- 처리한 것 (GACHA 단계 "남은 확인" 해소)
+  - 사전조건 실패는 `failPrecondition`이 annotation "precondition-failed"를 남기고, update-test-run.ts가 test.fail() 여부와 상관없이 Blocked로 기록함. test.fail()의 버그 번호나 이전 행의 버그 번호를 막은 원인으로 이어 쓰지 않음.
+  - 임시 테스트 5개(일반+pre 실패, test.fail+must 실패, 일반+사전조건 함수 실패, 대조 2개)로 확인: 사전조건 실패 3개 Blocked, 대조 2개 Fail. 확인 후 삭제.
+  - must·pre·stateOf·expectOk·expectError를 utils/checks.ts로 옮김. CUR·GACHA 다시 수행 결과 TC별 결과·버그 번호가 이전과 같음 (CUR Pass 18/Fail 5/Blocked 1, GACHA Pass 11/Fail 2).
+- AI가 놓칠 뻔한 것
+  - 다시 수행하면 npm run test-run이 비고를 자동 문구로 덮어써서, 사람이 적은 조사 경위·확인 분기 비고 10건이 지워짐. 수행 전 사본과 비교해 결과가 같은 행만 비고를 복원함. 결과 정의 문서에 주의사항으로 적음 (스크립트가 수동 비고를 보존하도록 고칠지는 결정 필요).

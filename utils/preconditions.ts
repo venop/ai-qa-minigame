@@ -1,11 +1,12 @@
 import { test } from '@playwright/test';
-import type { ApiResult, GameApi, GameState, Grade, Item } from './game-api';
+import type { GameApi, GameState, Grade, Item } from './game-api';
+import { failPrecondition, must, stateOf } from './checks';
 
 /**
  * TC 사전조건에 반복해서 나오는 상태를 만드는 함수들.
  *
  * - 테스트 대상 동작의 판단은 하지 않는다. 사전조건을 만들지 못하면 Error를 던져 테스트를 멈춘다
- *   (기대값 실패가 아니라 "사전조건 실패"로 구분되도록).
+ *   (기대값 실패가 아니라 "사전조건 실패"로 구분되도록). failPrecondition이 annotation "precondition-failed"를 남긴다 → Blocked.
  * - 시드 변경·골드 재지급처럼 상황에 따라 다르게 진행한 부분은 test.info().annotations에 남긴다.
  */
 
@@ -25,17 +26,8 @@ function annotate(type: string, description: string) {
   }
 }
 
-/** 응답이 200이 아니면 사전조건 실패로 멈춘다 */
-function ok<T>(res: ApiResult<T>, what: string): T {
-  if (res.status !== 200) {
-    throw new Error(`사전조건 실패: ${what} → HTTP ${res.status} ${JSON.stringify(res.body)}`);
-  }
-  return res.body;
-}
-
-async function getState(api: GameApi): Promise<GameState> {
-  return ok(await api.state(), 'GET /api/state');
-}
+const ok = must;
+const getState = stateOf;
 
 /**
  * 인벤토리를 count칸 채운다. 10연(count/10회) → 1회(count%10회) 순서로 뽑는다.
@@ -54,7 +46,7 @@ async function getState(api: GameApi): Promise<GameState> {
 export async function fillInventory(api: GameApi, count: number, extraGems = 0): Promise<GameState> {
   const before = await getState(api);
   if (before.inventory.length !== 0) {
-    throw new Error(`사전조건 실패: fillInventory는 빈 인벤토리에서 시작해야 함 (현재 ${before.inventory.length}칸)`);
+    failPrecondition('fillInventory', `fillInventory는 빈 인벤토리에서 시작해야 함 (현재 ${before.inventory.length}칸)`);
   }
   if (extraGems > 0) ok(await api.give({ gems: extraGems }), `give {gems:${extraGems}}`);
   for (let i = 0; i < Math.floor(count / 10); i++) ok(await api.gacha(10), 'POST /api/gacha {count:10}');
@@ -62,7 +54,7 @@ export async function fillInventory(api: GameApi, count: number, extraGems = 0):
 
   const after = await getState(api);
   if (after.inventory.length !== count) {
-    throw new Error(`사전조건 실패: 인벤 ${count}칸 기대, 실제 ${after.inventory.length}칸`);
+    failPrecondition('fillInventory', `인벤 ${count}칸 기대, 실제 ${after.inventory.length}칸`);
   }
   return after;
 }
@@ -75,7 +67,7 @@ export async function fillInventory(api: GameApi, count: number, extraGems = 0):
 export async function makeGoldZeroInventory10(api: GameApi): Promise<GameState> {
   const before = await getState(api);
   if (before.gold !== 10000 || before.gems !== 3000 || before.inventory.length !== 0) {
-    throw new Error(`사전조건 실패: makeGoldZeroInventory10은 reset 직후에서 시작해야 함 (${JSON.stringify(before)})`);
+    failPrecondition('makeGoldZeroInventory10', `makeGoldZeroInventory10은 reset 직후에서 시작해야 함 (${JSON.stringify(before)})`);
   }
   const drawn = ok(await api.gacha(10), 'POST /api/gacha {count:10}') as any;
   for (const { id } of drawn.result.items as { id: number }[]) {
@@ -83,7 +75,7 @@ export async function makeGoldZeroInventory10(api: GameApi): Promise<GameState> 
   }
   const after = await getState(api);
   if (after.gold !== 0 || after.gems !== 2100 || after.inventory.length !== 10) {
-    throw new Error(`사전조건 실패: 골드 0·젬 2,100·인벤 10칸 기대, 실제 골드 ${after.gold}·젬 ${after.gems}·인벤 ${after.inventory.length}칸`);
+    failPrecondition('makeGoldZeroInventory10', `골드 0·젬 2,100·인벤 10칸 기대, 실제 골드 ${after.gold}·젬 ${after.gems}·인벤 ${after.inventory.length}칸`);
   }
   return after;
 }
@@ -95,14 +87,14 @@ export async function makeGoldZeroInventory10(api: GameApi): Promise<GameState> 
  */
 export async function makeGemsZeroInventory33(api: GameApi): Promise<GameState> {
   const state = await fillInventory(api, 33, 0);
-  if (state.gems !== 0) throw new Error(`사전조건 실패: 젬 0 기대, 실제 ${state.gems}`);
+  if (state.gems !== 0) failPrecondition('makeGemsZeroInventory33', `젬 0 기대, 실제 ${state.gems}`);
   return state;
 }
 
 /** reset → give {gems:2000} → 10연 ×5 : 인벤 50칸, 젬 500 */
 export async function makeInventory50(api: GameApi): Promise<GameState> {
   const state = await fillInventory(api, MAX_INVENTORY, 2000);
-  if (state.gems !== 500) throw new Error(`사전조건 실패: 젬 500 기대, 실제 ${state.gems}`);
+  if (state.gems !== 500) failPrecondition('makeInventory50', `젬 500 기대, 실제 ${state.gems}`);
   return state;
 }
 
@@ -130,7 +122,7 @@ export async function obtainItemOfGrade(
     ok(await api.setPity(79), 'set-pity {count:79}');
     const body = ok(await api.gacha(1), 'POST /api/gacha {count:1}') as any;
     const drawn = body.result.items;
-    if (drawn[0]?.grade !== 'S') throw new Error(`사전조건 실패: 천장 뽑기에서 S 기대, 실제 ${JSON.stringify(drawn)}`);
+    if (drawn[0]?.grade !== 'S') failPrecondition('obtainItemOfGrade', `천장 뽑기에서 S 기대, 실제 ${JSON.stringify(drawn)}`);
     const item = body.state.inventory.find((i: Item) => i.id === drawn[0].id);
     return { item, seed: null, drawn };
   }
@@ -151,7 +143,7 @@ export async function obtainItemOfGrade(
       return { item, seed, drawn };
     }
   }
-  throw new Error(`사전조건 실패: 시드 ${seeds.join(', ')}의 10연에서 ${grade}등급이 나오지 않음`);
+  failPrecondition('obtainItemOfGrade', `시드 ${seeds.join(', ')}의 10연에서 ${grade}등급이 나오지 않음`);
 }
 
 export interface EnhanceSummary {
@@ -175,7 +167,7 @@ export async function enhanceToLevel(
   maxAttempts = 1000,
 ): Promise<EnhanceSummary> {
   if (!Number.isInteger(targetLevel) || targetLevel < 0 || targetLevel > MAX_LEVEL) {
-    throw new Error(`사전조건 실패: targetLevel은 0~${MAX_LEVEL} 정수여야 함 (${targetLevel})`);
+    failPrecondition('enhanceToLevel', `targetLevel은 0~${MAX_LEVEL} 정수여야 함 (${targetLevel})`);
   }
   let attempts = 0;
   let topUps = 0;
@@ -184,16 +176,16 @@ export async function enhanceToLevel(
   for (;;) {
     const state = await getState(api);
     const item = state.inventory.find((i) => i.id === itemId);
-    if (!item) throw new Error(`사전조건 실패: 아이템 ${itemId}가 인벤토리에 없음`);
+    if (!item) failPrecondition('enhanceToLevel', `아이템 ${itemId}가 인벤토리에 없음`);
     if (item.level === targetLevel) {
       annotate('precondition', `아이템 ${itemId} +${targetLevel} 강화: 시도 ${attempts}회, 골드 재지급 ${topUps}회(총 ${toppedUpGold})`);
       return { item, attempts, topUps, toppedUpGold };
     }
     if (item.level > targetLevel) {
-      throw new Error(`사전조건 실패: 아이템 ${itemId}가 이미 +${item.level} (목표 +${targetLevel})`);
+      failPrecondition('enhanceToLevel', `아이템 ${itemId}가 이미 +${item.level} (목표 +${targetLevel})`);
     }
     if (attempts >= maxAttempts) {
-      throw new Error(`사전조건 실패: ${maxAttempts}회 강화해도 +${targetLevel} 도달 못함 (현재 +${item.level})`);
+      failPrecondition('enhanceToLevel', `${maxAttempts}회 강화해도 +${targetLevel} 도달 못함 (현재 +${item.level})`);
     }
     const cost = enhanceCost(item.level);
     if (state.gold < cost) {
@@ -223,7 +215,7 @@ export async function setGoldExact(
   maxEnhances = 200,
 ): Promise<GameState> {
   if (!Number.isInteger(target) || target < 0 || target > MAX_GOLD) {
-    throw new Error(`사전조건 실패: target은 0~${MAX_GOLD} 정수여야 함 (${target})`);
+    failPrecondition('setGoldExact', `target은 0~${MAX_GOLD} 정수여야 함 (${target})`);
   }
   let state = await getState(api);
 
@@ -232,7 +224,7 @@ export async function setGoldExact(
     let drawnNew = false;
     while (state.gold > 0) {
       if (enhances >= maxEnhances) {
-        throw new Error(`사전조건 실패: 강화 ${maxEnhances}회로도 골드를 소진하지 못함 (현재 ${state.gold}). 큰 골드에서 줄이지 말고 reset 후 지급으로 만들 것`);
+        failPrecondition('setGoldExact', `강화 ${maxEnhances}회로도 골드를 소진하지 못함 (현재 ${state.gold}). 큰 골드에서 줄이지 말고 reset 후 지급으로 만들 것`);
       }
       let item = state.inventory.find((i) => i.id === drainItemId && i.level < MAX_LEVEL)
         ?? [...state.inventory].filter((i) => i.level < MAX_LEVEL).sort((a, b) => a.level - b.level)[0];
@@ -255,6 +247,6 @@ export async function setGoldExact(
   }
 
   if (target > state.gold) state = (ok(await api.give({ gold: target - state.gold }), `give {gold:${target - state.gold}}`) as any).state;
-  if (state.gold !== target) throw new Error(`사전조건 실패: 골드 ${target} 기대, 실제 ${state.gold}`);
+  if (state.gold !== target) failPrecondition('setGoldExact', `골드 ${target} 기대, 실제 ${state.gold}`);
   return state;
 }
