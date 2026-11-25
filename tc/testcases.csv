@@ -85,6 +85,11 @@ state.inventory 개수 = 뽑은 아이템 수 - 판매한 아이템 수
 매 응답의 state도 그 시점까지의 장부와 일치",API,Y,N,중간에 INSUFFICIENT_GOLD 등 에러가 나도 장부에서 비용 0으로 처리하고 계속. 어긋난 첫 행동 번호를 리포트
 TC-CUR-034,"GD-CUR-01, D-13",서버 재시작 시 시작 상태로 초기화,정상,P3,"reset → give {gold:5000, gems:5000} → POST /api/gacha {count:10} → 아이템 1개 POST /api/enhance → set-pity {count:50} → GET /api/state로 시작 상태와 다른지 확인","1. 서버 프로세스 종료 후 같은 설정(GM_ENABLED=true)으로 다시 실행 — QA가 직접 수행
 2. reset을 부르지 않고 GET /api/state","gold=10000, gems=3000, pity=0, inventory=[] (재시작 전 변경이 남지 않음)",API,N,N,"서버 재시작 필요 → 수동. ""시작 전 reset"" 규칙의 예외: 재시작 뒤에는 reset 없이 확인해야 의미가 있음"
+TC-CUR-035,"GD-CUR-02, GD-GACHA-01","젬 비용+1 (1회, 101)",경계값,P1,"reset → give {gems:101} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 101, 인벤 33칸)",1. POST /api/gacha {count:1},"HTTP 200, state.gems=1, 차감액 = 100, 인벤 34칸",API,Y,Y,C-02 바로 옆 값. 99(TC-CUR-008)·100(TC-CUR-007)·101 세 지점
+TC-CUR-036,"GD-CUR-03, GD-GM-02",최대 보유량-1,경계값,P2,reset,"1. give {gold:99989998, gems:996998}
+2. GET /api/state","HTTP 200, gold=99999998, gems=999998 (최대치로 바뀌지 않음)",API,Y,N,최대치-1(이 TC)·정확히(TC-CUR-011)·+1(TC-CUR-037) 세 지점
+TC-CUR-037,"GD-CUR-03, GD-GM-02",최대 보유량+1,경계값,P1,"reset → give {gold:99989998, gems:996998} (골드 99,999,998, 젬 999,998)","1. give {gold:2, gems:2} (합계 = 최대치+1)
+2. GET /api/state","HTTP 200(에러 없음), gold=99999999, gems=999999 (넘는 1은 최대치로 맞춤)",API,Y,Y,TC-CUR-012는 최대치를 크게 넘는 지급이라 +1 지점을 따로 둠
 TC-GACHA-001,GD-GACHA-01,1회 뽑기 비용,정상,P1,reset,"1. GET /api/state (전)
 2. POST /api/gacha {count:1}
 3. GET /api/state (후)","HTTP 200, 차감액 = 100 (gems 3000→2900), result.items 1개, 인벤 +1, gold 변화 없음",API,Y,Y,
@@ -136,10 +141,10 @@ state.pity = 10 - (마지막 S의 위치), 6~10번째에 S가 없으면 5",API,Y
 TC-GACHA-018,GD-GACHA-04,10연 첫 자리에서 천장,경계값,P2,reset → set-pity {count:79} → seed {seed:12345},"1. POST /api/gacha {count:10}
 2. GET /api/state","result.items[0].grade=""S""
 state.pity = 10 - (마지막 S의 위치), 2~10번째에 S가 없으면 9",API,Y,N,
-TC-GACHA-019,GD-GACHA-04,실패한 뽑기는 천장을 소모하지 않음,예외,P1,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → set-pity {count:79}","1. POST /api/gacha {count:1}
-2. give {gems:100}
+TC-GACHA-019,GD-GACHA-04,실패한 뽑기는 천장을 소모하지 않음,예외,P1,"reset → give {gems:99} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 99, 인벤 33칸) → set-pity {count:79}","1. POST /api/gacha {count:1}
+2. give {gems:2}
 3. POST /api/gacha {count:1}","1: HTTP 400 {error:""INSUFFICIENT_GEMS""}, pity=79 유지
-3: HTTP 200, result.items[0].grade=""S"", pity=0",API,Y,Y,
+3: HTTP 200, result.items[0].grade=""S"", pity=0",API,Y,Y,C-02 때문에 사전조건 경로 변경 (99 → give 2 → 101). 젬 99에서 give 1을 하면 젬 100이 되어 스텝 3이 C-02에 걸림
 TC-GACHA-020,GD-GACHA-05,남은 횟수 초기 표시,정상,P1,reset → 브라우저 접속,"1. 상단 ""천장까지 남은 횟수"" 읽기","화면 문구 ""천장까지 남은 횟수: 80""",UI,Y,Y,후보 C-01 (현재 79로 표시됨)
 TC-GACHA-021,GD-GACHA-05,뽑기 후 남은 횟수 = 80 - pity,정상,P1,reset → seed {seed:12345} → 브라우저 접속,"1. UI 10연 버튼 클릭
 2. GET /api/state로 pity 확인
@@ -157,6 +162,23 @@ TC-GACHA-026,GD-GACHA-02,1회 뽑기 경로 등급 기본 확률,정상,P1,"확�
 2. 2,000단위 반복 → 1회 뽑기 표본 100,000개 등급 집계","카이제곱 적합도(S 1%, A 9%, B 30%, C 60%, 자유도 3) p ≥ 0.01
 참고 3σ 범위(N=10만): S 0.91~1.09%, A 8.73~9.27%, B 29.57~30.43%, C 59.54~60.46%
 참고: TC-GACHA-006(10연 1~9번째 자리) 분포와 2표본 카이제곱 p ≥ 0.01 (1회·10연 경로 차이 없음)",통계,Y,N,"@stats, 장시간 실행. 요청 약 10.4만 건. 1회와 10연이 다른 경로로 구현됐을 가능성 대비. 판정에 걸리면 새 표본으로 한 번 더 돌려서 같은 방향으로 다시 걸릴 때만 후보로 올림"
+TC-GACHA-027,"GD-GACHA-01, GD-CUR-02",10연 젬 901,경계값,P1,"reset → give {gems:901} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 901, 인벤 33칸)",1. POST /api/gacha {count:10},"HTTP 200, state.gems=1, 차감액 = 900, 인벤 43칸",API,Y,Y,C-02 바로 옆 값. 899(TC-GACHA-004)·900(TC-GACHA-003)·901 세 지점
+TC-GACHA-028,GD-GACHA-04,천장 S 직후 다음 뽑기,경계값,P2,reset → set-pity {count:79} → seed {seed:12345},"1. POST /api/gacha {count:1} (응답 A)
+2. POST /api/gacha {count:1} (응답 B)","A: result.items[0].grade=""S"", A.state.pity=0
+B: B.state.pity는 B가 S면 0 아니면 1 (카운터가 0부터 다시 셈)",API,Y,N,80회째 경계: 79회째(TC-GACHA-015)·80회째(TC-GACHA-013)·81회째(이 TC)
+TC-GACHA-029,GD-GACHA-04,10연 천장 범위 밖 (pity 69),경계값,P1,reset → set-pity {count:69} → seed {seed:12345},"1. POST /api/gacha {count:10}
+2. GET /api/state","HTTP 200
+result.items에 S가 없으면 state.pity=79 (10번째 자리는 79회째라 확정 아님)
+S가 있으면 state.pity = 10 - (마지막 S의 1부터 센 위치)",API,Y,Y,10연 안에서 천장이 걸리는 pity 70~79의 하단 경계: 69(이 TC)·70(TC-GACHA-011)·71(TC-GACHA-030)
+TC-GACHA-030,GD-GACHA-04,10연 9번째 자리에서 천장 (pity 71),경계값,P2,reset → set-pity {count:71} → seed {seed:12345},"1. POST /api/gacha {count:10}
+2. GET /api/state","result.items[8].grade=""S""
+state.pity는 items[9]가 S면 0 아니면 1",API,Y,N,하단 경계 +1 지점
+TC-GACHA-031,GD-GACHA-04,10연 2번째 자리에서 천장 (pity 78),경계값,P2,reset → set-pity {count:78} → seed {seed:12345},"1. POST /api/gacha {count:10}
+2. GET /api/state","result.items[1].grade=""S""
+state.pity = 10 - (마지막 S의 위치), 3~10번째에 S가 없으면 8",API,Y,N,"상단 경계: 78(이 TC)·79(TC-GACHA-018)·80(TC-GM-012, 설정 거부)"
+TC-GACHA-032,GD-GACHA-05,남은 횟수 표시 경계 (pity 1·78),경계값,P1,reset → set-pity {count:1} → 브라우저 접속,"1. 상단 남은 횟수 읽기
+2. set-pity {count:78} → 새로고침 → 상단 남은 횟수 읽기","1: 화면 문구 ""천장까지 남은 횟수: 79""
+2: 화면 문구 ""천장까지 남은 횟수: 2""",UI,Y,Y,pity 0(TC-GACHA-020)·1·78·79(TC-GACHA-022). 후보 C-01 영향
 TC-INV-001,GD-INV-01,아이템 1개당 1칸,정상,P1,reset,"1. POST /api/gacha {count:10}
 2. GET /api/state","inventory 길이 10, id 10개 모두 서로 다름, 각 level=0, grade ∈ {S,A,B,C}",API,Y,Y,
 TC-INV-002,GD-INV-01,50칸 가득,경계값,P1,"reset → give {gems:2000} → POST /api/gacha {count:10} ×5 (인벤 50칸, 젬 500)","1. GET /api/state
@@ -193,11 +215,15 @@ TC-INV-017,GD-INV-05,판매 후 정확히 최대치,정상,P1,"reset → seed {s
 TC-INV-018,GD-INV-05,판매 후 최대치+1,경계값,P1,"reset → seed {seed:12345} → POST /api/gacha {count:10} → state.inventory에서 grade=C 아이템 1개 선택(없으면 시드를 바꿔 다시 확보, 사용한 시드를 비고에 기록) → give {gold:99989900}(골드 99,999,900)",1. C 아이템 POST /api/sell,"HTTP 400 {error:""GOLD_CAP""}, gold=99999900 유지, 아이템 인벤에 남음",API,Y,Y,
 TC-INV-019,GD-INV-05,S 판매 최대치 경계,경계값,P2,"reset → set-pity {count:79} → POST /api/gacha {count:1} → result.items[0](S) 확보 → give {gold:99984999}(골드 99,994,999)",1. S 아이템 POST /api/sell,"HTTP 200, state.gold=99999999",API,Y,N,
 TC-INV-020,"GD-INV-05, D-10",최대치에서 S 판매,예외,P2,reset → set-pity {count:79} → POST /api/gacha {count:1} → result.items[0](S) 확보 → give {gold:99999999},1. S 아이템 POST /api/sell,"HTTP 400 {error:""GOLD_CAP""}, gold=99999999 유지, 아이템 남음 (최대치로 맞춰 주지 않음)",API,Y,N,D-10 (give와 달리 판매는 최대치로 맞추지 않는 것이 의도)
+TC-INV-021,GD-INV-02,"남은 칸 11, 10연",경계값,P2,"reset → give {gems:2000} → POST /api/gacha {count:10} ×3 → {count:1} ×9 (인벤 39칸, 젬 1,400)",1. POST /api/gacha {count:10},"HTTP 200, 인벤 49칸, gems=500",API,Y,N,남은 칸 9(TC-INV-005)·10(TC-INV-006)·11 세 지점
+TC-INV-022,GD-INV-02,"남은 칸 2, 1회",경계값,P2,"reset → give {gems:2000} → POST /api/gacha {count:10} ×4 → {count:1} ×8 (인벤 48칸, 젬 600)",1. POST /api/gacha {count:1},"HTTP 200, 인벤 49칸, gems=500",API,Y,N,남은 칸 0(TC-INV-002)·1(TC-INV-003)·2 세 지점
+TC-INV-023,GD-INV-05,판매 후 최대치-1,경계값,P1,"reset → seed {seed:12345} → POST /api/gacha {count:10} → state.inventory에서 grade=C 아이템 1개 선택(없으면 시드를 바꿔 다시 확보, 사용한 시드를 비고에 기록) → give {gold:99989898}(골드 99,999,898)",1. C 아이템 POST /api/sell,"HTTP 200, result.gold=100, state.gold=99999998, 아이템 인벤에서 사라짐",API,Y,Y,판매 후 최대치-1(이 TC)·정확히(TC-INV-017)·+1(TC-INV-018)
+TC-INV-024,GD-INV-05,S 판매 후 최대치+1,경계값,P2,"reset → set-pity {count:79} → POST /api/gacha {count:1} → result.items[0](S) 확보 → give {gold:99985000}(골드 99,995,000)",1. S 아이템 POST /api/sell,"HTTP 400 {error:""GOLD_CAP""}, gold=99995000 유지, 아이템 인벤에 남음",API,Y,N,S 판매 경계: 정확히(TC-INV-019)·+1(이 TC)
 TC-ENH-001,GD-ENH-01,강화 결과와 단계,정상,P1,reset → seed {seed:12345} → POST /api/gacha {count:1}(+0 아이템),"1. 그 아이템 POST /api/enhance
 2. GET /api/state","HTTP 200, result.success=true면 result.level=1, false면 0
 state의 해당 아이템 level = result.level",API,Y,Y,
 TC-ENH-002,GD-ENH-01,+9 → +10 성공,경계값,P1,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=9이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급)",1. +9 아이템 POST /api/enhance를 result.success=true가 나올 때까지 반복(실패로 +8이 되면 다시 +9까지),"성공 응답에서 result.level=10, state level=10",API,Y,Y,
-TC-ENH-003,GD-ENH-01,+10 강화 거부,예외,P1,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=10이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급)",1. +10 아이템 POST /api/enhance,"HTTP 400 {error:""MAX_LEVEL""}, gold 변화 없음, level=10 유지",API,Y,Y,
+TC-ENH-003,GD-ENH-01,+10 강화 거부,경계값,P1,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=10이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급)",1. +10 아이템 POST /api/enhance,"HTTP 400 {error:""MAX_LEVEL""}, gold 변화 없음, level=10 유지",API,Y,Y,유형 예외 → 경계값 (+10은 강화 단계 상한 경계 지점)
 TC-ENH-004,GD-ENH-02,+0 강화 비용,정상,P1,reset → POST /api/gacha {count:1},"1. GET /api/state (전)
 2. POST /api/enhance
 3. GET /api/state (후)","HTTP 200, 차감액 = 1,000 (성공·실패 무관)",API,Y,Y,
@@ -219,6 +245,11 @@ TC-ENH-014,"GD-ENH-01, D-01",+10 강화 시 골드 0이어도 MAX_LEVEL 우선,�
 2. +10 아이템 POST /api/enhance
 3. GET /api/state (후)","2: HTTP 400 {error:""MAX_LEVEL""} (INSUFFICIENT_GOLD가 아님)
 3: 행동 전후 GET /api/state 완전 일치 (gold=0, gems, pity, inventory 각 항목의 id·grade·level과 개수, level=10 유지)",API,Y,Y,D-01: 아이템 상태(MAX_LEVEL)가 재화(INSUFFICIENT_GOLD)보다 먼저
+TC-ENH-015,"GD-ENH-02, GD-CUR-02","+0 골드 비용+1 (1,001)",경계값,P2,"reset → POST /api/gacha {count:10} → 인벤 아이템 10개에 각각 POST /api/enhance 1회 (모두 +0이라 1회 비용 1,000 ×10 → 골드 0, 젬 2,100, 인벤 10칸) → POST /api/gacha {count:1}(새 +0 아이템) → give {gold:1001}",1. 새 +0 아이템에 POST /api/enhance,"HTTP 200, state.gold=1, 차감액 = 1,000",API,Y,N,"+0 비용 경계: 999(TC-CUR-010)·1,000(TC-CUR-009)·1,001"
+TC-ENH-016,"GD-ENH-02, GD-CUR-02","+9 골드 비용-1 (9,999)",경계값,P1,"reset → seed {seed:12345} → POST /api/gacha {count:1} ×2 (강화 대상 X, 골드 소진용 Y) → X를 level=9가 될 때까지 POST /api/enhance 반복(매 강화 전 gold < 비용이면 give {gold: 비용 - gold}로 모자란 만큼만 지급) → Y 강화로 골드를 0까지 소진(gold < 비용이면 부족분 give 후 강화) → give {gold:9999}",1. X에 POST /api/enhance,"HTTP 400 {error:""INSUFFICIENT_GOLD""}, gold=9999 유지, X level=9 유지",API,Y,Y,"최고 비용(+9, 10,000) 경계: 9,999(이 TC)·10,000(TC-ENH-017)·10,001(TC-ENH-018)"
+TC-ENH-017,"GD-ENH-02, GD-CUR-02","+9 골드 정확히 비용 (10,000)",경계값,P1,"reset → seed {seed:12345} → POST /api/gacha {count:1} ×2 (강화 대상 X, 골드 소진용 Y) → X를 level=9가 될 때까지 POST /api/enhance 반복(매 강화 전 gold < 비용이면 give {gold: 비용 - gold}로 모자란 만큼만 지급) → Y 강화로 골드를 0까지 소진(gold < 비용이면 부족분 give 후 강화) → give {gold:10000}",1. X에 POST /api/enhance,"HTTP 200, state.gold=0 (음수 아님), 차감액 = 10,000, result.level은 성공이면 10 실패면 8",API,Y,Y,
+TC-ENH-018,"GD-ENH-02, GD-CUR-02","+9 골드 비용+1 (10,001)",경계값,P2,"reset → seed {seed:12345} → POST /api/gacha {count:1} ×2 (강화 대상 X, 골드 소진용 Y) → X를 level=9가 될 때까지 POST /api/enhance 반복(매 강화 전 gold < 비용이면 give {gold: 비용 - gold}로 모자란 만큼만 지급) → Y 강화로 골드를 0까지 소진(gold < 비용이면 부족분 give 후 강화) → give {gold:10001}",1. X에 POST /api/enhance,"HTTP 200, state.gold=1, 차감액 = 10,000",API,Y,N,
+TC-ENH-019,GD-ENH-04,+8 실패 시 하락,경계값,P2,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=8이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급)",1. +8 아이템 POST /api/enhance를 result.success=false가 나올 때까지 반복(성공해 +9가 되면 다시 +8 아이템 준비),"실패 응답에서 result.level=7, state level=7",API,Y,N,하락 시작 경계 +7: +6(TC-ENH-011)·+7(TC-ENH-012)·+8(이 TC)
 TC-API-001,GD-API-01,state 형식,정상,P1,reset → POST /api/gacha {count:10},1. GET /api/state,"HTTP 200, JSON 키 gold·gems·pity(정수), inventory 배열
 inventory 각 항목 키 id·grade·level, grade ∈ {S,A,B,C}, level 0~10 정수",API,Y,Y,
 TC-API-002,GD-API-01,빈 상태,경계값,P2,reset,1. GET /api/state,"inventory = [], pity=0",API,Y,N,
@@ -226,7 +257,7 @@ TC-API-003,GD-API-01,pity는 천장 카운터,정상,P2,reset → set-pity {coun
 TC-API-004,GD-API-02,허용 횟수 1·10,정상,P1,reset,"1. POST /api/gacha {count:1}
 2. POST /api/gacha {count:10}","1: HTTP 200, result.items 1개
 2: HTTP 200, result.items 10개",API,Y,Y,
-TC-API-005,GD-API-02,허용 외 정수,예외,P1,reset,"1. count = 0, 2, 9, 11, -1, 100 각각 POST /api/gacha","모두 HTTP 400 {error:""INVALID_COUNT""}, gems=3000 유지",API,Y,Y,
+TC-API-005,GD-API-02,허용 외 정수,경계값,P1,reset,"1. count = 0, 2, 9, 11, -1, 100 각각 POST /api/gacha","모두 HTTP 400 {error:""INVALID_COUNT""}, gems=3000 유지",API,Y,Y,유형 예외 → 경계값 (count 0·2·9·11은 허용값 1·10 바로 옆 값)
 TC-API-006,"GD-API-02, D-02",숫자 아닌 값,예외,P2,reset,"1. count = ""1""(문자열), 1.5, null, true, 필드 없음, body 없음 각각 POST /api/gacha","모두 HTTP 400 {error:""INVALID_COUNT""}, gems=3000 유지",API,Y,N,"D-02로 확정 (문자열 ""1""·""10""도 거부)"
 TC-API-007,GD-API-03,있는 itemId,정상,P1,reset → POST /api/gacha {count:10},"1. 아이템 1개 POST /api/enhance
 2. 다른 아이템 1개 POST /api/sell",둘 다 HTTP 200,API,Y,Y,
@@ -246,6 +277,11 @@ TC-API-015,GD-API-05,강화 성공 응답 형식,정상,P1,reset → POST /api/g
 TC-API-016,GD-API-05,판매 성공 응답 형식,정상,P1,reset → POST /api/gacha {count:1},"1. POST /api/sell
 2. 바로 GET /api/state","HTTP 200, result.gold = 등급 판매가, 응답 state = GET /api/state",API,Y,Y,
 TC-API-017,GD-API-05,뽑은 순서,경계값,P2,reset → set-pity {count:75},1. POST /api/gacha {count:10},"result.items[4].grade=""S"" (천장 자리가 뽑은 순서 5번째에 놓임), items 10개 id 중복 없음",API,Y,N,TC-GACHA-017와 같은 검증
+TC-API-018,"GD-API-03, D-05",itemId 경계 (0·1·마지막·마지막+1),경계값,P2,reset → POST /api/gacha {count:10} (id 1~10),"1. POST /api/enhance {itemId:0}, POST /api/sell {itemId:0}
+2. POST /api/enhance {itemId:11}, POST /api/sell {itemId:11}
+3. POST /api/enhance {itemId:1}
+4. POST /api/sell {itemId:10}","1·2: 모두 HTTP 400 {error:""ITEM_NOT_FOUND""}, 상태 변화 없음
+3·4: HTTP 200",API,Y,N,D-05(reset 후 id 1부터) 기준 경계
 TC-GM-001,GD-GM-01,초기화,정상,P1,"reset → give {gold:5000, gems:5000} → POST /api/gacha {count:10} → set-pity {count:50}","1. reset
 2. GET /api/state","reset HTTP 200, gold=10000, gems=3000, pity=0, inventory=[]",API,Y,Y,
 TC-GM-002,GD-GM-01,reset 시 시드 해제,경계값,P1,reset,"1. seed {seed:12345} → POST /api/gacha {count:10} → 등급 순서 X 기록
@@ -283,20 +319,33 @@ TC-GM-016,GD-GM-05,GM 꺼짐 시 404,예외,P1,GM_ENABLED 없이(또는 false로
 2: 재화·pity 변화 없음 (give·set-pity가 반영되지 않음)",API,N,N,"서버 재시작 필요 → 현재 자동 스위트에서 제외, 수동 실행. 7.5단계 CI에서 GM 없는 서버를 따로 띄워서 자동화할 예정"
 TC-GM-017,"GD-GM-05, D-07",GM 꺼짐 시 일반 API,경계값,P2,GD-GM-05 꺼짐 상태 서버,"1. GET /api/state, POST /api/gacha {count:1}","일반 API는 HTTP 200으로 정상 동작 (state 조회, 뽑기 차감액 = 100)",API,N,N,D-07로 확정. 서버 재시작 필요
 TC-GM-018,"GD-GM-05, D-07",true 외 값,경계값,P3,"GM_ENABLED=TRUE, 1, yes 로 각각 서버 재시작",1. POST /api/gm/reset,"모두 HTTP 404 (소문자 ""true""일 때만 동작)",API,N,N,D-07로 확정. 서버 재시작 필요 → 수동
+TC-GM-019,"GD-GM-02, D-04",give 경계 (-1·0·1),경계값,P2,reset,"1. give {gold:-1} → GET /api/state
+2. give {gold:0, gems:0} → GET /api/state
+3. give {gold:1, gems:1} → GET /api/state","1: HTTP 400 {error:""INVALID_VALUE""}, gold=10000 유지
+2: HTTP 200, gold=10000, gems=3000
+3: HTTP 200, gold=10001, gems=3001",API,Y,N,D-04 음수 거부 경계 0. TC-GM-006은 -100 등 대표값 위주라 -1·0을 따로 둠
+TC-GM-020,"GD-GM-03, D-05",seed 경계 (-1·0·1),경계값,P2,reset,"1. seed {seed:-1}
+2. reset → seed {seed:0} → POST /api/gacha {count:10} → id·grade 순서 X 기록 → reset → seed {seed:0} → POST /api/gacha {count:10}
+3. reset → seed {seed:1}","1: HTTP 400 {error:""INVALID_VALUE""}
+2: seed 응답 HTTP 200, 두 10연의 id·grade 순서가 X와 일치 (0도 유효한 시드)
+3: HTTP 200",API,Y,N,"D-05 ""0 이상 정수""의 하한 경계. TC-GM-010의 -1은 잘못된 값 묶음 안에 있음"
+TC-GM-021,"GD-GM-04, D-06",set-pity 경계 안쪽 (1·78),경계값,P2,reset,"1. set-pity {count:1} → GET /api/state
+2. set-pity {count:78} → GET /api/state","1: HTTP 200, pity=1
+2: HTTP 200, pity=78",API,Y,N,"하한 -1(TC-GM-013)·0(TC-GM-011)·1, 상한 78·79(TC-GM-011)·80(TC-GM-012)"
 TC-UI-001,GD-UI-01,상단 표시,정상,P1,reset → set-pity {count:30} → 브라우저 접속,"1. 상단 골드·젬·남은 횟수 읽기
 2. GET /api/state","골드 숫자=state.gold, 젬 숫자=state.gems, 문구 ""천장까지 남은 횟수: 50""",UI,Y,Y,후보 C-01 영향
 TC-UI-002,GD-UI-01,행동 후 즉시 갱신,경계값,P2,reset → seed {seed:12345} → 브라우저 접속,"1. UI로 10연 → 강화 1회 → 판매 1회, 각 행동 뒤 상단과 GET /api/state 비교 (새로고침 없음)","매 행동 뒤 상단 골드·젬 = state 값, 남은 횟수 = 80 - state.pity",UI,Y,N,
-TC-UI-003,GD-UI-01,에러 후 상단 유지,예외,P2,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → 브라우저 접속",1. UI 1회 버튼 클릭,"문구 ""젬이 부족합니다"" 표시, 상단 젬 숫자=0, 골드·남은 횟수 변화 없음",UI,Y,N,
+TC-UI-003,GD-UI-01,에러 후 상단 유지,예외,P2,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → 브라우저 접속",1. UI 1회 버튼 클릭,"문구 ""젬이 부족합니다"" 표시, 상단 젬 숫자=0, 골드·남은 횟수 변화 없음",UI,Y,N,"C-02 영향: 사전조건 ""젬 0""을 만들 수 없음 (범위에 들어오면 경로 변경·Blocked 재판단)"
 TC-UI-004,GD-UI-02,화면 구성,정상,P1,reset → 브라우저 접속,"1. 뽑기 화면(1회·10연 버튼), 결과, 인벤토리, 강화, 확률 안내 화면을 차례로 연다","5개 화면 모두 열리고 각 화면의 주요 요소가 보임(1회·10연 버튼, 결과 목록, 인벤 목록, 강화 버튼, 확률 표)",UI,Y,Y,
 TC-UI-005,GD-UI-02,10연 결과 화면,정상,P2,reset → seed {seed:12345} → 브라우저 접속,1. UI 10연 클릭,"결과 화면에 아이템 10개, 등급이 응답 result.items 순서와 일치",UI,Y,N,
 TC-UI-006,GD-UI-02,빈 인벤토리 화면,경계값,P3,reset → 브라우저 접속,1. 인벤토리 화면 열기,"[추정] 아이템 요소 0개, 화면 오류 없음(콘솔 에러 없음)",UI,Y,N,빈 상태 문구 기획서에 없음
 TC-UI-007,GD-UI-02,강화 화면 단계 표시,경계값,P2,"reset → give {gold:99989999}(골드 99,999,999) → seed {seed:12345} → POST /api/gacha {count:1}로 아이템 1개 확보 → 그 아이템이 level=10이 될 때까지 POST /api/enhance 반복(골드 부족 시 give 재지급) → 브라우저 접속",1. +10 아이템을 강화 화면에서 선택,"[추정] 단계 표시 ""+10"", 강화 시도 시 문구 ""최대 강화 단계입니다""",UI,Y,N,단계 표기 형식 기획서에 없음
 TC-UI-008,GD-UI-03,버튼·표시 요소 data-test,정상,P2,reset → POST /api/gacha {count:10} → 브라우저 접속,"1. 5개 화면 각각에서 button, [role=button], 상단 표시 요소의 data-test 속성 수집","data-test 없는 버튼·표시 요소 0개, 수집한 값 목록을 리포트에 첨부(로케이터 근거)",탐색,Y,N,자동화는 DOM 스캔으로
 TC-UI-009,GD-UI-03,동적 요소 data-test,경계값,P2,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → 브라우저 접속","1. 인벤 아이템·결과 아이템 요소 확인
-2. UI 1회 클릭으로 에러 문구 띄우기","인벤 아이템, 결과 아이템, 에러 문구 요소 모두 data-test 속성 있음",탐색,Y,N,
+2. UI 1회 클릭으로 에러 문구 띄우기","인벤 아이템, 결과 아이템, 에러 문구 요소 모두 data-test 속성 있음",탐색,Y,N,"C-02 영향: 사전조건 ""젬 0""을 만들 수 없음 (범위에 들어오면 경로 변경·Blocked 재판단)"
 TC-UI-010,"GD-UI-04, D-09",에러 표시 후 성공 행동,정상,P3,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → 브라우저 접속","1. UI 1회 클릭 (젬 부족 에러)
 2. 새로고침 없이 인벤토리에서 아이템 1개 판매 클릭 (성공 행동)","1: 화면 문구 ""젬이 부족합니다""
-2: 판매 성공, 에러 문구 사라짐, 상단 골드가 판매가만큼 증가",UI,Y,N,D-09로 확정
+2: 판매 성공, 에러 문구 사라짐, 상단 골드가 판매가만큼 증가",UI,Y,N,"D-09로 확정. C-02 영향: 사전조건 ""젬 0""을 만들 수 없음 (범위에 들어오면 경로 변경·Blocked 재판단)"
 TC-UI-011,GD-UI-04,INSUFFICIENT_GEMS 문구,예외,P1,"reset → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 0, 인벤 33칸) → 브라우저 접속",1. UI 1회 클릭,"화면 문구 ""젬이 부족합니다""",UI,Y,Y,
 TC-UI-012,GD-UI-04,INSUFFICIENT_GOLD 문구,예외,P1,"reset → POST /api/gacha {count:10} → 인벤 아이템 10개에 각각 POST /api/enhance 1회 (모두 +0이라 1회 비용 1,000 ×10 → 골드 0, 젬 2,100, 인벤 10칸) → 브라우저 접속",1. 강화 화면에서 아이템 강화 클릭,"화면 문구 ""골드가 부족합니다""",UI,Y,Y,
 TC-UI-013,GD-UI-04,INVENTORY_FULL 문구,예외,P1,"reset → give {gems:2000} → POST /api/gacha {count:10} ×5 (인벤 50칸, 젬 500) → 브라우저 접속",1. UI 1회 클릭,"화면 문구 ""인벤토리가 가득 찼습니다""",UI,Y,Y,
@@ -326,3 +375,7 @@ TC-UI-020,"GD-ENH-02, GD-ENH-03",강화 버튼 성공 확률·비용 표시,정�
 TC-UI-021,GD-INV-03,판매 버튼 금액 표시,정상,P1,"reset → seed {seed:12345} → POST /api/gacha {count:10} (C·B·A 확보, 없으면 시드 변경 후 비고에 기록) → set-pity {count:79} → POST /api/gacha {count:1} (S 확보) → 브라우저 접속","1. 인벤토리에서 C·B·A·S 아이템 각 1개의 판매 버튼 금액 읽기
 2. API로 C 아이템을 강화해 level ≥ 1로 만든 뒤 새로고침 → 그 아이템 판매 버튼 금액 읽기","1: C ""100"", B ""300"", A ""1,000"", S ""5,000"" (GD-INV-03, 천 단위 쉼표)
 2: 강화 후에도 C ""100"" (GD-INV-04)",UI,Y,Y,D-08
+TC-UI-022,"GD-UI-04, GD-CUR-02",INSUFFICIENT_GEMS 문구 (젬 99),경계값,P1,"reset → give {gems:99} → POST /api/gacha {count:10} ×3 → {count:1} ×3 (젬 99, 인벤 33칸) → 브라우저 접속",1. UI 1회 클릭,"화면 문구 ""젬이 부족합니다"", 상단 젬 ""99"" 유지",UI,Y,Y,TC-UI-011이 C-02로 Blocked라 젬 99(비용-1)로 문구 확인. TC-UI-011은 그대로 둠
+TC-UI-023,"GD-UI-01, D-08",천 단위 쉼표 자릿수 경계,경계값,P2,reset → 브라우저 접속,"1. 골드를 999, 1,000, 1,001, 999,999, 1,000,000으로 차례로 맞추고(give와 강화 소진) 매번 새로고침 후 상단 골드 읽기
+2. 젬을 999, 1,000, 1,001로 맞추고(give를 먼저 해 젬 0을 거치지 않음) 매번 새로고침 후 상단 젬 읽기","1: ""999"", ""1,000"", ""1,001"", ""999,999"", ""1,000,000""
+2: ""999"", ""1,000"", ""1,001""",UI,Y,N,D-08 쉼표가 붙기 시작하는 자릿수 경계
