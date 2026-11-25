@@ -40,6 +40,11 @@ async function getState(api: GameApi): Promise<GameState> {
 /**
  * 인벤토리를 count칸 채운다. 10연(count/10회) → 1회(count%10회) 순서로 뽑는다.
  * extraGems를 먼저 지급한다 (TC 사전조건의 give {gems:2000}).
+ *
+ * @param count     채울 인벤 칸 수
+ * @param extraGems 뽑기 전에 **추가로 지급할** 젬 (최종 젬이 아님).
+ *                  최종 젬 = 3,000 + extraGems − 900 × ⌊count/10⌋ − 100 × (count % 10)
+ *                  예) fillInventory(api, 33, 100) → 최종 젬 100 (3,000 + 100 − 2,700 − 300)
  * 시작 상태는 reset 직후(인벤 0칸)여야 한다.
  *
  * 예) fillInventory(api, 50, 2000) → 인벤 50칸, 젬 500

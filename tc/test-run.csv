@@ -1,41 +1,41 @@
 ﻿TC_ID,수행일,결과,수행 방식,관련 후보·버그,비고
-TC-CUR-001,,Not Run,자동,,
+TC-CUR-001,2026-11-25,Pass,자동,,
 TC-CUR-002,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-CUR-003,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
-TC-CUR-004,,Not Run,자동,,
-TC-CUR-005,2026-11-25,Blocked,자동,C-02,"사전조건 ""젬 0""을 만들 수 없음 (C-02: 젬이 비용과 같으면 뽑기 거부되어 젬이 항상 1 이상 남음)"
-TC-CUR-006,,Not Run,자동,,
-TC-CUR-007,,Not Run,자동,C-02,C-02 재현 TC (수행하면 Fail이 나와야 함). 사전조건 경로 변경 (C-02 회피)
-TC-CUR-008,,Not Run,자동,,"사전조건 경로 변경 (C-02 회피, testcases.csv 비고 참고)"
-TC-CUR-009,,Not Run,자동,,
-TC-CUR-010,,Not Run,자동,,
+TC-CUR-004,2026-11-25,Pass,자동,,
+TC-CUR-005,2026-11-25,Blocked,자동,C-02,"test.fixme: BLOCKED: C-02 (사전조건 ""젬 0""을 만들 수 없음: 젬이 비용과 같으면 뽑기가 거부되어 젬이 항상 1 이상 남음)"
+TC-CUR-006,2026-11-25,Pass,자동,,
+TC-CUR-007,2026-11-25,Fail,자동,C-02,test.fail()로 표시한 알려진 실패
+TC-CUR-008,2026-11-25,Pass,자동,,
+TC-CUR-009,2026-11-25,Pass,자동,,
+TC-CUR-010,2026-11-25,Pass,자동,,
 TC-CUR-011,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
-TC-CUR-012,,Not Run,자동,,
+TC-CUR-012,2026-11-25,Pass,자동,,
 TC-CUR-013,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
-TC-CUR-014,,Not Run,자동,,
-TC-CUR-015,,Not Run,자동,,"사전조건 경로 변경 (C-02 회피, testcases.csv 비고 참고)"
-TC-CUR-016,,Not Run,자동,,
-TC-CUR-017,,Not Run,자동,,
-TC-CUR-018,,Not Run,자동,,
-TC-CUR-019,,Not Run,자동,,
-TC-CUR-020,,Not Run,자동,,
+TC-CUR-014,2026-11-25,Pass,자동,,
+TC-CUR-015,2026-11-25,Pass,자동,,
+TC-CUR-016,2026-11-25,Pass,자동,,
+TC-CUR-017,2026-11-25,Pass,자동,,
+TC-CUR-018,2026-11-25,Pass,자동,,
+TC-CUR-019,2026-11-25,Pass,자동,,
+TC-CUR-020,2026-11-25,Pass,자동,,
 TC-CUR-021,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-CUR-022,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
-TC-CUR-023,,Not Run,자동,,
-TC-CUR-024,,Not Run,자동,,"사전조건 경로 변경 (C-02 회피, testcases.csv 비고 참고)"
-TC-CUR-025,,Not Run,자동,,
-TC-CUR-026,,Not Run,자동,,
+TC-CUR-023,2026-11-25,Pass,자동,,
+TC-CUR-024,2026-11-25,Fail,자동,C-03,첫 실행에서 실패 → curl 동시 호출로 같은 결과 재현해 게임 문제로 확인(C-03 등록) → test.fail()로 표시한 알려진 실패
+TC-CUR-025,2026-11-25,Fail,자동,C-03,첫 실행에서 실패 → curl 동시 호출로 같은 결과 재현해 게임 문제로 확인(C-03 등록) → test.fail()로 표시한 알려진 실패
+TC-CUR-026,2026-11-25,Pass,자동,,
 TC-CUR-027,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
-TC-CUR-028,,Not Run,자동,,
+TC-CUR-028,2026-11-25,Fail,자동,C-03,첫 실행에서 실패 → curl 동시 호출로 같은 결과 재현해 게임 문제로 확인(C-03 등록) → test.fail()로 표시한 알려진 실패
 TC-CUR-029,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-CUR-030,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-CUR-031,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
-TC-CUR-032,,Not Run,자동,,
+TC-CUR-032,2026-11-25,Pass,자동,,처리 순서: 20회 모두 판매 먼저(강화 ITEM_NOT_FOUND). 강화 먼저 처리된 경우는 관찰되지 않음
 TC-CUR-033,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
 TC-CUR-034,,N/A,수동,,"자동화 대상 아님 (서버 재시작 필요, 수동 실행)"
-TC-CUR-035,,Not Run,자동,,
+TC-CUR-035,2026-11-25,Pass,자동,,
 TC-CUR-036,,N/A,자동,,1차 범위 밖 (2차 이후 자동화)
-TC-CUR-037,,Not Run,자동,,
+TC-CUR-037,2026-11-25,Pass,자동,,
 TC-GACHA-001,,Not Run,자동,,
 TC-GACHA-002,,Not Run,자동,,
 TC-GACHA-003,,Not Run,자동,C-02,C-02 재현 TC (수행하면 Fail이 나와야 함). 사전조건 경로 변경 (C-02 회피)
