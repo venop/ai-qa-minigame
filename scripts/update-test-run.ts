@@ -4,7 +4,7 @@
  *   npm run test-run                      # 기본 경로
  *   node scripts/update-test-run.ts <results.json> <test-run.csv>
  *
- * 기록에 쓴 results.json은 reports/runs/results-<실행 시작 시각>.json으로 복사해 보관한다.
+ * 기록에 쓴 results.json은 reports/runs/results-<실행 시작 시각>.json으로 복사해 보관한다 (절대 경로·사용자 이름은 지움).
  * 연결: 테스트 이름(describe 포함)에 들어 있는 TC ID(TC-XXX-000)로 행을 찾는다.
  * 판정 기준: docs/test-result-definitions.md
  *   - 처음 실행에서 통과                     → Pass
@@ -25,8 +25,9 @@
  * 같은 TC ID가 여러 테스트(프로젝트)에 있으면 Fail > Blocked > Pass 순으로 나쁜 결과를 쓴다.
  * results.json에 없는 TC 행은 그대로 둔다.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readCsv, writeCsv, type Row } from './csv.ts';
+import { sanitizeJsonText } from './sanitize-paths.ts';
 
 const resultsPath = process.argv[2] ?? 'test-results/results.json';
 const csvPath = process.argv[3] ?? 'tc/test-run.csv';
@@ -164,12 +165,13 @@ const runDate = new Date(report.stats?.startTime ?? Date.now());
 const pad = (n: number) => String(n).padStart(2, '0');
 const date = `${runDate.getFullYear()}-${pad(runDate.getMonth() + 1)}-${pad(runDate.getDate())}`;
 
-// 근거 보관: 기록에 쓴 results.json을 실행 시각별로 reports/runs/에 복사한다 (같은 실행은 한 번만)
+// 근거 보관: 기록에 쓴 results.json을 실행 시각별로 reports/runs/에 복사한다 (같은 실행은 한 번만, 경로 정리 후)
 const ARCHIVE_DIR = 'reports/runs';
 const stamp = `${date}_${pad(runDate.getHours())}${pad(runDate.getMinutes())}${pad(runDate.getSeconds())}`;
 const archivePath = `${ARCHIVE_DIR}/results-${stamp}.json`;
 mkdirSync(ARCHIVE_DIR, { recursive: true });
-if (!existsSync(archivePath)) copyFileSync(resultsPath, archivePath);
+// 내 PC 경로·사용자 이름은 상대 경로로 바꿔 저장한다 (scripts/sanitize-paths.ts)
+if (!existsSync(archivePath)) writeFileSync(archivePath, sanitizeJsonText(readFileSync(resultsPath, 'utf8')), 'utf8');
 
 const verdicts = new Map<string, Verdict[]>();
 const warnings: string[] = [];

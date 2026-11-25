@@ -64,6 +64,7 @@ TC 수행 결과는 `tc/test-run.csv`에 기록한다. TC 정의(`tc/testcases.c
 ## 결과 파일 보관
 
 - `npm run test-run`은 기록에 쓴 `test-results/results.json`을 `reports/runs/results-<실행 시작 시각>.json`으로 복사해 보관한다 (독립 검토 R-03). test-run.csv의 자동 결과는 이 파일로 근거를 확인한다.
+- 보관할 때 내 PC 경로와 사용자 이름은 지운다 (`scripts/sanitize-paths.ts`: 프로젝트 폴더 → `.`, 홈 폴더 → `~`, 사용자 이름 → `<user>`). 이미 있는 파일은 `node scripts/sanitize-paths.ts <파일>`로 정리한다.
 - 영역별로 따로 실행하면 results.json이 덮어써지므로, 기록용 실행은 `npx playwright test tests/api`로 한 번에 한다.
 
 ## 자동 테스트에서 남기는 annotation
