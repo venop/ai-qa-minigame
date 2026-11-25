@@ -352,49 +352,67 @@ test.describe('GD-CUR-05 요청 순차 처리', () => {
     },
   );
 
-  test('TC-CUR-032 같은 아이템 판매·강화 동시 요청', async ({ api }) => {
-    const ROUNDS = 20;
-    let enhanceFirst = 0;
-    let sellFirst = 0;
+  test.fail(
+    'TC-CUR-032 같은 아이템 판매·강화 동시 요청',
+    { annotation: { type: 'C-04', description: 'C-04 강화가 먼저 처리되면 강화된 아이템이 기본가보다 비싸게 팔림 (GD-INV-04 위반, 동시성과 무관)' } },
+    async ({ api }) => {
+      const ROUNDS = 20;
+      // 1~10회차: 판매 → 강화 순서로 보냄, 11~20회차: 강화 → 판매 순서로 보냄 (Promise.all 배열 순서)
+      type SendOrder = 'sell→enhance' | 'enhance→sell';
+      const orderOf = (round: number): SendOrder => (round <= ROUNDS / 2 ? 'sell→enhance' : 'enhance→sell');
+      // 보낸 순서별로 실제 처리 순서 집계 (강화 200 = 강화 먼저 처리, 강화 ITEM_NOT_FOUND = 판매 먼저 처리)
+      const processed: Record<SendOrder, { enhanceFirst: number; sellFirst: number }> = {
+        'sell→enhance': { enhanceFirst: 0, sellFirst: 0 },
+        'enhance→sell': { enhanceFirst: 0, sellFirst: 0 },
+      };
 
-    try {
-      for (let round = 1; round <= ROUNDS; round++) {
-        const r = `${round}회차`;
-        // 1회차는 fixture가 reset함. 2회차부터는 TC 절차(사전조건부터 반복)대로 reset
-        if (round > 1) must(await api.reset(), 'POST /api/gm/reset');
-        const drawn = must(await api.gacha(1), 'POST /api/gacha {count:1}') as SuccessBody<GachaResult>;
-        const { id: itemId, grade } = drawn.result.items[0];
-        const P = SELL_PRICE[grade];
-        const g0 = (await stateOf(api)).gold;
-        pre(g0 === 10000, `${r} 시작 골드 10,000 기대, 실제 ${g0}`);
+      try {
+        for (let round = 1; round <= ROUNDS; round++) {
+          const order = orderOf(round);
+          const r = `${round}회차(${order} 전송)`;
+          // 1회차는 fixture가 reset함. 2회차부터는 TC 절차(사전조건부터 반복)대로 reset
+          if (round > 1) must(await api.reset(), 'POST /api/gm/reset');
+          const drawn = must(await api.gacha(1), 'POST /api/gacha {count:1}') as SuccessBody<GachaResult>;
+          const { id: itemId, grade } = drawn.result.items[0];
+          const P = SELL_PRICE[grade];
+          const g0 = (await stateOf(api)).gold;
+          pre(g0 === 10000, `${r} 시작 골드 10,000 기대, 실제 ${g0}`);
 
-        // 1. 판매·강화 동시
-        const [sell, enhance] = await Promise.all([api.sell(itemId), api.enhance(itemId)]);
-        const sellBody = expectOk<SellResult>(sell, `${r} 판매`);
-        expect(sellBody.result.gold, `${r} 판매 result.gold (등급 ${grade})`).toBe(P);
-        if (enhance.status === 200) {
-          enhanceFirst++;
-        } else {
-          expectError(enhance, 'ITEM_NOT_FOUND', `${r} 강화`);
-          sellFirst++;
+          // 1. 판매·강화 동시
+          const [sell, enhance] =
+            order === 'sell→enhance'
+              ? await Promise.all([api.sell(itemId), api.enhance(itemId)])
+              : await Promise.all([api.enhance(itemId), api.sell(itemId)]).then(([e, s]) => [s, e] as const);
+          const sellBody = expectOk<SellResult>(sell, `${r} 판매`);
+          // 판매가·최종 골드는 soft: C-04(강화 단계가 판매가에 반영)로 실패해도 20회를 끝까지 돌려 처리 순서 횟수를 남긴다
+          expect.soft(sellBody.result.gold, `${r} 판매 result.gold (등급 ${grade})`).toBe(P);
+          if (enhance.status === 200) {
+            processed[order].enhanceFirst++;
+          } else {
+            expectError(enhance, 'ITEM_NOT_FOUND', `${r} 강화`);
+            processed[order].sellFirst++;
+          }
+
+          // 2. 최종 상태
+          const after = await stateOf(api);
+          const expectedGold = g0 - (enhance.status === 200 ? 1000 : 0) + P;
+          expect.soft(after.gold, `${r} 최종 gold`).toBe(expectedGold);
+          expect(after.inventory.some((i) => i.id === itemId), `${r} 아이템 ${itemId} 없음`).toBe(false);
+          expect(after.inventory, `${r} 인벤 0칸`).toHaveLength(0);
+
+          // 3. 다시 강화 → 아이템이 다시 생기지 않음
+          expectError(await api.enhance(itemId), 'ITEM_NOT_FOUND', `${r} 판매 후 강화`);
         }
-
-        // 2. 최종 상태
-        const after = await stateOf(api);
-        const expectedGold = g0 - (enhance.status === 200 ? 1000 : 0) + P;
-        expect(after.gold, `${r} 최종 gold`).toBe(expectedGold);
-        expect(after.inventory.some((i) => i.id === itemId), `${r} 아이템 ${itemId} 없음`).toBe(false);
-        expect(after.inventory, `${r} 인벤 0칸`).toHaveLength(0);
-
-        // 3. 다시 강화 → 아이템이 다시 생기지 않음
-        expectError(await api.enhance(itemId), 'ITEM_NOT_FOUND', `${r} 판매 후 강화`);
+      } finally {
+        // 결과 판정에 쓰지 않는 기록용 annotation (update-test-run.ts는 이 type을 보지 않는다)
+        for (const order of Object.keys(processed) as SendOrder[]) {
+          const { enhanceFirst, sellFirst } = processed[order];
+          test.info().annotations.push({
+            type: 'order-count',
+            description: `${order} 전송 ${ROUNDS / 2}회: 강화 먼저 처리(둘 다 200) ${enhanceFirst}회, 판매 먼저 처리(강화 ITEM_NOT_FOUND) ${sellFirst}회`,
+          });
+        }
       }
-    } finally {
-      // 결과 판정에 쓰지 않는 기록용 annotation (update-test-run.ts는 이 type을 보지 않는다)
-      test.info().annotations.push({
-        type: 'order-count',
-        description: `처리 순서: 강화 먼저(둘 다 200) ${enhanceFirst}회, 판매 먼저(강화 ITEM_NOT_FOUND) ${sellFirst}회 / ${ROUNDS}회`,
-      });
-    }
-  });
+    },
+  );
 });
