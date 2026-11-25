@@ -5,6 +5,8 @@
  *   node scripts/update-test-run.ts <results.json> <test-run.csv>
  *
  * 기록에 쓴 results.json은 reports/runs/results-<실행 시작 시각>.json으로 복사해 보관한다 (절대 경로·사용자 이름은 지움).
+ * 보관은 저장소의 tc/test-run.csv에 기록할 때만 한다. 다른 CSV 경로(검토용 임시 복사본 등)를 주면 보관하지 않는다
+ * (독립 검토 4stage-ui R-01: 읽기 전용인 검토 세션이 reports/runs/에 파일을 만들지 않도록).
  * 연결: 테스트 이름(describe 포함)에 들어 있는 TC ID(TC-XXX-000)로 행을 찾는다.
  * 판정 기준: docs/test-result-definitions.md
  *   - 처음 실행에서 통과                     → Pass
@@ -26,11 +28,15 @@
  * results.json에 없는 TC 행은 그대로 둔다.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { readCsv, writeCsv, type Row } from './csv.ts';
 import { sanitizeJsonText } from './sanitize-paths.ts';
 
 const resultsPath = process.argv[2] ?? 'test-results/results.json';
-const csvPath = process.argv[3] ?? 'tc/test-run.csv';
+const RECORD_CSV = 'tc/test-run.csv';
+const csvPath = process.argv[3] ?? RECORD_CSV;
+/** 저장소의 기록 파일에 쓸 때만 근거를 보관한다 (대소문자 무시: Windows 경로) */
+const isRecordCsv = resolve(csvPath).toLowerCase() === resolve(RECORD_CSV).toLowerCase();
 
 const TC_ID = /TC-[A-Z]+-\d{3}/g;
 const BUG_ID = /\b(?:C|BUG)-\d+\b/g;
@@ -89,7 +95,13 @@ const uniq = <T>(xs: T[]) => [...new Set(xs)];
 function judge(t: PwTest, title: string): Verdict | 'skip' {
   const last = t.results[t.results.length - 1];
   const annotations = [...(t.annotations ?? []), ...t.results.flatMap((r) => r.annotations ?? [])];
-  const bugs = uniq(annotations.flatMap((a) => a.description?.match(BUG_ID) ?? []));
+  // observation annotation의 번호는 판정 원인이 아니라 관찰 연결이므로 "C-03(관찰)"로 쓴다 (R-05).
+  // 같은 번호가 판정 annotation에도 있으면 그쪽(번호만)을 쓴다
+  const judged = uniq(annotations.filter((a) => a.type !== 'observation').flatMap((a) => a.description?.match(BUG_ID) ?? []));
+  const observed = uniq(annotations.filter((a) => a.type === 'observation').flatMap((a) => a.description?.match(BUG_ID) ?? []))
+    .filter((id) => !judged.includes(id))
+    .map((id) => `${id}(관찰)`);
+  const bugs = [...judged, ...observed];
   const notes: string[] = [];
   // 테스트 안에서 실패 후 다시 시도한 기록. 하나라도 있으면 "처음 실행에서 통과"가 아니다
   const retries = annotations.filter((a) => a.type === 'retry');
@@ -166,12 +178,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const date = `${runDate.getFullYear()}-${pad(runDate.getMonth() + 1)}-${pad(runDate.getDate())}`;
 
 // 근거 보관: 기록에 쓴 results.json을 실행 시각별로 reports/runs/에 복사한다 (같은 실행은 한 번만, 경로 정리 후)
+// tc/test-run.csv가 아닌 CSV에 적용할 때는 보관하지 않는다
 const ARCHIVE_DIR = 'reports/runs';
 const stamp = `${date}_${pad(runDate.getHours())}${pad(runDate.getMinutes())}${pad(runDate.getSeconds())}`;
-const archivePath = `${ARCHIVE_DIR}/results-${stamp}.json`;
-mkdirSync(ARCHIVE_DIR, { recursive: true });
-// 내 PC 경로·사용자 이름은 상대 경로로 바꿔 저장한다 (scripts/sanitize-paths.ts)
-if (!existsSync(archivePath)) writeFileSync(archivePath, sanitizeJsonText(readFileSync(resultsPath, 'utf8')), 'utf8');
+const archivePath = isRecordCsv ? `${ARCHIVE_DIR}/results-${stamp}.json` : null;
+if (archivePath) {
+  mkdirSync(ARCHIVE_DIR, { recursive: true });
+  // 내 PC 경로·사용자 이름은 상대 경로로 바꿔 저장한다 (scripts/sanitize-paths.ts)
+  if (!existsSync(archivePath)) writeFileSync(archivePath, sanitizeJsonText(readFileSync(resultsPath, 'utf8')), 'utf8');
+}
 
 const verdicts = new Map<string, Verdict[]>();
 const warnings: string[] = [];
@@ -242,7 +257,7 @@ writeCsv(csvPath, table);
 
 const total: Record<string, number> = {};
 for (const r of table.rows) total[r['결과']] = (total[r['결과']] ?? 0) + 1;
-console.log(`${csvPath} 갱신 (${date}, results: ${resultsPath}, 보관: ${archivePath})`);
+console.log(`${csvPath} 갱신 (${date}, results: ${resultsPath}, 보관: ${archivePath ?? `안 함 (${RECORD_CSV}가 아닌 CSV)`})`);
 console.log('  이번에 갱신:', Object.keys(summary).length ? summary : '없음');
 console.log('  전체 결과  :', total);
 for (const w of warnings) console.warn('  [경고]', w);

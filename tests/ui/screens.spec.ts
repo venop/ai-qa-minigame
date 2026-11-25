@@ -68,12 +68,20 @@ test('TC-UI-019 인벤토리 칸 수 표시 n/50', async ({ page, api }) => {
   expect(r3.status(), '3: UI 판매 HTTP 상태').toBe(200);
   await check('3', '9/50');
 
-  // 4: 칸 수 표시와 무관한 젬 보충 후 API로 41칸 추가
+  // 4: 칸 수 표시와 무관한 젬 보충 후 API로 40칸 추가(49칸, 경계 50-1) → 1칸 추가(50칸)
   must(await api.give({ gems: 2000 }), 'give {gems:2000}');
   for (let i = 0; i < 4; i++) must(await api.gacha(10), 'POST /api/gacha {count:10}');
+  await game.reload();
+  await check('4', '49/50');
   must(await api.gacha(1), 'POST /api/gacha {count:1}');
   await game.reload();
   await check('4', '50/50');
+
+  // 6: API로 49개 판매 → 1칸 (경계 0+1)
+  const inv = (await stateOf(api)).inventory;
+  for (const item of inv.slice(1)) must(await api.sell(item.id), `POST /api/sell {itemId:${item.id}}`);
+  await game.reload();
+  await check('6', '1/50');
 });
 
 // ---------- GD-ENH-02·03 강화 버튼 표시 ----------
@@ -158,18 +166,23 @@ test('TC-UI-021 판매 버튼 금액 표시', async ({ page, api }) => {
   await game.open();
   await game.inventory.open();
 
-  // 1: C·B·A·S 판매 버튼 금액
+  // 1: C·B·A·S 판매 버튼 금액. 화면 등급은 화면을 읽는 시점의 GET /api/state와 비교한다 (R-07)
+  const s1 = await stateOf(api);
   for (const g of ['C', 'B', 'A', 'S'] as Grade[]) {
-    const item = picked[g]!;
-    await expect.soft(game.inventory.item(item.id), `1: ${g} 아이템 #${item.id} 화면 등급 = state`).toHaveAttribute('data-grade', g);
-    await expect.soft(game.inventory.sellButton(item.id), `1: ${g} 판매 버튼 금액 "${SELL_PRICE[g]}"`).toHaveText(sellText(SELL_PRICE[g]));
+    const id = picked[g]!.id;
+    const item = s1.inventory.find((i) => i.id === id);
+    pre(item?.grade === g, `아이템 #${id}: state 등급 ${item?.grade} (기대 ${g})`);
+    await expect.soft(game.inventory.item(id), `1: ${g} 아이템 #${id} 화면 등급 = state.inventory 등급`).toHaveAttribute('data-grade', item.grade);
+    await expect.soft(game.inventory.sellButton(id), `1: ${g} 판매 버튼 금액 "${SELL_PRICE[g]}"`).toHaveText(sellText(SELL_PRICE[g]));
   }
 
   // 2: C 아이템을 API로 강화해 level ≥ 1 → 새로고침 → 금액
-  const c = picked.C!;
-  const enhanced = await enhanceToLevel(api, c.id, 1);
+  const cId = picked.C!.id;
+  await enhanceToLevel(api, cId, 1);
   await game.reload();
   await game.inventory.open();
-  await expect.soft(game.inventory.level(c.id), `2: C 아이템 #${c.id} 화면 단계 = state`).toHaveText(`+${enhanced.item.level}`);
-  await expect.soft(game.inventory.sellButton(c.id), `2: 강화 후 C 판매 버튼 금액 "100" (GD-INV-04)`).toHaveText(sellText('100'));
+  const c = (await stateOf(api)).inventory.find((i) => i.id === cId);
+  pre(c !== undefined && c.level >= 1, `C 아이템 #${cId}: state 단계 ${c?.level} (기대 1 이상)`);
+  await expect.soft(game.inventory.level(cId), `2: C 아이템 #${cId} 화면 단계 = state 단계`).toHaveText(`+${c.level}`);
+  await expect.soft(game.inventory.sellButton(cId), `2: 강화 후 C 판매 버튼 금액 "100" (GD-INV-04)`).toHaveText(sellText('100'));
 });

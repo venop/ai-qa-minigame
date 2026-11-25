@@ -55,6 +55,7 @@
 - 반복해서 쓰는 코드는 `node -e`로 쓰지 말고 `scripts/` 아래 파일로 만들어 `node scripts/...`로 실행한다.
   - 결과 요약: `node scripts/summarize-results.ts [results.json] [--errors] [--ann[=type,...]] [--received]`
   - 조사 메모 기록: `node scripts/set-memo.ts <TC_ID> <메모> [--append]`
+  - 기록 비교(다시 수행한 결과가 이전 기록과 같은지): `node scripts/compare-test-run.ts <이전 test-run.csv> [지금 test-run.csv] [--all]`
 - 커밋 전에는 반드시 멈추고, 테스트 결과 요약과 바뀐 파일 목록(`git diff --stat`)을 보여준 뒤 사용자가 승인하면 커밋한다. auto 모드에서도 동일.
 
 ## 회고

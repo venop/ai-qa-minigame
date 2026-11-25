@@ -172,7 +172,7 @@ TC-UI-014,,N/A,자동,,1차 범위 밖 (2차 이후 자동화),
 TC-UI-015,,N/A,자동,,1차 범위 밖 (2차 이후 자동화),
 TC-UI-016,2026-11-25,Pass,자동,,,
 TC-UI-017,2026-11-25,Pass,자동,,,
-TC-UI-018,2026-11-25,Fail,자동,C-10,test.fail()로 표시한 알려진 실패,"첫 실행 Fail (reports/runs/results-2026-11-25_145243.json): 요청 2건, 응답 대기 중 1회 버튼 enabled. 조사: 응답을 붙잡지 않은 실제 dblclick 스크립트 5회 모두 요청 2건·요청 시점 버튼 enabled → 테스트 코드 문제 아님, 후보 C-10 등록 후 test.fail(C-10)로 표시하고 이 TC만 다시 수행 (reports/runs/results-2026-11-25_150330.json, 버그 번호 없는 실패 0건). 기대결과 4(gems 2900, 인벤 1칸)는 통과했지만 C-03 때문에 2건이 처리되고 아이템 id 1이 유실된 결과 (annotation observation). C-03에 화면 재현 추가 / 기록 근거: tests/ui 17개 전체 실행 reports/runs/results-2026-11-25_150740.json (Fail C-10, 버그 번호 없는 실패 0건, observation 같은 결과)"
+TC-UI-018,2026-11-25,Fail,자동,"C-10, C-03(관찰)",test.fail()로 표시한 알려진 실패,"첫 실행 Fail (reports/runs/results-2026-11-25_145243.json): 요청 2건, 응답 대기 중 1회 버튼 enabled. 조사: 응답을 붙잡지 않은 실제 dblclick 스크립트 5회 모두 요청 2건·요청 시점 버튼 enabled → 테스트 코드 문제 아님, 후보 C-10 등록 후 test.fail(C-10)로 표시하고 이 TC만 다시 수행 (reports/runs/results-2026-11-25_150330.json, 버그 번호 없는 실패 0건). 기대결과 4(gems 2900, 인벤 1칸)는 통과했지만 C-03 때문에 2건이 처리되고 아이템 id 1이 유실된 결과 (annotation observation). C-03에 화면 재현 추가 / 기록 근거: tests/ui 17개 전체 실행 reports/runs/results-2026-11-25_150740.json (Fail C-10, 버그 번호 없는 실패 0건, observation 같은 결과) / 4단계 최종 근거: tests/api·tests/ui 한 번에 전체 실행 reports/runs/results-2026-11-25_171721.json (Fail C-10, 번호 없는 실패 0건, observation C-03(관찰) 같은 결과)"
 TC-UI-019,2026-11-25,Pass,자동,,,
 TC-UI-020,2026-11-25,Pass,자동,,,"seed 12345 고정: 아이템 1개를 강화 35회로 +0~+9 모두 확인 (새 아이템 없음). 강화 반복은 사전조건이라 한도(1,000회) 초과 시 Blocked"
 TC-UI-021,2026-11-25,Pass,자동,,,

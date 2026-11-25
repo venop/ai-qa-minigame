@@ -88,7 +88,8 @@ test.describe('GD-UI-04 에러 문구', () => {
     const game = new GamePage(page);
     await game.open();
     await game.inventory.open();
-    await expect(game.inventory.level(id), '+10 아이템 화면 단계').toHaveText('+10');
+    // 단계 표기 형식은 기획서·기대결과에 없어 참고 확인만 한다 (soft: 문구 확인까지 항상 실행, R-08)
+    await expect.soft(game.inventory.level(id), '(참고) +10 아이템 화면 단계 표기').toHaveText('+10');
 
     await expectErrorShown(game, api, before, game.inventory.enhanceButton(id), '/api/enhance', 'MAX_LEVEL', '최대 강화 단계입니다');
   });

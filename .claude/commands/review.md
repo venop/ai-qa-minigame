@@ -18,6 +18,8 @@ argument-hint: <단계 이름>
   저장소의 `test-results/results.json`은 덮어쓰지 않는다.
 - `scripts/update-test-run.ts`로 판정을 비교할 때는 `tc/test-run.csv`의 **임시 복사본**에만 적용한다:
   `node scripts/update-test-run.ts <임시>/results.json <임시>/test-run.copy.csv`
+  - 스크립트는 `tc/test-run.csv`에 기록할 때만 `reports/runs/`에 보관 파일을 만든다. 임시 복사본에 적용하면 보관하지 않고 "보관: 안 함"을 출력한다. 출력에 보관 경로가 나오면 멈추고 보고서에 적는다.
+  - 적용 뒤 `git status`가 깨끗한지 확인한다.
 - 임시 파일을 지울 때는 와일드카드 없이 직접 만든 파일만 이름으로 지정한다.
 - `../minigame-app`, `../minigame-secret`은 읽지 않는다 (블랙박스 규칙, CLAUDE.md).
 - 문제를 찾아도 고치지 않는다. 고칠 항목은 사람이 보고서를 보고 고르고, 원래 세션이 수정한다.

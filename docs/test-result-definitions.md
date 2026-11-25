@@ -61,11 +61,15 @@ TC 수행 결과는 `tc/test-run.csv`에 기록한다. TC 정의(`tc/testcases.c
 | 사전조건 (상태를 만들기 위한 반복: 강화로 목표 단계 만들기, 시드 바꿔 등급 확보, 골드 소진, 실패 뒤 다시 준비) | **Blocked** | `failPrecondition` (`enhanceToLevel`, `obtainItemOfGrade`, `setGoldExact` 등) |
 | 확인 대상 스텝 (TC 스텝에 적힌 "성공/실패가 나올 때까지 반복") | **Fail** | `failStep` ("스텝 반복 한도 초과: ...") |
 
+- TC 스텝에 적힌 반복이라도, 확인 대상이 아니라 상태를 만들기 위한 반복(예: 강화로 단계 만들기)은 사전조건으로 보고 한도를 넘으면 Blocked.
+  - 예: TC-UI-020은 강화 버튼 **표시**를 확인하는 TC라, "+0~+9를 모두 볼 때까지 강화 반복"은 표시를 볼 단계를 만드는 반복이다 → 한도 초과 시 `failPrecondition` (Blocked). QA 결정, 4단계 UI 독립 검토 R-03.
+
 ## 결과 파일 보관
 
 - `npm run test-run`은 기록에 쓴 `test-results/results.json`을 `reports/runs/results-<실행 시작 시각>.json`으로 복사해 보관한다 (독립 검토 R-03). test-run.csv의 자동 결과는 이 파일로 근거를 확인한다.
 - 보관할 때 내 PC 경로와 사용자 이름은 지운다 (`scripts/sanitize-paths.ts`: 프로젝트 폴더 → `.`, 홈 폴더 → `~`, 사용자 이름 → `<user>`). 이미 있는 파일은 `node scripts/sanitize-paths.ts <파일>`로 정리한다.
-- 영역별로 따로 실행하면 results.json이 덮어써지므로, 기록용 실행은 `npx playwright test tests/api`로 한 번에 한다.
+- 영역별로 따로 실행하면 results.json이 덮어써지므로, 기록용 실행은 `npx playwright test tests/api tests/ui`로 API·UI를 한 번에 한다 (4단계 UI 독립 검토 R-02). 조사용으로 일부만 돌린 결과로 기록했으면, 단계를 마칠 때 전체를 한 번에 다시 돌려 최종 근거로 기록한다.
+- `npm run test-run`은 `tc/test-run.csv`에 기록할 때만 보관 파일을 만든다. 다른 CSV 경로(검토용 임시 복사본)를 주면 보관하지 않는다 (R-01).
 
 ## 자동 테스트에서 남기는 annotation
 
@@ -79,6 +83,7 @@ TC 수행 결과는 `tc/test-run.csv`에 기록한다. TC 정의(`tc/testcases.c
 | `seed-change`, `precondition` | TC 사전조건에 정해 둔 절차(시드 변경, 강화 반복, 골드 재지급 등) 기록 | 결과에 영향 없음 |
 | `order-count` | 동시성 TC에서 관찰한 처리 순서별 횟수 기록 (TC-CUR-032) | 결과에 영향 없음 |
 | `branch` | 시드 고정 TC에서 기대결과의 어느 분기를 확인했는지 기록 (GACHA) | 결과에 영향 없음 |
+| `observation` | 기대결과로 판정하지 않지만 남겨야 할 관찰 (예: TC-UI-018에서 요청이 여러 건 나갔을 때 응답별 상태 코드·아이템 id와 최종 state. C-03 아이템 유실 근거). 설명에 후보 번호를 쓰면 관련 후보 열에 `C-03(관찰)`처럼 들어감 | 결과에 영향 없음 (관련 후보 열에 "(관찰)" 연결만 추가) |
 
 - 사전조건 실패는 `utils/checks.ts`의 `failPrecondition`(또는 이를 쓰는 `must`, `pre`, `utils/preconditions.ts`의 사전조건 함수, fixture의 reset)으로만 낸다. 이 함수가 `precondition-failed` annotation을 남긴다.
   - 판정 우선순위: `fixme` → `precondition-failed` → `test.fail()`(버그 번호 없는 실패가 있으면 비고에 "추가 실패") → 그 밖의 결과.

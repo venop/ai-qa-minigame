@@ -12,7 +12,9 @@ import type { Request, Route } from '@playwright/test';
  * - dblclick()으로 빠르게 두 번 클릭한다 (click() 두 번은 비활성화 시 대기에 걸리므로 쓰지 않음).
  * - 붙잡은 요청을 모두 풀어 준 뒤 버튼·상단 젬·GET /api/state를 확인한다.
  *
- * 알려진 버그 C-10(처리 중 버튼 비활성화 없음): 요청 수·disabled 확인은 expect.soft + "C-10:", 나머지는 번호 없이 soft로 끝까지 실행.
+ * 알려진 버그 C-10(처리 중 버튼 비활성화 없음): 요청 수·disabled 확인은 expect.soft + "C-10:".
+ * 스텝 3·4의 젬·인벤 확인은 요청이 2건 이상 나갔을 때만 "C-10:"을 붙인다 (그 경우에만 C-10 때문에 값이 달라짐).
+ * 나머지는 번호 없이 soft로 끝까지 실행.
  *
  * 관찰 기록: 요청이 여러 건 나가면 응답별 상태 코드·아이템 id를 annotation "observation"에 남긴다.
  * (C-03 때문에 여러 건이 처리돼도 최종 state가 1건 처리와 같아 보일 수 있어서, 아이템 유실 여부를 기록으로 남긴다. 결과 판정에는 쓰지 않음)
@@ -48,13 +50,16 @@ test.fail(
     released = true;
     for (const route of held.splice(0)) await route.continue();
     const responses = await Promise.all(gachaRequests.map((r) => r.response()));
+    // 요청이 2건 이상 나갔으면 젬·인벤 값은 C-10의 결과로 달라질 수 있다 (증상이 조건부 → 그 조건에서만 번호, R-04).
+    // 1건이었는데 값이 다르면 C-10과 무관한 실패이므로 번호를 붙이지 않는다
+    const c10 = gachaRequests.length > 1 ? 'C-10: ' : '';
     await expect.soft(game.gacha.btn1, '3: 응답 후 1회 버튼 enabled').toBeEnabled();
-    await expect.soft(game.gems, '3: 상단 젬 "2,900"').toHaveText('2,900');
+    await expect.soft(game.gems, `${c10}3: 상단 젬 "2,900"`).toHaveText('2,900');
 
     // 4: GET /api/state
     const state = await stateOf(api);
-    expect.soft(state.gems, '4: state.gems (차감액 = 100 한 번)').toBe(2900);
-    expect.soft(state.inventory, '4: 인벤 1칸').toHaveLength(1);
+    expect.soft(state.gems, `${c10}4: state.gems (차감액 = 100 한 번)`).toBe(2900);
+    expect.soft(state.inventory, `${c10}4: 인벤 1칸`).toHaveLength(1);
 
     // 1: 요청 수 (응답까지 끝난 뒤에 센다: 두 번째 클릭의 요청이 늦게 나와도 포함되도록)
     expect.soft(gachaRequests.length, 'C-10: 1: /api/gacha 요청 수').toBe(1);
@@ -70,7 +75,7 @@ test.fail(
       );
       test.info().annotations.push({
         type: 'observation',
-        description: `/api/gacha ${gachaRequests.length}건: ${detail.join(' / ')} → 최종 state gems ${state.gems}, 인벤 ${state.inventory.length}칸 (id ${state.inventory.map((i) => i.id).join(',')})`,
+        description: `C-03(관찰): /api/gacha ${gachaRequests.length}건: ${detail.join(' / ')} → 최종 state gems ${state.gems}, 인벤 ${state.inventory.length}칸 (id ${state.inventory.map((i) => i.id).join(',')})`,
       });
     }
 
