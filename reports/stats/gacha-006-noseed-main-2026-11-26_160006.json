@@ -1,0 +1,81 @@
+{
+  "job": "gacha-006",
+  "label": "main",
+  "scale": 1,
+  "seeded": false,
+  "startedAt": "2026-11-26T06:57:14.513Z",
+  "finishedAt": "2026-11-26T07:00:06.883Z",
+  "durationSec": 172.4,
+  "requests": 26676,
+  "msPerRequest": 6.453,
+  "tcs": [],
+  "verdicts": [],
+  "aggregates": {
+    "units": 2223,
+    "counts": {
+      "S": 997,
+      "A": 7158,
+      "B": 31981,
+      "C": 59899
+    }
+  },
+  "observations": {
+    "chi": {
+      "tc": "관찰",
+      "item": "시드 없는 대조",
+      "kind": "prob",
+      "pass": false,
+      "observed": "χ²=507.797 (N=100035, 최대 편차 A z=-19.45)",
+      "criterion": "χ² < 11.34 (df 3, α 0.01)",
+      "direction": "low"
+    },
+    "sigmaReference": [
+      {
+        "grade": "S",
+        "count": 997,
+        "rate": "0.997%",
+        "range": "0.91%~1.09%",
+        "inRange": true
+      },
+      {
+        "grade": "A",
+        "count": 7158,
+        "rate": "7.155%",
+        "range": "8.73%~9.27%",
+        "inRange": false
+      },
+      {
+        "grade": "B",
+        "count": 31981,
+        "rate": "31.970%",
+        "range": "29.57%~30.43%",
+        "inRange": false
+      },
+      {
+        "grade": "C",
+        "count": 59899,
+        "rate": "59.878%",
+        "range": "59.54%~60.46%",
+        "inRange": true
+      }
+    ],
+    "twoSampleVsSeeded": {
+      "ref": "reports/stats/gacha-006-main-2026-11-26_155714.json",
+      "chi": 5.121,
+      "crit": 11.34,
+      "sameDistribution": true
+    }
+  },
+  "baseP": {
+    "S": 0.01,
+    "A": 0.09,
+    "B": 0.3,
+    "C": 0.6
+  },
+  "grades": [
+    "S",
+    "A",
+    "B",
+    "C"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "job": "gm-002",
+  "label": "main",
+  "scale": 1,
+  "seeded": true,
+  "startedAt": "2026-11-26T06:53:50.887Z",
+  "finishedAt": "2026-11-26T06:53:51.005Z",
+  "durationSec": 0.1,
+  "requests": 14,
+  "msPerRequest": 8.346,
+  "tcs": [
+    "TC-GM-002"
+  ],
+  "verdicts": [
+    {
+      "tc": "TC-GM-002",
+      "item": "reset 후 시드 없는 10연이 X와 다름",
+      "kind": "det",
+      "pass": true,
+      "observed": "5번 중 5번 다름",
+      "criterion": "1번 이상"
+    }
+  ],
+  "aggregates": {
+    "x": "CBCCCBACCC",
+    "runs": [
+      "BCBCBCCCCA",
+      "BCCBBCCCCA",
+      "CCCBCACBCC",
+      "BBBCBBBCCA",
+      "CBCCCCBCCA"
+    ]
+  },
+  "baseP": {
+    "S": 0.01,
+    "A": 0.09,
+    "B": 0.3,
+    "C": 0.6
+  },
+  "grades": [
+    "S",
+    "A",
+    "B",
+    "C"
+  ]
+}

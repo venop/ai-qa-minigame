@@ -1,0 +1,54 @@
+{
+  "job": "preflight",
+  "label": "main",
+  "scale": 1,
+  "seeded": true,
+  "startedAt": "2026-11-26T06:53:49.829Z",
+  "finishedAt": "2026-11-26T06:53:50.787Z",
+  "durationSec": 1,
+  "requests": 81,
+  "msPerRequest": 11.791,
+  "tcs": [],
+  "verdicts": [],
+  "aggregates": {
+    "checks": [
+      {
+        "name": "seed 446322327 재현",
+        "pass": true,
+        "detail": "CCCCCBBCCA / CCCCCBBCCA"
+      },
+      {
+        "name": "seed 2147483646 재현",
+        "pass": true,
+        "detail": "CBBCCBCCBA / CBBCCBCCBA"
+      },
+      {
+        "name": "006 경로: 5번째 10연(인벤 40칸) 성공, 인벤 50·젬 1",
+        "pass": true,
+        "detail": "inv 50, gems 1"
+      },
+      {
+        "name": "026 경로: 50번째 1회 성공, 인벤 50·젬 1",
+        "pass": true,
+        "detail": "inv 50, gems 1, 최대 pity 50"
+      },
+      {
+        "name": "set-pity 뒤 seed 해도 pity 유지",
+        "pass": true,
+        "detail": "pity 42"
+      }
+    ]
+  },
+  "baseP": {
+    "S": 0.01,
+    "A": 0.09,
+    "B": 0.3,
+    "C": 0.6
+  },
+  "grades": [
+    "S",
+    "A",
+    "B",
+    "C"
+  ]
+}

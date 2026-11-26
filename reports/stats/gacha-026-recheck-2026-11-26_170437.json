@@ -1,0 +1,85 @@
+{
+  "job": "gacha-026",
+  "label": "recheck",
+  "scale": 1,
+  "seeded": true,
+  "startedAt": "2026-11-26T07:39:08.960Z",
+  "finishedAt": "2026-11-26T08:04:37.100Z",
+  "durationSec": 1528.1,
+  "requests": 106000,
+  "msPerRequest": 14.398,
+  "tcs": [
+    "TC-GACHA-026"
+  ],
+  "verdicts": [
+    {
+      "tc": "TC-GACHA-026",
+      "item": "카이제곱 적합도 (1회 경로)",
+      "kind": "prob",
+      "pass": false,
+      "observed": "χ²=574.568 (N=100000, 최대 편차 A z=-20.45)",
+      "criterion": "χ² < 11.34 (df 3, α 0.01)",
+      "direction": "low"
+    }
+  ],
+  "aggregates": {
+    "units": 2000,
+    "counts": {
+      "S": 943,
+      "A": 7060,
+      "B": 32141,
+      "C": 59856
+    }
+  },
+  "observations": {
+    "sigmaReference": [
+      {
+        "grade": "S",
+        "count": 943,
+        "rate": "0.943%",
+        "range": "0.91%~1.09%",
+        "inRange": true
+      },
+      {
+        "grade": "A",
+        "count": 7060,
+        "rate": "7.060%",
+        "range": "8.73%~9.27%",
+        "inRange": false
+      },
+      {
+        "grade": "B",
+        "count": 32141,
+        "rate": "32.141%",
+        "range": "29.57%~30.43%",
+        "inRange": false
+      },
+      {
+        "grade": "C",
+        "count": 59856,
+        "rate": "59.856%",
+        "range": "59.54%~60.46%",
+        "inRange": true
+      }
+    ],
+    "maxPity": 50,
+    "twoSampleVs006": {
+      "ref": "reports/stats/gacha-006-recheck-2026-11-26_163908.json",
+      "chi": 6.15,
+      "crit": 11.34,
+      "sameDistribution": true
+    }
+  },
+  "baseP": {
+    "S": 0.01,
+    "A": 0.09,
+    "B": 0.3,
+    "C": 0.6
+  },
+  "grades": [
+    "S",
+    "A",
+    "B",
+    "C"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "job": "gacha-008",
+  "label": "main",
+  "scale": 1,
+  "seeded": true,
+  "startedAt": "2026-11-26T07:25:49.555Z",
+  "finishedAt": "2026-11-26T07:30:57.648Z",
+  "durationSec": 308.1,
+  "requests": 40404,
+  "msPerRequest": 7.61,
+  "tcs": [
+    "TC-GACHA-008"
+  ],
+  "verdicts": [
+    {
+      "tc": "TC-GACHA-008",
+      "item": "S 비율",
+      "kind": "prob",
+      "pass": true,
+      "observed": "366/20000 = 1.83%",
+      "criterion": "1.6~2%"
+    },
+    {
+      "tc": "TC-GACHA-008",
+      "item": "S 사이 간격 최대값",
+      "kind": "det",
+      "pass": true,
+      "observed": "최대 80 (S 366개)",
+      "criterion": "≤ 80"
+    }
+  ],
+  "aggregates": {
+    "pulls": 20000,
+    "sCount": 366,
+    "rate": "1.830%",
+    "theory": "1.810%",
+    "maxGap": 80,
+    "gapHist": {
+      "80": 166,
+      "1-20": 65,
+      "21-40": 63,
+      "41-60": 40,
+      "61-79": 32
+    },
+    "trailingSinceLastS": 4
+  },
+  "observations": {
+    "gives": 2,
+    "sold": 20000,
+    "soldGold": 6303300,
+    "finalGold": 6313300,
+    "pityMismatch": 0
+  },
+  "baseP": {
+    "S": 0.01,
+    "A": 0.09,
+    "B": 0.3,
+    "C": 0.6
+  },
+  "grades": [
+    "S",
+    "A",
+    "B",
+    "C"
+  ]
+}

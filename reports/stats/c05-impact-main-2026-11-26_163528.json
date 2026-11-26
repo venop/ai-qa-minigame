@@ -1,0 +1,76 @@
+{
+  "job": "c05-impact",
+  "label": "main",
+  "scale": 1,
+  "seeded": true,
+  "startedAt": "2026-11-26T07:31:24.645Z",
+  "finishedAt": "2026-11-26T07:35:28.845Z",
+  "durationSec": 244.2,
+  "requests": 23958,
+  "msPerRequest": 10.171,
+  "tcs": [],
+  "verdicts": [],
+  "aggregates": {},
+  "observations": {
+    "ten": {
+      "pulls": 50000,
+      "sCount": 874,
+      "rate": "1.748%",
+      "expected": "1.810%",
+      "lowerByPp": 0.062,
+      "lowerRelative": "3.4%",
+      "counts": {
+        "S": 874,
+        "A": 5884,
+        "B": 14961,
+        "C": 28281
+      },
+      "pitySlots10": {
+        "total": 395,
+        "S": 369,
+        "tenthSlot": 47,
+        "tenthSlotS": 21
+      },
+      "pitySlots1": {
+        "total": 0,
+        "S": 0
+      }
+    },
+    "mix": {
+      "pulls": 50000,
+      "sCount": 875,
+      "rate": "1.750%",
+      "expected": "1.810%",
+      "lowerByPp": 0.06,
+      "lowerRelative": "3.3%",
+      "counts": {
+        "S": 875,
+        "A": 5646,
+        "B": 15180,
+        "C": 28299
+      },
+      "pitySlots10": {
+        "total": 354,
+        "S": 331,
+        "tenthSlot": 34,
+        "tenthSlotS": 11
+      },
+      "pitySlots1": {
+        "total": 48,
+        "S": 48
+      }
+    }
+  },
+  "baseP": {
+    "S": 0.01,
+    "A": 0.09,
+    "B": 0.3,
+    "C": 0.6
+  },
+  "grades": [
+    "S",
+    "A",
+    "B",
+    "C"
+  ]
+}

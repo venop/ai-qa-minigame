@@ -1,0 +1,78 @@
+{
+  "job": "gacha-006",
+  "label": "main",
+  "scale": 1,
+  "seeded": true,
+  "startedAt": "2026-11-26T06:54:22.261Z",
+  "finishedAt": "2026-11-26T06:57:14.380Z",
+  "durationSec": 172.1,
+  "requests": 28899,
+  "msPerRequest": 5.947,
+  "tcs": [
+    "TC-GACHA-006"
+  ],
+  "verdicts": [
+    {
+      "tc": "TC-GACHA-006",
+      "item": "카이제곱 적합도 (10연 1~9번째 칸)",
+      "kind": "prob",
+      "pass": false,
+      "observed": "χ²=636.164 (N=100035, 최대 편차 A z=-21.86)",
+      "criterion": "χ² < 11.34 (df 3, α 0.01)",
+      "direction": "low"
+    }
+  ],
+  "aggregates": {
+    "units": 2223,
+    "counts": {
+      "S": 1037,
+      "A": 6929,
+      "B": 32179,
+      "C": 59890
+    }
+  },
+  "observations": {
+    "sigmaReference": [
+      {
+        "grade": "S",
+        "count": 1037,
+        "rate": "1.037%",
+        "range": "0.91%~1.09%",
+        "inRange": true
+      },
+      {
+        "grade": "A",
+        "count": 6929,
+        "rate": "6.927%",
+        "range": "8.73%~9.27%",
+        "inRange": false
+      },
+      {
+        "grade": "B",
+        "count": 32179,
+        "rate": "32.168%",
+        "range": "29.57%~30.43%",
+        "inRange": false
+      },
+      {
+        "grade": "C",
+        "count": 59890,
+        "rate": "59.869%",
+        "range": "59.54%~60.46%",
+        "inRange": true
+      }
+    ]
+  },
+  "baseP": {
+    "S": 0.01,
+    "A": 0.09,
+    "B": 0.3,
+    "C": 0.6
+  },
+  "grades": [
+    "S",
+    "A",
+    "B",
+    "C"
+  ]
+}

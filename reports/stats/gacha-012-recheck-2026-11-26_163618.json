@@ -1,0 +1,55 @@
+{
+  "job": "gacha-012",
+  "label": "recheck",
+  "scale": 1,
+  "seeded": true,
+  "startedAt": "2026-11-26T07:36:03.514Z",
+  "finishedAt": "2026-11-26T07:36:18.846Z",
+  "durationSec": 15.3,
+  "requests": 4000,
+  "msPerRequest": 3.82,
+  "tcs": [
+    "TC-GACHA-012"
+  ],
+  "verdicts": [
+    {
+      "tc": "TC-GACHA-012",
+      "item": "첫 칸 S",
+      "kind": "det",
+      "pass": true,
+      "observed": "1000/1000",
+      "criterion": "모든 회차"
+    },
+    {
+      "tc": "TC-GACHA-012",
+      "item": "10번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "564/1000 = 56.40%",
+      "criterion": "7.2~12.8%",
+      "direction": "high"
+    }
+  ],
+  "aggregates": {
+    "units": 1000,
+    "firstS": 1000,
+    "tenthAplus": 564
+  },
+  "observations": {
+    "noAplus2to9": 495,
+    "noAplus2to9TenthA": 495,
+    "tenthAplusIfC05Hypothesis": "48.7%"
+  },
+  "baseP": {
+    "S": 0.01,
+    "A": 0.09,
+    "B": 0.3,
+    "C": 0.6
+  },
+  "grades": [
+    "S",
+    "A",
+    "B",
+    "C"
+  ]
+}
