@@ -1,0 +1,2852 @@
+{
+  "n": 3,
+  "rounds": [
+    {
+      "path": "normal",
+      "r": 1,
+      "errText": "젬이 부족합니다",
+      "okInfo": "상단 골드 10,000 → 10,100",
+      "msToSuccessRender": 125,
+      "visibleAfterSuccess": true,
+      "msToHidden": 2476
+    },
+    {
+      "path": "normal",
+      "r": 2,
+      "errText": "젬이 부족합니다",
+      "okInfo": "상단 골드 10,000 → 10,100",
+      "msToSuccessRender": 114,
+      "visibleAfterSuccess": true,
+      "msToHidden": 2968
+    },
+    {
+      "path": "normal",
+      "r": 3,
+      "errText": "젬이 부족합니다",
+      "okInfo": "상단 골드 10,000 → 10,100",
+      "msToSuccessRender": 90,
+      "visibleAfterSuccess": true,
+      "msToHidden": 2954
+    },
+    {
+      "path": "gm-give",
+      "r": 1,
+      "errText": "오류가 발생했습니다 (INVALID_PARAM)",
+      "okInfo": "상단 골드 10,000 → 10,005",
+      "msToSuccessRender": 65,
+      "visibleAfterSuccess": true,
+      "msToHidden": 2933
+    },
+    {
+      "path": "gm-give",
+      "r": 2,
+      "errText": "오류가 발생했습니다 (INVALID_PARAM)",
+      "okInfo": "상단 골드 10,000 → 10,005",
+      "msToSuccessRender": 61,
+      "visibleAfterSuccess": true,
+      "msToHidden": 2922
+    },
+    {
+      "path": "gm-give",
+      "r": 3,
+      "errText": "오류가 발생했습니다 (INVALID_PARAM)",
+      "okInfo": "상단 골드 10,000 → 10,005",
+      "msToSuccessRender": 55,
+      "visibleAfterSuccess": true,
+      "msToHidden": 2921
+    },
+    {
+      "path": "gm-pity",
+      "r": 1,
+      "errText": "오류가 발생했습니다 (INVALID_PITY)",
+      "okInfo": "상단 젬 3,000 → 2,900",
+      "msToSuccessRender": 380,
+      "visibleAfterSuccess": true,
+      "msToHidden": 2734
+    },
+    {
+      "path": "gm-pity",
+      "r": 2,
+      "errText": "오류가 발생했습니다 (INVALID_PITY)",
+      "okInfo": "상단 젬 3,000 → 2,900",
+      "msToSuccessRender": 383,
+      "visibleAfterSuccess": true,
+      "msToHidden": 2741
+    },
+    {
+      "path": "gm-pity",
+      "r": 3,
+      "errText": "오류가 발생했습니다 (INVALID_PITY)",
+      "okInfo": "상단 젬 3,000 → 2,900",
+      "msToSuccessRender": 383,
+      "visibleAfterSuccess": true,
+      "msToHidden": 2733
+    }
+  ],
+  "calls": [
+    {
+      "at": "2026-11-27T07:23:01.083Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 24
+    },
+    {
+      "at": "2026-11-27T07:23:01.107Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            },
+            {
+              "id": 2,
+              "grade": "C"
+            },
+            {
+              "id": 3,
+              "grade": "B"
+            },
+            {
+              "id": 4,
+              "grade": "C"
+            },
+            {
+              "id": 5,
+              "grade": "C"
+            },
+            {
+              "id": 6,
+              "grade": "B"
+            },
+            {
+              "id": 7,
+              "grade": "C"
+            },
+            {
+              "id": 8,
+              "grade": "C"
+            },
+            {
+              "id": 9,
+              "grade": "C"
+            },
+            {
+              "id": 10,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2100,
+          "pity": 10,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 315
+    },
+    {
+      "at": "2026-11-27T07:23:01.422Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 11,
+              "grade": "C"
+            },
+            {
+              "id": 12,
+              "grade": "C"
+            },
+            {
+              "id": 13,
+              "grade": "C"
+            },
+            {
+              "id": 14,
+              "grade": "A"
+            },
+            {
+              "id": 15,
+              "grade": "C"
+            },
+            {
+              "id": 16,
+              "grade": "A"
+            },
+            {
+              "id": 17,
+              "grade": "C"
+            },
+            {
+              "id": 18,
+              "grade": "C"
+            },
+            {
+              "id": 19,
+              "grade": "C"
+            },
+            {
+              "id": 20,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 1200,
+          "pity": 20,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T07:23:01.730Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 21,
+              "grade": "B"
+            },
+            {
+              "id": 22,
+              "grade": "C"
+            },
+            {
+              "id": 23,
+              "grade": "B"
+            },
+            {
+              "id": 24,
+              "grade": "C"
+            },
+            {
+              "id": 25,
+              "grade": "C"
+            },
+            {
+              "id": 26,
+              "grade": "C"
+            },
+            {
+              "id": 27,
+              "grade": "C"
+            },
+            {
+              "id": 28,
+              "grade": "B"
+            },
+            {
+              "id": 29,
+              "grade": "S"
+            },
+            {
+              "id": 30,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 300,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 21,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 22,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 23,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 24,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 25,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 26,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 27,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 28,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 29,
+              "grade": "S",
+              "level": 0
+            },
+            {
+              "id": 30,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T07:23:02.039Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 31,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 200,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 21,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 22,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 23,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 24,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 25,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 26,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 27,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 28,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 29,
+              "grade": "S",
+              "level": 0
+            },
+            {
+              "id": 30,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 31,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T07:23:02.348Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 32,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 100,
+          "pity": 3,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 21,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 22,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 23,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 24,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 25,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 26,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 27,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 28,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 29,
+              "grade": "S",
+              "level": 0
+            },
+            {
+              "id": 30,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 31,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 32,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T07:23:05.359Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 3
+    },
+    {
+      "at": "2026-11-27T07:23:05.362Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            },
+            {
+              "id": 2,
+              "grade": "B"
+            },
+            {
+              "id": 3,
+              "grade": "C"
+            },
+            {
+              "id": 4,
+              "grade": "B"
+            },
+            {
+              "id": 5,
+              "grade": "B"
+            },
+            {
+              "id": 6,
+              "grade": "B"
+            },
+            {
+              "id": 7,
+              "grade": "C"
+            },
+            {
+              "id": 8,
+              "grade": "C"
+            },
+            {
+              "id": 9,
+              "grade": "C"
+            },
+            {
+              "id": 10,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2100,
+          "pity": 10,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 302
+    },
+    {
+      "at": "2026-11-27T07:23:05.664Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 11,
+              "grade": "A"
+            },
+            {
+              "id": 12,
+              "grade": "C"
+            },
+            {
+              "id": 13,
+              "grade": "C"
+            },
+            {
+              "id": 14,
+              "grade": "C"
+            },
+            {
+              "id": 15,
+              "grade": "C"
+            },
+            {
+              "id": 16,
+              "grade": "C"
+            },
+            {
+              "id": 17,
+              "grade": "C"
+            },
+            {
+              "id": 18,
+              "grade": "C"
+            },
+            {
+              "id": 19,
+              "grade": "B"
+            },
+            {
+              "id": 20,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 1200,
+          "pity": 20,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T07:23:05.974Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 21,
+              "grade": "C"
+            },
+            {
+              "id": 22,
+              "grade": "C"
+            },
+            {
+              "id": 23,
+              "grade": "C"
+            },
+            {
+              "id": 24,
+              "grade": "C"
+            },
+            {
+              "id": 25,
+              "grade": "C"
+            },
+            {
+              "id": 26,
+              "grade": "C"
+            },
+            {
+              "id": 27,
+              "grade": "C"
+            },
+            {
+              "id": 28,
+              "grade": "B"
+            },
+            {
+              "id": 29,
+              "grade": "C"
+            },
+            {
+              "id": 30,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 300,
+          "pity": 30,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 21,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 22,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 23,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 24,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 25,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 26,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 27,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 28,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 29,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 30,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T07:23:06.282Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 31,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 200,
+          "pity": 31,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 21,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 22,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 23,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 24,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 25,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 26,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 27,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 28,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 29,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 30,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 31,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T07:23:06.593Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 32,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 100,
+          "pity": 32,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 21,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 22,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 23,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 24,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 25,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 26,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 27,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 28,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 29,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 30,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 31,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 32,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T07:23:10.060Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 3
+    },
+    {
+      "at": "2026-11-27T07:23:10.063Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            },
+            {
+              "id": 2,
+              "grade": "B"
+            },
+            {
+              "id": 3,
+              "grade": "C"
+            },
+            {
+              "id": 4,
+              "grade": "C"
+            },
+            {
+              "id": 5,
+              "grade": "B"
+            },
+            {
+              "id": 6,
+              "grade": "B"
+            },
+            {
+              "id": 7,
+              "grade": "C"
+            },
+            {
+              "id": 8,
+              "grade": "C"
+            },
+            {
+              "id": 9,
+              "grade": "C"
+            },
+            {
+              "id": 10,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2100,
+          "pity": 10,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 304
+    },
+    {
+      "at": "2026-11-27T07:23:10.367Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 11,
+              "grade": "A"
+            },
+            {
+              "id": 12,
+              "grade": "C"
+            },
+            {
+              "id": 13,
+              "grade": "C"
+            },
+            {
+              "id": 14,
+              "grade": "C"
+            },
+            {
+              "id": 15,
+              "grade": "A"
+            },
+            {
+              "id": 16,
+              "grade": "C"
+            },
+            {
+              "id": 17,
+              "grade": "B"
+            },
+            {
+              "id": 18,
+              "grade": "C"
+            },
+            {
+              "id": 19,
+              "grade": "B"
+            },
+            {
+              "id": 20,
+              "grade": "S"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 1200,
+          "pity": 0,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "S",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T07:23:10.676Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 21,
+              "grade": "C"
+            },
+            {
+              "id": 22,
+              "grade": "C"
+            },
+            {
+              "id": 23,
+              "grade": "C"
+            },
+            {
+              "id": 24,
+              "grade": "B"
+            },
+            {
+              "id": 25,
+              "grade": "C"
+            },
+            {
+              "id": 26,
+              "grade": "C"
+            },
+            {
+              "id": 27,
+              "grade": "B"
+            },
+            {
+              "id": 28,
+              "grade": "C"
+            },
+            {
+              "id": 29,
+              "grade": "C"
+            },
+            {
+              "id": 30,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 300,
+          "pity": 10,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "S",
+              "level": 0
+            },
+            {
+              "id": 21,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 22,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 23,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 24,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 25,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 26,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 27,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 28,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 29,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 30,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 312
+    },
+    {
+      "at": "2026-11-27T07:23:10.988Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 31,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 200,
+          "pity": 11,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "S",
+              "level": 0
+            },
+            {
+              "id": 21,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 22,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 23,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 24,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 25,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 26,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 27,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 28,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 29,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 30,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 31,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T07:23:11.298Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 32,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 100,
+          "pity": 12,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 11,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 12,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 13,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 14,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 15,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 16,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 17,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 18,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 19,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 20,
+              "grade": "S",
+              "level": 0
+            },
+            {
+              "id": 21,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 22,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 23,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 24,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 25,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 26,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 27,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 28,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 29,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 30,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 31,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 32,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T07:23:14.753Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 3
+    },
+    {
+      "at": "2026-11-27T07:23:17.907Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 3
+    },
+    {
+      "at": "2026-11-27T07:23:21.049Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T07:23:24.190Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 3
+    },
+    {
+      "at": "2026-11-27T07:23:27.162Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T07:23:30.167Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 3
+    },
+    {
+      "at": "2026-11-27T07:23:33.154Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    }
+  ]
+}
