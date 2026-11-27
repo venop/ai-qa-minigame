@@ -1,0 +1,10082 @@
+{
+  "n": 30,
+  "result": {
+    "P1": {
+      "s": "CABCCCCBBACBBBBBCBCCCBCCCBBACC",
+      "count": {
+        "S": 0,
+        "A": 3,
+        "B": 12,
+        "C": 15
+      }
+    },
+    "P2": {
+      "s": "CCBBCCBCCBCCCCCCACCCCBCCBBCACC",
+      "count": {
+        "S": 0,
+        "A": 2,
+        "B": 7,
+        "C": 21
+      }
+    },
+    "P3": {
+      "s": "CCCCBCBBCBCCBCBCCCCACCBCCCBCCB",
+      "count": {
+        "S": 0,
+        "A": 1,
+        "B": 9,
+        "C": 20
+      }
+    },
+    "P4": {
+      "s": "CCABACACCCCCBCCCCBCCBACBSCCCCB",
+      "count": {
+        "S": 1,
+        "A": 4,
+        "B": 6,
+        "C": 19
+      }
+    }
+  },
+  "calls": [
+    {
+      "at": "2026-11-27T03:29:32.752Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 47
+    },
+    {
+      "at": "2026-11-27T03:29:32.800Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 304
+    },
+    {
+      "at": "2026-11-27T03:29:33.104Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:33.414Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T03:29:33.416Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:33.417Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:29:33.723Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:34.032Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "A",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T03:29:34.034Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T03:29:34.036Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:29:34.342Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:34.652Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:34.653Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:34.654Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:29:34.961Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:35.269Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "A",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:35.270Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:35.271Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:35.579Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:35.888Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:35.889Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:35.890Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:36.199Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 313
+    },
+    {
+      "at": "2026-11-27T03:29:36.512Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:36.513Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:36.514Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:36.822Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:37.131Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "A",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:37.132Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:37.133Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:37.441Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:29:37.747Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:37.748Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:37.749Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:29:38.056Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:38.365Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:38.366Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:38.367Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:38.676Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T03:29:38.987Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "A",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:38.988Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:38.989Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 305
+    },
+    {
+      "at": "2026-11-27T03:29:39.294Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T03:29:39.605Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:39.606Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:39.607Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:29:39.913Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:40.223Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:40.224Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:40.225Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:40.533Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:40.842Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:40.843Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:29:40.843Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:41.153Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:41.463Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "A",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 3
+    },
+    {
+      "at": "2026-11-27T03:29:41.466Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:41.467Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 304
+    },
+    {
+      "at": "2026-11-27T03:29:41.771Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:42.079Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:42.080Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:42.081Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:42.389Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:42.698Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:42.699Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:42.700Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:43.008Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:43.317Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:43.318Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:43.319Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:43.627Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:43.937Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:43.938Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:43.939Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:29:44.245Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:44.555Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "A",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:29:44.555Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:44.556Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:29:44.863Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:45.173Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:45.174Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:45.175Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:29:45.482Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:45.790Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:45.791Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:45.792Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:46.101Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:46.410Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:46.411Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:46.412Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:29:46.718Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:47.027Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:47.028Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:47.029Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:47.337Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:47.647Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:47.648Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:47.649Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:47.959Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:48.268Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:29:48.268Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:48.269Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:48.579Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:48.887Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:48.888Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:48.889Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:49.197Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T03:29:49.508Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:29:49.508Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:49.509Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:49.817Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:50.126Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "A",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:50.127Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:50.128Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:50.436Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:50.744Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:50.745Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:50.746Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:51.054Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:51.363Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2800,
+        "pity": 2,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:51.364Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:51.365Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:51.674Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:51.983Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:29:51.983Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 312
+    },
+    {
+      "at": "2026-11-27T03:29:52.295Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T03:29:52.606Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:52.607Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:29:52.913Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:53.223Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T03:29:53.225Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:53.533Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:53.841Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:53.842Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:54.150Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:54.459Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:54.460Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:54.769Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T03:29:55.080Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:29:55.080Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:55.390Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:55.699Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T03:29:55.701Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:56.009Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:56.319Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T03:29:56.321Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:29:56.628Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:56.937Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:56.938Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:57.247Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:57.557Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:57.558Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:57.866Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:58.175Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:58.176Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:29:58.483Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:29:58.793Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:58.794Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:29:59.103Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:59.411Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:29:59.412Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:29:59.721Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:00.030Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:00.030Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T03:30:00.341Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:00.648Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:00.649Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:00.956Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T03:30:01.267Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:01.268Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:01.576Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:01.884Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:01.885Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:30:02.195Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:02.504Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:02.505Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:02.812Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:03.121Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:03.122Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:03.431Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:03.739Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:03.740Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:04.047Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:04.357Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:04.357Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:04.665Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T03:30:04.976Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:04.977Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:05.286Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:05.595Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:05.596Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:05.904Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:06.213Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T03:30:06.215Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:06.523Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:30:06.833Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:06.833Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:07.142Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:07.450Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:07.451Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:07.760Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:08.069Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:08.070Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:08.377Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 311
+    },
+    {
+      "at": "2026-11-27T03:30:08.688Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:08.689Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:08.998Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:09.307Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:09.307Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:09.614Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 2,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2800,
+          "pity": 2,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:09.923Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:09.924Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:09.925Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:10.233Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:10.234Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:10.235Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:10.542Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:10.543Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:10.544Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:10.851Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:10.852Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:10.853Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:11.162Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:11.162Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:11.163Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:11.471Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:11.472Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:11.473Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:11.781Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:11.782Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:11.783Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:12.091Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:12.092Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:12.092Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:12.400Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:12.400Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:12.401Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:12.710Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:12.711Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:12.712Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:13.019Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:13.020Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:13.021Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:13.330Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:13.331Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:13.332Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:13.641Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:13.642Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:13.643Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:13.951Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:13.952Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:13.953Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:14.261Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:14.262Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:14.263Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:14.570Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T03:30:14.572Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:14.572Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:14.881Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:14.882Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:14.882Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:15.189Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:15.190Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:15.191Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:15.499Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:15.499Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:15.500Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:15.807Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:15.808Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:15.808Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:30:16.118Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:16.119Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:16.119Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:16.426Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:16.427Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:16.427Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:30:16.733Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:16.733Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:16.734Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:17.041Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:17.042Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:17.043Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:17.350Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:17.351Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:17.352Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:17.659Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:17.660Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:17.661Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:30:17.971Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:17.972Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:17.973Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:18.280Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:18.281Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:18.282Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:18.590Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:18.591Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:18.591Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:18.899Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:18.899Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:18.900Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:19.208Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:19.209Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:19.517Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:19.518Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:19.518Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:19.826Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:19.827Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:19.828Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:20.135Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "A",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:20.136Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:20.137Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 305
+    },
+    {
+      "at": "2026-11-27T03:30:20.442Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:20.443Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:20.444Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:20.751Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "A",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:20.752Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:20.753Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:30:21.059Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:21.060Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:21.060Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:21.369Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "A",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:21.370Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:21.371Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:30:21.677Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:21.678Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:21.679Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:21.987Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:21.988Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:21.989Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:22.297Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:22.298Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:22.299Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:30:22.605Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:22.606Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:22.606Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:22.915Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:22.916Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:22.917Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:23.224Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:23.225Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:23.225Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:23.533Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:23.534Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:23.535Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:23.842Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:23.843Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:23.843Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:30:24.153Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:24.154Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:24.154Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:24.461Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:24.462Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:24.463Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:30:24.773Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:24.773Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:24.774Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:25.083Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:25.084Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:25.085Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:30:25.391Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:25.392Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:25.392Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:25.699Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:25.700Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:25.700Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "A"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "A",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:26.007Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "A",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:26.008Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:26.008Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:26.316Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:26.317Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:26.317Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 310
+    },
+    {
+      "at": "2026-11-27T03:30:26.627Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:26.628Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:26.629Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "S"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 0,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "S",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 307
+    },
+    {
+      "at": "2026-11-27T03:30:26.936Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 0,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "S",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:26.937Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:26.937Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:27.246Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:27.247Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:27.247Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 309
+    },
+    {
+      "at": "2026-11-27T03:30:27.556Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:27.557Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:27.558Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 306
+    },
+    {
+      "at": "2026-11-27T03:30:27.864Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:27.865Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    },
+    {
+      "at": "2026-11-27T03:30:27.865Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:28.173Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:28.174Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:28.175Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 1
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2900,
+          "pity": 1,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 308
+    },
+    {
+      "at": "2026-11-27T03:30:28.483Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 2900,
+        "pity": 1,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 1
+    },
+    {
+      "at": "2026-11-27T03:30:28.484Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 0
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "n": 1,
+  "rounds": [
+    {
+      "path": "restart",
+      "r": 1,
+      "shownRow": "C +0 #3 강화 95% 🪙 1,000 판매 🪙 100",
+      "afterRestart": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "newInventory": "#1C,#2C,#3B,#4C,#5C,#6C,#7A,#8C,#9C,#10B",
+      "request": "{\"itemId\":3}",
+      "status": 200,
+      "result": {
+        "gold": 300
+      },
+      "toastVisible": false,
+      "finalGold": 10300,
+      "finalInventory": "#1C,#2C,#4C,#5C,#6C,#7A,#8C,#9C,#10B",
+      "screenAfter": "🪙 10,300 💎 2,100 천장까지 남은 횟수: 69"
+    }
+  ],
+  "calls": [
+    {
+      "at": "2026-11-27T03:54:04.815Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 28
+    },
+    {
+      "at": "2026-11-27T03:54:04.843Z",
+      "method": "POST",
+      "path": "/api/gm/seed",
+      "body": {
+        "seed": 12345
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "seed": 12345
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T03:54:04.845Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            },
+            {
+              "id": 2,
+              "grade": "B"
+            },
+            {
+              "id": 3,
+              "grade": "C"
+            },
+            {
+              "id": 4,
+              "grade": "C"
+            },
+            {
+              "id": 5,
+              "grade": "C"
+            },
+            {
+              "id": 6,
+              "grade": "B"
+            },
+            {
+              "id": 7,
+              "grade": "A"
+            },
+            {
+              "id": 8,
+              "grade": "C"
+            },
+            {
+              "id": 9,
+              "grade": "C"
+            },
+            {
+              "id": 10,
+              "grade": "C"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2100,
+          "pity": 10,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "C",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 317
+    },
+    {
+      "at": "2026-11-27T04:03:50.313Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10000,
+        "gems": 3000,
+        "pity": 0,
+        "inventory": []
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T04:03:50.315Z",
+      "method": "POST",
+      "path": "/api/gm/seed",
+      "body": {
+        "seed": 999
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "seed": 999
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 13
+    },
+    {
+      "at": "2026-11-27T04:03:50.328Z",
+      "method": "POST",
+      "path": "/api/gacha",
+      "body": {
+        "count": 10
+      },
+      "status": 200,
+      "json": {
+        "result": {
+          "items": [
+            {
+              "id": 1,
+              "grade": "C"
+            },
+            {
+              "id": 2,
+              "grade": "C"
+            },
+            {
+              "id": 3,
+              "grade": "B"
+            },
+            {
+              "id": 4,
+              "grade": "C"
+            },
+            {
+              "id": 5,
+              "grade": "C"
+            },
+            {
+              "id": 6,
+              "grade": "C"
+            },
+            {
+              "id": 7,
+              "grade": "A"
+            },
+            {
+              "id": 8,
+              "grade": "C"
+            },
+            {
+              "id": 9,
+              "grade": "C"
+            },
+            {
+              "id": 10,
+              "grade": "B"
+            }
+          ]
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 2100,
+          "pity": 10,
+          "inventory": [
+            {
+              "id": 1,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 2,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 3,
+              "grade": "B",
+              "level": 0
+            },
+            {
+              "id": 4,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 5,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 6,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 7,
+              "grade": "A",
+              "level": 0
+            },
+            {
+              "id": 8,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 9,
+              "grade": "C",
+              "level": 0
+            },
+            {
+              "id": 10,
+              "grade": "B",
+              "level": 0
+            }
+          ]
+        }
+      },
+      "ms": 304
+    },
+    {
+      "at": "2026-11-27T04:03:50.667Z",
+      "method": "GET",
+      "path": "/api/state",
+      "status": 200,
+      "json": {
+        "gold": 10300,
+        "gems": 2100,
+        "pity": 10,
+        "inventory": [
+          {
+            "id": 1,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 2,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 4,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 5,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 6,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 7,
+            "grade": "A",
+            "level": 0
+          },
+          {
+            "id": 8,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 9,
+            "grade": "C",
+            "level": 0
+          },
+          {
+            "id": 10,
+            "grade": "B",
+            "level": 0
+          }
+        ]
+      },
+      "ms": 2
+    },
+    {
+      "at": "2026-11-27T04:03:50.713Z",
+      "method": "POST",
+      "path": "/api/gm/reset",
+      "body": {},
+      "status": 200,
+      "json": {
+        "result": {
+          "reset": true
+        },
+        "state": {
+          "gold": 10000,
+          "gems": 3000,
+          "pity": 0,
+          "inventory": []
+        }
+      },
+      "ms": 2
+    }
+  ]
+}
