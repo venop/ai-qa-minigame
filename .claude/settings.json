@@ -101,17 +101,11 @@
       "PowerShell(git push * --all*)",
       "PowerShell(git push --mirror*)",
       "PowerShell(git push * --mirror*)",
-      "Read(../minigame-app)",
-      "Read(../minigame-app/**)",
       "Read(../minigame-secret)",
       "Read(../minigame-secret/**)",
-      "Read(~/minigame-app)",
-      "Read(~/minigame-app/**)",
       "Read(~/minigame-secret)",
       "Read(~/minigame-secret/**)",
-      "Bash(*minigame-app*)",
       "Bash(*minigame-secret*)",
-      "PowerShell(*minigame-app*)",
       "PowerShell(*minigame-secret*)"
     ]
   },

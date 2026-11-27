@@ -7,9 +7,9 @@
 - 기획서: `docs/game-design.md`
 
 ## 블랙박스 테스트
-- `../minigame-app`, `../minigame-secret` 폴더는 **절대 읽지 않는다**.
-- 게임은 브라우저와 API로만 확인한다.
-- minigame-app 경로 deny는 블랙박스 유지용. 7단계 봉인 해제 후, 7.5단계(CI)에서 게임 서버를 띄울 때 이 규칙을 조정한다.
+- `../minigame-secret` 폴더는 **절대 읽지 않는다**.
+- (7단계까지) `../minigame-app` 폴더도 읽지 않았고, 게임은 브라우저와 API로만 확인했다.
+- candidates-frozen(3dbe855) 이후 블랙박스 단계 종료. 7.5단계부터 minigame-app 접근 허용.
 
 ## 서버 상태와 실행
 - 서버 상태는 하나뿐이다. 모든 테스트는 시작 전에 `/api/gm/reset`을 부른다.
