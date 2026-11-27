@@ -114,5 +114,17 @@
       "PowerShell(*minigame-app*)",
       "PowerShell(*minigame-secret*)"
     ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/korean-reminder.mjs\""
+          }
+        ]
+      }
+    ]
   }
 }
