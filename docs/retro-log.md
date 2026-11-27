@@ -352,3 +352,14 @@
 - QA가 막은 곳
   - 지연 0 결과로 판정식을 바꾸지 않고, 같은 조건(기본 지연)에서 다시 비교하게 함. 실행 전에 응답 시간으로 지연을 먼저 확인하게 함
   - 커밋·푸시 명령을 거부하고, BUG-03 재실행 결과(응답 시간, 회차별 젬·인벤, 재현율)와 바뀐 파일 목록을 먼저 보여 달라고 함 → 확인 뒤 승인. AI는 이 규칙을 메모리에 저장함
+
+## 설정: 응답 언어 고정 (language, PostToolBatch 훅)
+- AI가 틀린 것
+  - 한국어 훅이 있어도 한 턴 안에서 도구를 길게 이어 쓰면 영어로 바뀜. 공식 language 설정과 PostToolBatch 훅으로 보완
+    - 7.5단계 3번(webServer) 턴 중간, 게임 저장소 커밋 뒤부터 답변이 영어로 바뀜. 그 턴에도 UserPromptSubmit 훅 문장은 들어와 있었음 (훅은 정상, 턴 시작에만 넣어서 도구 실행이 길어지면 멀어짐)
+- 처리한 것
+  - `language: "korean"`: 프로젝트 `.claude/settings.json`과 사용자 설정 `~/.claude/settings.json`(저장소 밖, 커밋 대상 아님)에 추가
+  - `korean-reminder.mjs`: stdin의 `hook_event_name`을 그대로 돌려주게 고침. 같은 스크립트를 `PostToolBatch`에도 연결. 확인용 로그(`KOREAN_HOOK_LOG`) 추가
+  - 확인: 설정을 바꾼 세션에서 바로, 다음 도구 묶음 뒤에 "PostToolBatch hook additional context"와 language 지시("Always respond in korean")가 들어온 것을 확인 (2.1.332)
+- QA가 막은 곳
+  - 방법과 장단점(language 설정, PostToolBatch, PostToolUse, Stop 훅 검사, append-system-prompt)을 먼저 보고 받은 뒤 A + B를 골라 적용하게 함. Stop 훅 검사는 A + B로도 영어로 바뀌면 검토
