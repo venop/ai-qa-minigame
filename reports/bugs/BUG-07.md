@@ -45,6 +45,7 @@
 
 ## 근거
 - TC: TC-ENH-012 +7 실패 시 하락 (test-run.csv Fail). 정상 범위: TC-ENH-011(+6 유지), TC-ENH-019(+8 하락) Pass, TC-ENH-006 경로(+9 하락)
+- 비용 차감: TC-ENH-005 단계별 비용 +0~+9 (test-run.csv Pass, 2026-11-25). +7 실패 비용 8,000 차감 포함 ("실제 결과"의 "비용 8,000은 정상 차감" 근거. 이번 재현 스크립트와 TC-ENH-012는 골드를 확인하지 않음)
 - 탐색 기록: reports/exploration/CH-06.md (확률 안내 표시)
 - 재현 확인 원본: reports/bugs/raw/repro-2026-11-27_162113.json
 - 후보 기록: reports/candidates.md C-07

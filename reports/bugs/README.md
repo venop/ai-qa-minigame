@@ -9,6 +9,7 @@
   - BUG-12: GM reset 경로 `node scripts/exploration/c12-stale-item.ts 3`, 서버 재시작 경로 `--restart` 1회 (16:36, 사용자가 서버를 끄고 뽑기 지연 0으로 다시 켬)
   - 서버 재시작 전(16:36 전)에 한 확인은 기본 지연 서버(뽑기 응답 약 0.31초), 재시작 뒤 확인(BUG-12 재시작 경로, BUG-11 원래 규모)은 지연 0 서버(약 6ms)
   - BUG-13: `node scripts/exploration/c13-toast-after-success.ts 3`
+  - 독립 검토(reports/review-7stage-bugs.md R-01·R-03) 반영 뒤 재실행: 지연 0 서버(응답 최대 17ms)에서 BUG-01~10 3회씩 → reports/bugs/raw/repro-2026-11-27_180206.json (BUG-03만 2/3, 나머지 회차별 값까지 이전과 같음, `node scripts/bugs/compare-repro.ts`로 비교), 기본 지연 서버(응답 약 0.31초)로 다시 켠 뒤 BUG-03만 3회 → reports/bugs/raw/repro-2026-11-27_180735.json (3/3, 16:21과 판정 값 같음). 지연 0의 BUG-03 차이는 BUG-03.md "환경에 따른 증상 정도 차이"
 - 분류: "심은 버그 #N" = 채점 정답지와 일치. "기획 미반영" = 빌드 후 확정한 기획 결정(D-xx)이 게임에 반영되지 않음. "기획 공백" = 기획서에 규칙이 없음
 
 ## 요약 (심각도 순)

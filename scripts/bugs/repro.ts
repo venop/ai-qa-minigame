@@ -9,7 +9,12 @@
  *     13은 scripts/exploration/c13-toast-after-success.ts, 03 증상 ③은 scripts/exploration/c03-symptom3.ts 로 확인한다.
  * - 서버 상태는 하나뿐이라 회차·버그마다 reset으로 시작하고 순서대로 실행한다.
  *   일부러 겹치게 보내는 곳(03 동시 요청)만 Promise.all로 동시에 보낸다.
- * - 판정(expect)은 하지 않는다. 회차마다 실제 값과 "버그 증상이 나왔는지(reproduced)"를 기록한다.
+ * - 판정(expect)은 하지 않는다. 회차마다 실제 값과 결과(outcome)를 기록한다.
+ *   - 사전조건 실패: 시작 상태(젬·pity·골드·아이템 등)가 재현 절차의 사전조건과 다름. 재현 여부를 판단하지 않음 (reproduced=false)
+ *   - 재현 / 재현 안 됨: 사전조건이 맞을 때만 증상이 나왔는지로 판단
+ *   - 실행 오류: 예외로 회차를 끝내지 못함. 다음 회차·다음 버그는 계속 실행
+ *   (2026-11-27 독립 검토 R-01: 시작 상태를 보지 않아 잘못된 경로도 재현=true가 찍히던 문제)
+ * - 버그가 고쳐진 경우에도 멈추지 않고 "재현 안 됨"을 남긴다 (R-03). 화면 동작은 제한 시간 안에 끝낸다.
  * 원본: reports/bugs/raw/repro-<시각>.json
  */
 import { chromium, selectors, type Page } from '@playwright/test';
@@ -23,12 +28,26 @@ const args = process.argv.slice(2);
 const N = Number(args.find((a) => a.startsWith('--n='))?.slice(4) ?? 3);
 const picked = args.filter((a) => /^\d+$/.test(a)).map((a) => a.padStart(2, '0'));
 
-type Round = { bug: string; round: number; reproduced: boolean; actual: unknown; expected: string; log: Call[] };
+/** 사전조건 확인 1건 */
+type Check = { what: string; expected: unknown; actual: unknown; ok: boolean };
+const chk = (what: string, actual: unknown, expected: unknown): Check => ({ what, expected, actual, ok: actual === expected });
+type Outcome = '재현' | '재현 안 됨' | '사전조건 실패' | '실행 오류';
+type CaseResult = { pre: Check[]; reproduced: boolean; actual: unknown };
+
+type Round = { bug: string; round: number; outcome: Outcome; reproduced: boolean; precondition: Check[]; actual: unknown; expected: string; log: Call[] };
 const rounds: Round[] = [];
 const grades = (items: any[]) => items.map((i) => i.grade).join('');
 const inv = (s: any) => s.inventory.length;
 
 const reset = (log: Call[]) => post(log, '/api/gm/reset');
+
+/** 화면 동작 제한 시간. 버그가 고쳐져 화면이 달라져도 라이브러리 기본 30초를 기다리지 않게 한다 */
+const UI_TIMEOUT = 10_000;
+async function newPage(browser: any): Promise<Page> {
+  const page: Page = await browser.newPage();
+  page.setDefaultTimeout(UI_TIMEOUT);
+  return page;
+}
 
 /** 화면을 열고 첫 state가 그려질 때까지 기다린다 (초기 값 "-") */
 async function openPage(page: Page) {
@@ -36,22 +55,27 @@ async function openPage(page: Page) {
   await page.waitForFunction(() => document.querySelector('[data-test="gems"]')!.textContent !== '-');
 }
 
-const cases: Record<string, { expected: string; run: (log: Call[], browser: any) => Promise<{ reproduced: boolean; actual: unknown }> }> = {
+const cases: Record<string, { expected: string; run: (log: Call[], browser: any) => Promise<CaseResult> }> = {
   // BUG-01: 천장까지 남은 횟수
   '01': {
     expected: 'pity 0 → 80, pity 79 → 1 (80 − pity)',
     run: async (log, browser) => {
-      const page: Page = await browser.newPage();
+      const page = await newPage(browser);
       await reset(log);
+      const s0 = await state(log);
       await openPage(page);
       const at0 = await page.getByTestId('pity-remaining').innerText();
       const box0 = await page.getByTestId('pity-box').innerText();
       await post(log, '/api/gm/set-pity', { count: 79 });
+      const s = await state(log);
       await openPage(page);
       const at79 = await page.getByTestId('pity-remaining').innerText();
-      const s = await state(log);
       await page.close();
-      return { reproduced: at0 === '79' && at79 === '0', actual: { pity0: at0, pity0Box: box0, pity79: at79, statePity: s.pity } };
+      return {
+        pre: [chk('시작 pity', s0.pity, 0), chk('set-pity 79 뒤 pity', s.pity, 79)],
+        reproduced: at0 === '79' && at79 === '0',
+        actual: { pity0: at0, pity0Box: box0, pity79: at79, statePity0: s0.pity, statePity: s.pity },
+      };
     },
   },
   // BUG-02: 젬 = 비용이면 거부
@@ -74,7 +98,12 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
       const g101 = (await state(log)).gems;
       const ctl = await post(log, '/api/gacha', { count: 1 });
       return {
-        reproduced: one.status === 400 && one.json.error === 'INSUFFICIENT_GEMS' && ten.status === 400 && ten.json.error === 'INSUFFICIENT_GEMS' && ctl.status === 200,
+        // 시작 젬이 100·900·101이 아니면 경로가 틀어진 것이므로 재현 여부를 판단하지 않는다 (R-01)
+        pre: [chk('1회 전 젬', g100, 100), chk('10연 전 젬', g900, 900), chk('대조 1회 전 젬', g101, 101)],
+        reproduced:
+          one.status === 400 && one.json.error === 'INSUFFICIENT_GEMS' &&
+          ten.status === 400 && ten.json.error === 'INSUFFICIENT_GEMS' &&
+          ctl.status === 200 && ctl.json.state?.gems === 1,
         actual: {
           gems100_1shot: { before: g100, status: one.status, body: one.json, gemsAfter: after1.gems, invAfter: inv(after1) },
           gems900_10shot: { before: g900, status: ten.status, body: ten.json, gemsAfter: after10.gems, invAfter: inv(after10) },
@@ -88,13 +117,19 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
     expected: '1회 10건 동시 → 젬 2,000·인벤 10칸 / pity 78에서 1회 2건 동시 → 젬 2,800, 두 번째는 S(최종 pity 0)',
     run: async (log) => {
       await reset(log);
+      const s0 = await state(log);
       const res = await Promise.all(Array.from({ length: 10 }, () => post(log, '/api/gacha', { count: 1 })));
       const s = await state(log);
       await reset(log);
       await post(log, '/api/gm/set-pity', { count: 78 });
+      const s1 = await state(log);
       const two = await Promise.all([post(log, '/api/gacha', { count: 1 }), post(log, '/api/gacha', { count: 1 })]);
       const s2 = await state(log);
       return {
+        pre: [
+          chk('10건 동시 전 젬', s0.gems, 3000), chk('10건 동시 전 인벤', inv(s0), 0),
+          chk('2건 동시 전 젬', s1.gems, 3000), chk('2건 동시 전 pity', s1.pity, 78),
+        ],
         reproduced: s.gems === 2900 && inv(s) === 1 && s2.gems === 2900,
         actual: {
           ten: { statuses: res.map((r) => r.status), respGems: [...new Set(res.map((r) => r.json.state?.gems))], ids: res.map((r) => r.json.result?.items?.[0]?.id), finalGems: s.gems, finalInv: s.inventory.map((i: any) => i.id) },
@@ -113,7 +148,9 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
       const enh = await post(log, '/api/enhance', { itemId: 1 });
       const sell = await post(log, '/api/sell', { itemId: 1 });
       return {
-        reproduced: enh.json.result?.level === 1 && sell.json.result?.gold === 110,
+        // "+1 C"가 만들어졌는지는 사전조건 (강화 실패·등급 다름이면 판매가를 비교할 수 없음)
+        pre: [chk('id 1 등급', ten.json.result?.items?.[0]?.grade, 'C'), chk('강화 뒤 단계', enh.json.result?.level, 1)],
+        reproduced: sell.json.result?.gold === 110,
         actual: { item1Grade: ten.json.result.items[0].grade, enhance: enh.json.result, sellStatus: sell.status, sellGold: sell.json.result?.gold, goldAfter: sell.json.state?.gold },
       };
     },
@@ -124,10 +161,12 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
     run: async (log) => {
       await reset(log);
       await post(log, '/api/gm/set-pity', { count: 70 });
+      const p1 = (await state(log)).pity;
       await post(log, '/api/gm/seed', { seed: 12346 });
       const ten = await post(log, '/api/gacha', { count: 10 });
       await reset(log);
       await post(log, '/api/gm/set-pity', { count: 70 });
+      const p2 = (await state(log)).pity;
       await post(log, '/api/gm/seed', { seed: 12346 });
       const singles: string[] = [];
       const pities: number[] = [];
@@ -138,6 +177,7 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
       }
       const g = grades(ten.json.result.items);
       return {
+        pre: [chk('10연 전 pity', p1, 70), chk('1회×10 전 pity', p2, 70)],
         reproduced: g.endsWith('A') && ten.json.state.pity === 0 && singles[9] === 'S',
         actual: { tenShot: g, tenPity: ten.json.state.pity, singles: singles.join(''), singlePities: pities },
       };
@@ -149,17 +189,22 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
     run: async (log) => {
       await reset(log);
       await post(log, '/api/gm/seed', { seed: 12345 });
-      await post(log, '/api/gacha', { count: 10 });
+      const g1 = await post(log, '/api/gacha', { count: 10 });
       await post(log, '/api/gm/give', { gold: 99989899 });
       const before = (await state(log)).gold;
       const sell = await post(log, '/api/sell', { itemId: 1 });
       const after = await state(log);
       await reset(log);
       await post(log, '/api/gm/seed', { seed: 12345 });
-      await post(log, '/api/gacha', { count: 10 });
+      const g2 = await post(log, '/api/gacha', { count: 10 });
       await post(log, '/api/gm/give', { gold: 99989898 });
+      const ctlBefore = (await state(log)).gold;
       const ctl = await post(log, '/api/sell', { itemId: 1 });
       return {
+        pre: [
+          chk('판매 전 골드', before, 99999899), chk('id 1 등급', g1.json.result?.items?.[0]?.grade, 'C'),
+          chk('대조 판매 전 골드', ctlBefore, 99999898), chk('대조 id 1 등급', g2.json.result?.items?.[0]?.grade, 'C'),
+        ],
         reproduced: sell.status === 400 && sell.json.error === 'GOLD_CAP' && ctl.status === 200,
         actual: { goldBefore: before, status: sell.status, body: sell.json, goldAfter: after.gold, invAfter: inv(after), control_99999898: { status: ctl.status, gold: ctl.json.state?.gold } },
       };
@@ -171,6 +216,7 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
     run: async (log) => {
       await reset(log);
       await post(log, '/api/gm/give', { gold: 99989999 });
+      const gold0 = (await state(log)).gold;
       await post(log, '/api/gm/seed', { seed: 12345 });
       await post(log, '/api/gacha', { count: 1 });
       const path: string[] = [];
@@ -179,12 +225,15 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
       while (level < 7 && n < 100) {
         const r = await post(log, '/api/enhance', { itemId: 1 });
         n++;
+        if (r.status !== 200) { path.push(`E${r.status}`); break; }
         level = r.json.result.level;
         path.push(`${r.json.result.success ? 'O' : 'X'}${level}`);
       }
+      if (level !== 7) return { pre: [chk('시작 골드', gold0, 99999999), chk('+7 도달', level, 7)], reproduced: false, actual: { attemptsTo7: n, path: path.join(' ') } };
       const at7 = await post(log, '/api/enhance', { itemId: 1 });
       const s = await state(log);
       return {
+        pre: [chk('시작 골드', gold0, 99999999), chk('+7 도달', level, 7)],
         reproduced: at7.json.result?.success === false && at7.json.result?.level === 7 && s.inventory[0].level === 7,
         actual: { attemptsTo7: n, path: path.join(' '), at7: at7.json.result, stateLevel: s.inventory[0].level },
       };
@@ -208,7 +257,8 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
         if (r.status !== 400 || r.json.error === 'INVALID_VALUE') allWrong = false;
       }
       const s = await state(log);
-      return { reproduced: allWrong, actual: { results: out, stateAfterLast: s } };
+      // 입력마다 reset 직후 요청 1건이라 시작 상태에 따라 결과가 달라지지 않음 → 사전조건 확인 없음
+      return { pre: [], reproduced: allWrong, actual: { results: out, stateAfterLast: s } };
     },
   },
   // BUG-09: seed가 잘못된 값을 받아들임
@@ -230,7 +280,8 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
       await post(log, '/api/gm/seed', { seed: 12345 });
       for (const v of ['abc', -1, 1.5]) await post(log, '/api/gm/seed', { seed: v });
       const after = grades((await post(log, '/api/gacha', { count: 10 })).json.result.items);
-      return { reproduced: accepted === 3 && base !== after, actual: { results: out, seed12345: base, afterBadSeeds: after } };
+      // 시작 상태 확인 대신 seed 12345만 넣은 결과(base)를 대조로 둔다 → 사전조건 확인 없음
+      return { pre: [], reproduced: accepted === 3 && base !== after, actual: { results: out, seed12345: base, afterBadSeeds: after } };
     },
   },
   // BUG-10: 처리 중 누른 버튼이 비활성화되지 않음
@@ -238,6 +289,7 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
     expected: '응답 대기 중 누른 버튼 비활성화, 다시 눌러도 요청 1건',
     run: async (log, browser) => {
       const res: Record<string, unknown> = {};
+      const pre: Check[] = [];
       let allActive = true;
       for (const kind of ['gacha', 'sell', 'enhance'] as const) {
         await reset(log);
@@ -245,31 +297,47 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
           await post(log, '/api/gm/seed', { seed: 12345 });
           await post(log, '/api/gacha', { count: 10 });
         }
-        const page: Page = await browser.newPage();
+        const s0 = await state(log);
+        const page = await newPage(browser);
         await openPage(page);
         let btn;
-        if (kind === 'gacha') btn = page.getByTestId('btn-gacha-1');
-        else {
+        if (kind === 'gacha') {
+          pre.push(chk('gacha: 시작 젬', s0.gems, 3000));
+          btn = page.getByTestId('btn-gacha-1');
+        } else {
           await page.getByTestId('tab-inventory').click();
+          const shown = await page.getByTestId('inventory-item').count();
+          pre.push(chk(`${kind}: 인벤 (state)`, inv(s0), 10), chk(`${kind}: 인벤 (화면)`, shown, 10));
           btn = page.getByTestId('inventory-item').nth(2).getByTestId(kind === 'sell' ? 'btn-sell' : 'btn-enhance');
         }
+        if (!pre.every((p) => p.ok)) { await page.close(); res[kind] = { skipped: '사전조건 실패' }; allActive = false; continue; }
         let count = 0;
         const held: (() => Promise<void>)[] = [];
         await page.route(`**/api/${kind}`, (route) => { count++; held.push(() => route.continue()); });
         await btn.click();
         await expectCount(() => count >= 1);
         const disabledWhileWaiting = await btn.isDisabled();
-        await btn.click();
-        await expectCount(() => count >= 2, 2000);
+        // 버그가 고쳐져 disabled이면 두 번째 클릭을 하지 않는다 (클릭이 활성화를 기다리며 멈추지 않게, R-03).
+        // disabled가 아니어도 클릭이 막히면 제한 시간 안에 끝내고 막힌 이유를 남긴다
+        let secondClick = 'disabled라 누르지 않음';
+        if (!disabledWhileWaiting) {
+          try {
+            await btn.click({ timeout: 3000 });
+            secondClick = '누름';
+          } catch (e) {
+            secondClick = `누르지 못함: ${String((e as Error).message).split('\n')[0]}`;
+          }
+          await expectCount(() => count >= 2, 2000);
+        }
         const requests = count;
         for (const h of held) await h();
         await page.unroute(`**/api/${kind}`);
         await page.waitForLoadState('networkidle');
         await page.close();
-        res[kind] = { disabledWhileWaiting, requests };
+        res[kind] = { disabledWhileWaiting, secondClick, requests };
         if (disabledWhileWaiting || requests < 2) allActive = false;
       }
-      return { reproduced: allActive, actual: res };
+      return { pre, reproduced: allActive, actual: res };
     },
   },
 };
@@ -286,15 +354,26 @@ const started = new Date();
 for (const bug of targets) {
   const c = cases[bug];
   if (!c) { console.log(`BUG-${bug}: 이 스크립트 대상 아님`); continue; }
-  let ok = 0;
+  const tally: Record<Outcome, number> = { '재현': 0, '재현 안 됨': 0, '사전조건 실패': 0, '실행 오류': 0 };
   for (let r = 1; r <= N; r++) {
     const log: Call[] = [];
-    const { reproduced, actual } = await c.run(log, browser);
-    rounds.push({ bug: `BUG-${bug}`, round: r, reproduced, actual, expected: c.expected, log });
-    if (reproduced) ok++;
-    console.log(`BUG-${bug} #${r} 재현=${reproduced} ${JSON.stringify(actual)}`);
+    let res: CaseResult;
+    let outcome: Outcome;
+    try {
+      res = await c.run(log, browser);
+      outcome = !res.pre.every((p) => p.ok) ? '사전조건 실패' : res.reproduced ? '재현' : '재현 안 됨';
+    } catch (e) {
+      res = { pre: [], reproduced: false, actual: { error: String((e as Error).stack ?? e) } };
+      outcome = '실행 오류';
+    }
+    const reproduced = outcome === '재현';
+    rounds.push({ bug: `BUG-${bug}`, round: r, outcome, reproduced, precondition: res.pre, actual: res.actual, expected: c.expected, log });
+    tally[outcome]++;
+    const failedPre = res.pre.filter((p) => !p.ok).map((p) => `${p.what} ${JSON.stringify(p.actual)}≠${JSON.stringify(p.expected)}`);
+    console.log(`BUG-${bug} #${r} ${outcome}${failedPre.length ? ` (${failedPre.join(', ')})` : ''} ${JSON.stringify(res.actual)}`);
   }
-  console.log(`== BUG-${bug} 재현율 ${ok}/${N} (기대: ${c.expected})`);
+  const others = (['재현 안 됨', '사전조건 실패', '실행 오류'] as const).filter((k) => tally[k]).map((k) => `${k} ${tally[k]}`);
+  console.log(`== BUG-${bug} 재현율 ${tally['재현']}/${N}${others.length ? ` (${others.join(', ')})` : ''} (기대: ${c.expected})`);
 }
 await browser?.close();
 await post([], '/api/gm/reset');
