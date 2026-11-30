@@ -21,7 +21,7 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import {
   BASE_P, CHI_CRIT_DF3, Client, GRADES, PITY_S_RATE, PreconditionError,
-  chiVerdict, emptyCounts, newSeed, pct, rangeVerdict, sigmaReference, twoSampleChi, writeResult,
+  binomVerdict, chiVerdict, emptyCounts, minNForZero, newSeed, pct, rangeVerdict, sigma3Pct, sigmaReference, twoSampleChi, writeResult,
   type Grade, type State, type Verdict,
 } from './lib.ts';
 
@@ -225,13 +225,30 @@ async function gacha009010(): Promise<JobResult> {
   const violations = tens.filter((t) => ![...t].some((c) => isAplus(c as Grade)));
   const slotAplus = Array.from({ length: 10 }, (_, i) => tens.filter((t) => isAplus(t[i] as Grade)).length);
   const slot10S = tens.filter((t) => t[9] === 'S').length;
+  // 조건부: 1~9번째에 A 이상(A·S)이 하나도 없는 10연. 기획상 10번째는 자연 S(1%)면 그대로 S, 아니면 A로 교체 → S 비율 1%
+  const cond = tens.filter((t) => ![...t.slice(0, 9)].some((c) => isAplus(c as Grade)));
+  const condS = cond.filter((t) => t[9] === 'S').length;
+  const condMin = minNForZero(BASE_P.S);
   const verdicts: Verdict[] = [
     { tc: 'TC-GACHA-009', item: '10연 A 이상 보장 위반', kind: 'det', pass: violations.length === 0, observed: `위반 ${violations.length}/${n}`, criterion: '0건' },
   ];
-  for (let i = 0; i < 9; i++) verdicts.push(rangeVerdict('TC-GACHA-010', `${i + 1}번째 칸 A 이상`, slotAplus[i], n, 7.2, 12.8));
-  verdicts.push(rangeVerdict('TC-GACHA-010', '10번째 칸 A 이상', slotAplus[9], n, 40.2, 49.6));
-  verdicts.push(rangeVerdict('TC-GACHA-010', '10번째 칸 S', slot10S, n, 0.06, 1.94));
-  return { tcs: ['TC-GACHA-009', 'TC-GACHA-010'], verdicts, aggregates: { tenPulls: n, slotAplus, slot10S, violations }, raw };
+  // 3σ 범위는 N으로 계산 (N=1,002에서 5단계 값 7.2~12.8, 40.2~49.6과 같음)
+  const slotP = BASE_P.S + BASE_P.A;
+  const tenthP = slotP + (1 - slotP) ** 10;
+  for (let i = 0; i < 9; i++) verdicts.push(rangeVerdict('TC-GACHA-010', `${i + 1}번째 칸 A 이상`, slotAplus[i], n, ...sigma3Pct(slotP, n)));
+  verdicts.push(rangeVerdict('TC-GACHA-010', '10번째 칸 A 이상', slotAplus[9], n, ...sigma3Pct(tenthP, n)));
+  // 10번째 칸 S (7.5단계, 2026-11-30 QA 결정 ③ 조건부 판정, 5단계 독립 검토 R-04):
+  // 전체 10연의 10번째 S(정규근사 3σ, np≈10)는 사실상 "S 1개 이상"이라 C-05를 못 잡았다. 1~9번째에 A 이상이 없는 10연만 모아
+  // 10번째 S 비율을 이항 정확 검정(p=0.01, 양측 꼬리마다 0.005)으로 본다. X=0이 걸리려면 조건 표본이 condMin(528) 이상이어야 한다.
+  if (cond.length < condMin) {
+    throw new PreconditionError(`조건부 표본(1~9번째 A 이상 없음) ${cond.length}개 < ${condMin}개: --scale을 늘려 다시 실행 (판정 불가)`);
+  }
+  verdicts.push(binomVerdict('TC-GACHA-010', '10번째 칸 S (1~9번째 A 이상 없는 10연)', condS, cond.length, BASE_P.S));
+  return {
+    tcs: ['TC-GACHA-009', 'TC-GACHA-010'], verdicts,
+    aggregates: { tenPulls: n, slotAplus, slot10S, violations, cond: { n: cond.length, minN: condMin, slot10S: condS } },
+    raw,
+  };
 }
 
 async function gacha012(): Promise<JobResult> {

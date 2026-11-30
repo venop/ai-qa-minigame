@@ -1,7 +1,7 @@
 /**
  * 7단계 버그 리포트 재현 확인 (reports/bugs/BUG-xx.md 의 "재현 절차"를 그대로 다시 실행).
  *
- * 사용: node scripts/bugs/repro.ts [버그 번호...] [--n=3]
+ * 사용: node scripts/bugs/repro.ts [버그 번호...] [--n=3] [--server=<서버 조건 라벨>]
  *   예) node scripts/bugs/repro.ts            모든 대상(01~10) 3회씩
  *       node scripts/bugs/repro.ts 02 05 --n=1
  * 대상: 01(화면) 02 03 04 05 06 07 08 09 10(화면)
@@ -27,6 +27,8 @@ selectors.setTestIdAttribute('data-test');
 const args = process.argv.slice(2);
 const N = Number(args.find((a) => a.startsWith('--n='))?.slice(4) ?? 3);
 const picked = args.filter((a) => /^\d+$/.test(a)).map((a) => a.padStart(2, '0'));
+/** 서버 조건 라벨 (예: --server="GACHA_DELAY_MS=300"). 스크립트는 서버 설정을 알 수 없으므로 실행한 사람이 적고 원본에 남긴다 */
+const SERVER = args.find((a) => a.startsWith('--server='))?.slice(9) ?? null;
 
 /** 사전조건 확인 1건 */
 type Check = { what: string; expected: unknown; actual: unknown; ok: boolean };
@@ -113,8 +115,12 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
     },
   },
   // BUG-03 증상 ①: 동시 뽑기
+  // 판정 (7.5단계, 2026-11-30 QA 결정): 기획 기대값과 하나라도 다르면 재현. 소실 건수는 판정과 분리해 actual.severity에 기록.
+  //   이전 판정(7단계 원본 raw/repro-2026-11-27_*.json): 젬 2,900·인벤 1칸(전부 소실)일 때만 재현 → 일부 소실(지연 0)을 놓침.
+  //   천장 직전 2건은 등급·pity도 판정 (7단계 독립 검토 R-02). 79번째가 자연 S(약 1%)면 80번째는 보장 대상이 아니라
+  //   최종 pity 1이 되므로, 기대 상태는 "S 1개 이상 + 최종 pity 0 또는 1"로 본다.
   '03': {
-    expected: '1회 10건 동시 → 젬 2,000·인벤 10칸 / pity 78에서 1회 2건 동시 → 젬 2,800, 두 번째는 S(최종 pity 0)',
+    expected: '1회 10건 동시 → 10건 모두 200, 젬 2,000·인벤 10칸 / pity 78에서 1회 2건 동시 → 2건 모두 200, 젬 2,800·인벤 2칸, S 1개 이상, 최종 pity 0 (79번째가 자연 S면 1)',
     run: async (log) => {
       await reset(log);
       const s0 = await state(log);
@@ -125,15 +131,38 @@ const cases: Record<string, { expected: string; run: (log: Call[], browser: any)
       const s1 = await state(log);
       const two = await Promise.all([post(log, '/api/gacha', { count: 1 }), post(log, '/api/gacha', { count: 1 })]);
       const s2 = await state(log);
+      const tenOk = res.filter((r) => r.status === 200).length;
+      const twoOk = two.filter((r) => r.status === 200).length;
+      const twoGrades = two.map((r) => r.json.result?.items?.[0]?.grade);
+      const twoS = twoGrades.filter((g) => g === 'S').length;
+      const mismatches = [
+        tenOk !== 10 && `10건 동시: 200 응답 ${tenOk}건 (기대 10)`,
+        s.gems !== 2000 && `10건 동시: 최종 젬 ${s.gems} (기대 2000)`,
+        inv(s) !== 10 && `10건 동시: 최종 인벤 ${inv(s)}칸 (기대 10)`,
+        twoOk !== 2 && `2건 동시: 200 응답 ${twoOk}건 (기대 2)`,
+        s2.gems !== 2800 && `2건 동시: 최종 젬 ${s2.gems} (기대 2800)`,
+        inv(s2) !== 2 && `2건 동시: 최종 인벤 ${inv(s2)}칸 (기대 2)`,
+        twoS < 1 && `2건 동시: 등급 ${twoGrades.join('·')}에 S 없음 (기대 80회째 천장 S)`,
+        !(s2.pity === 0 || (s2.pity === 1 && twoS >= 1)) && `2건 동시: 최종 pity ${s2.pity} (기대 0, 79번째 자연 S면 1)`,
+      ].filter((m): m is string => typeof m === 'string');
       return {
         pre: [
           chk('10건 동시 전 젬', s0.gems, 3000), chk('10건 동시 전 인벤', inv(s0), 0),
           chk('2건 동시 전 젬', s1.gems, 3000), chk('2건 동시 전 pity', s1.pity, 78),
         ],
-        reproduced: s.gems === 2900 && inv(s) === 1 && s2.gems === 2900,
+        reproduced: mismatches.length > 0,
         actual: {
+          mismatches,
+          severity: {
+            // 10건 동시: 200 응답을 받았는데 인벤에 없는 아이템 수 / 차감되지 않은 뽑기 수
+            tenLostItems: tenOk - inv(s),
+            tenUnchargedDraws: (s.gems - (3000 - 100 * tenOk)) / 100,
+            // 2건 동시: 같은 규칙
+            twoLostItems: twoOk - inv(s2),
+            twoUnchargedDraws: (s2.gems - (3000 - 100 * twoOk)) / 100,
+          },
           ten: { statuses: res.map((r) => r.status), respGems: [...new Set(res.map((r) => r.json.state?.gems))], ids: res.map((r) => r.json.result?.items?.[0]?.id), finalGems: s.gems, finalInv: s.inventory.map((i: any) => i.id) },
-          pity78x2: { statuses: two.map((r) => r.status), grades: two.map((r) => r.json.result?.items?.[0]?.grade), finalGems: s2.gems, finalPity: s2.pity, finalInv: inv(s2) },
+          pity78x2: { statuses: two.map((r) => r.status), grades: twoGrades, finalGems: s2.gems, finalPity: s2.pity, finalInv: inv(s2) },
         },
       };
     },
@@ -381,5 +410,5 @@ await post([], '/api/gm/reset');
 const dir = join(ROOT, 'reports', 'bugs', 'raw');
 mkdirSync(dir, { recursive: true });
 const file = join(dir, `repro-${stamp(started)}.json`);
-writeFileSync(file, JSON.stringify({ started: started.toISOString(), finished: new Date().toISOString(), n: N, rounds }, null, 2) + '\n');
+writeFileSync(file, JSON.stringify({ started: started.toISOString(), finished: new Date().toISOString(), n: N, server: SERVER, rounds }, null, 2) + '\n');
 console.log('원본:', file.slice(ROOT.length + 1).replaceAll('\\', '/'));

@@ -127,6 +127,51 @@ export function sigma3(p: number, n: number): [number, number] {
   return [p - s, p + s];
 }
 
+/**
+ * 3σ 범위를 % 값(소수 첫째 자리 반올림)으로. TC에 적힌 범위와 같은 규칙:
+ * N=1,002에서 p=0.10 → 7.2~12.8, p=0.449 → 40.2~49.6 (5단계 testcases.csv 값과 같음)
+ */
+export function sigma3Pct(p: number, n: number): [number, number] {
+  const [lo, hi] = sigma3(p, n);
+  return [Math.round(lo * 1000) / 10, Math.round(hi * 1000) / 10];
+}
+
+/** 이항분포 꼬리 확률: low = P(X ≤ x), high = P(X ≥ x). 로그 공간에서 합산 */
+export function binomTails(x: number, n: number, p: number): { low: number; high: number } {
+  const logPmf: number[] = [];
+  let lc = 0; // log C(n, k)
+  for (let k = 0; k <= n; k++) {
+    if (k > 0) lc += Math.log(n - k + 1) - Math.log(k);
+    logPmf.push(lc + k * Math.log(p) + (n - k) * Math.log(1 - p));
+  }
+  const sum = (from: number, to: number) => {
+    let s = 0;
+    for (let k = from; k <= to; k++) s += Math.exp(logPmf[k]);
+    return Math.min(1, s);
+  };
+  return { low: sum(0, x), high: sum(x, n) };
+}
+
+/**
+ * 이항 정확 검정 판정 (양측, 꼬리마다 alphaTail). 정규근사가 맞지 않는 작은 기대 개수(np 작음)용.
+ * 낮은 쪽 꼬리가 P(X ≤ x) < alphaTail 이면 low, 높은 쪽이 P(X ≥ x) < alphaTail 이면 high로 걸림.
+ */
+export function binomVerdict(tc: string, item: string, hits: number, n: number, p: number, alphaTail = 0.005): Verdict {
+  const { low, high } = binomTails(hits, n, p);
+  const direction = low < alphaTail ? 'low' : high < alphaTail ? 'high' : undefined;
+  return {
+    tc, item, kind: 'prob', pass: direction === undefined,
+    observed: `${hits}/${n} = ${pct(hits / n, 2)} (P(X≤${hits})=${low.toExponential(2)}, P(X≥${hits})=${high.toExponential(2)})`,
+    criterion: `이항 정확 검정 p=${p}, 양측 꼬리마다 ${alphaTail} (α ${alphaTail * 2})`,
+    direction,
+  };
+}
+
+/** 이항 정확 검정에서 X=0이 낮은 쪽으로 걸릴 수 있는 최소 표본 수: (1-p)^n < alphaTail */
+export function minNForZero(p: number, alphaTail = 0.005): number {
+  return Math.ceil(Math.log(alphaTail) / Math.log(1 - p) + 1e-9);
+}
+
 export const pct = (x: number, digits = 3) => `${(x * 100).toFixed(digits)}%`;
 
 export interface Verdict {
