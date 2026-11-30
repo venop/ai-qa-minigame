@@ -21,6 +21,7 @@
  *                                            에러 목록 중 첫 줄에 버그 번호가 없는 실패가 있으면 비고에 "추가 실패: 원인 조사 필요"
  *   - test.fail()로 표시, 실제 통과          → Fail, 비고에 "버그 수정 여부 확인 필요" (Playwright도 실패로 본다)
  *   - test.fixme()                           → Blocked, 사유는 fixme annotation 설명에서
+ *   - test.describe.serial에서 앞 테스트 실패로 건너뜀 → Blocked, 비고에 "앞 TC(TC-XXX-000) 실패로 수행 못 함" (R-02)
  *   - test.skip()                            → 갱신하지 않고 경고만 출력
  * 쓰는 열: 수행일, 결과, 수행 방식, 관련 후보·버그, 비고(자동 판정 문구, 매번 덮어씀).
  * "조사 메모" 열(사람이 적는 조사 경위·확인 분기)은 읽지도 쓰지도 않는다. 열이 없으면 멈춘다.
@@ -92,7 +93,7 @@ const firstLine = (s: string | undefined) => {
 };
 const uniq = <T>(xs: T[]) => [...new Set(xs)];
 
-function judge(t: PwTest, title: string): Verdict | 'skip' {
+function judge(t: PwTest, title: string, earlierFailed: string[] = []): Verdict | 'skip' {
   const last = t.results[t.results.length - 1];
   const annotations = [...(t.annotations ?? []), ...t.results.flatMap((r) => r.annotations ?? [])];
   // observation annotation의 번호는 판정 원인이 아니라 관찰 연결이므로 "C-03(관찰)"로 쓴다 (R-05).
@@ -111,6 +112,13 @@ function judge(t: PwTest, title: string): Verdict | 'skip' {
   if (fixme) {
     notes.unshift(`test.fixme: ${fixme.description ?? '(사유 없음)'}`);
     return { outcome: 'Blocked', bugs, notes, title };
+  }
+  // test.describe.serial에서 앞 테스트가 실패해 건너뛴 테스트 (7.5단계 독립 검토 R-02).
+  // 직접 건너뛴 test.skip()(annotation "skip")과 구분: skip annotation이 없고, 같은 describe의 앞 테스트가 실패했을 때만.
+  // 예전 결과를 남기지 않고 Blocked로 쓴다 (스텝을 수행하지 못함)
+  if (t.status === 'skipped' && earlierFailed.length > 0 && !annotations.some((a) => a.type === 'skip')) {
+    notes.push(`앞 TC(${earlierFailed.join(', ')}) 실패로 수행 못 함`, '막은 원인(후보·버그 번호) 확인 필요');
+    return { outcome: 'Blocked', bugs: [], notes, title, keepPrevBugs: false };
   }
   if (t.status === 'skipped' || !last) return 'skip';
 
@@ -193,18 +201,25 @@ const warnings: string[] = [];
 
 function walk(suite: PwSuite, path: string[]) {
   const here = suite.title ? [...path, suite.title] : path;
+  /** 같은 describe 안에서 앞서 실패한(unexpected) 테스트의 TC ID. serial 건너뜀 판정용 */
+  const failedSoFar: string[] = [];
   for (const spec of suite.specs ?? []) {
     const title = [...here.slice(1), spec.title].join(' › '); // 첫 단계는 파일명이라 제외
     const ids = uniq([...here, spec.title].join(' ').match(TC_ID) ?? []);
-    if (ids.length === 0) continue; // 공통 도구 확인 테스트 등 TC가 아닌 테스트
+    const failedHere = spec.tests.some((t) => t.status === 'unexpected');
+    if (ids.length === 0) {
+      if (failedHere) failedSoFar.push(spec.title);
+      continue; // 공통 도구 확인 테스트 등 TC가 아닌 테스트
+    }
     for (const t of spec.tests) {
-      const v = judge(t, title);
+      const v = judge(t, title, [...failedSoFar]);
       if (v === 'skip') {
         warnings.push(`건너뜀(test.skip 등) - 갱신 안 함: ${title}`);
         continue;
       }
       for (const id of ids) verdicts.set(id, [...(verdicts.get(id) ?? []), v]);
     }
+    if (failedHere) failedSoFar.push(...ids);
   }
   for (const s of suite.suites ?? []) walk(s, here);
 }
