@@ -1,27 +1,81 @@
 name: Playwright Tests
+
+# QA 저장소 테스트(tests/api, tests/ui)를 게임 서버(minigame-app, tested-build)에 대해 실행한다.
+# - 게임 저장소는 비공개라 GAME_REPO_TOKEN(fine-grained PAT, minigame-app Contents 읽기 전용)으로 받는다.
+# - 서버는 playwright.config.ts의 webServer가 켠다 (CI에서는 reuseExistingServer: false).
+# - test.fail(알려진 버그) 테스트는 예상대로 실패하면 성공으로 집계된다. 목록은 Job Summary에 나온다.
+# - CI 결과는 참고용이다. 공식 수행 기록은 tc/test-run.csv.
+
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: playwright-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   test:
-    timeout-minutes: 60
+    # 로컬 전체 실행 약 2분 17초(123개, workers 1) + 준비 단계 약 3분. CI 러너가 2배 느려도 3배 여유.
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
+      - name: QA 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 게임 저장소 받기 (tested-build)
+        uses: actions/checkout@v4
+        with:
+          repository: venop/minigame-app
+          ref: tested-build
+          path: minigame-app
+          token: ${{ secrets.GAME_REPO_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            minigame-app/package-lock.json
+
+      - name: QA 저장소 의존성 설치
+        run: npm ci
+
+      - name: 게임 서버 의존성 설치
+        run: npm ci --prefix minigame-app
+
+      - name: Playwright 브라우저 설치 (chromium)
+        run: npx playwright install --with-deps chromium
+
+      - name: 테스트 실행 (tests/api, tests/ui)
+        run: npx playwright test tests/api tests/ui
+        env:
+          GAME_DIR: minigame-app
+
+      - name: Job Summary 작성
+        if: ${{ !cancelled() }}
+        run: node scripts/ci-summary.ts >> "$GITHUB_STEP_SUMMARY"
+
+      - name: HTML 리포트 보관
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: 결과 파일 보관 (results.json, 실패 시 스크린샷·trace)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 14

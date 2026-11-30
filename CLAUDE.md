@@ -53,6 +53,11 @@
 - 원격에 푸시할 때는 main만 푸시한다 (`--all`, `--mirror` 금지).
 - `backup/` 브랜치는 로컬 전용이다 (예: `backup/before-history-cleanup`는 이력 정리 전 상태라 정리 전 결과 파일이 남아 있음).
 
+## CI
+- GitHub Actions(`.github/workflows/playwright.yml`)가 minigame-app `tested-build`를 받아 webServer로 서버를 켜고 `tests/api`, `tests/ui`를 실행한다. CI 결과는 참고용이고 공식 기록은 `tc/test-run.csv`다.
+- CI 토큰 `GAME_REPO_TOKEN`: minigame-app 읽기 전용, 만료 2026-12-30. 8단계 공개 전환 뒤 토큰 삭제.
+- Job Summary 작성: `node scripts/ci-summary.ts [results.json]` (test.fail로 통과한 TC와 버그 번호 포함)
+
 ## 작업 방식
 - 파일 수정은 편집 도구(Edit/Write)로 한다. sed 같은 셸 명령으로 고치지 않는다. CSV 줄바꿈은 `.gitattributes`(`*.csv text eol=crlf`)가 맞춘다.
 - 반복해서 쓰는 코드는 `node -e`로 쓰지 말고 `scripts/` 아래 파일로 만들어 `node scripts/...`로 실행한다.
