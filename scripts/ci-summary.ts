@@ -108,6 +108,8 @@ else {
   for (const r of knownExpected) for (const b of r.bugs.length ? r.bugs : ['번호 없음']) byBug[b] = (byBug[b] ?? 0) + 1;
   out.push('');
   out.push(`버그별: ${Object.entries(byBug).sort().map(([b, n]) => `${b} ${n}건`).join(', ')}`);
+  out.push('');
+  out.push('> 한 TC에 버그 번호가 여러 개일 수 있어 합계가 TC 수보다 클 수 있음');
 }
 out.push('');
 

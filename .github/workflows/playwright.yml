@@ -27,10 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: QA 저장소 받기
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 게임 저장소 받기 (tested-build)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: venop/minigame-app
           ref: tested-build
@@ -38,7 +38,7 @@ jobs:
           token: ${{ secrets.GAME_REPO_TOKEN }}
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '26'
           cache: npm
@@ -66,7 +66,7 @@ jobs:
 
       - name: HTML 리포트 보관
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/
@@ -74,7 +74,7 @@ jobs:
 
       - name: 결과 파일 보관 (results.json, 실패 시 스크린샷·trace)
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results
           path: test-results/
