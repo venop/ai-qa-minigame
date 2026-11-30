@@ -52,6 +52,7 @@
 
 ## git
 - 원격에 푸시할 때는 main만 푸시한다 (`--all`, `--mirror` 금지).
+  - 예외: 검증용 태그(`candidates-frozen`, `tested-build`)는 푸시한다. 태그 이름을 하나씩 지정한다 (`--tags` 금지).
 - `backup/` 브랜치는 로컬 전용이다 (예: `backup/before-history-cleanup`는 이력 정리 전 상태라 정리 전 결과 파일이 남아 있음).
 
 ## CI
