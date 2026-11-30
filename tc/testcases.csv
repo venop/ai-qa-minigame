@@ -355,10 +355,10 @@ TC-GM-014,"GD-GM-04, D-06",정수 아닌 값,예외,P3,reset → set-pity {count
 2. GET /api/state","모두 HTTP 400 {error:""INVALID_VALUE""}, pity=10 유지
 실패 응답마다 행동 전후 GET /api/state 완전 일치 (gold, gems, pity, inventory 각 항목의 id·grade·level과 개수) (GD-CUR-04)",API,Y,Y,"D-06로 확정. 1차 대상 Y로 변경 (2026-11-25): 자동화 비용이 낮고 형식 혼동은 흔한 버그 유형이라 포함. 2026-11-25 기대결과 보완: 독립 검토 R-06, 실패 응답 뒤 state 전체 유지 확인 추가 (기획 GD-CUR-04(실패 시 변화 없음) 근거로 기대결과 구체화, 실제 결과 기준 변경 아님)"
 TC-GM-015,GD-GM-05,GM 켜짐,정상,P1,GM_ENABLED=true로 서버 실행,"1. reset, give, seed, set-pity 각각 호출",모두 HTTP 200,API,Y,Y,
-TC-GM-016,GD-GM-05,GM 꺼짐 시 404,예외,P1,GM_ENABLED 없이(또는 false로) 서버 재시작 — QA가 직접 수행,"1. POST /api/gm/reset, /api/gm/give {gold:1000}, /api/gm/seed {seed:1}, /api/gm/set-pity {count:79}
+TC-GM-016,GD-GM-05,GM 꺼짐 시 404,예외,P1,"GM_ENABLED 없이(또는 false로) 켠 서버 (자동: playwright.config.ts 두 번째 webServer, GM_ENABLED=false, 포트 3001)","1. POST /api/gm/reset, /api/gm/give {gold:1000}, /api/gm/seed {seed:1}, /api/gm/set-pity {count:79}
 2. GET /api/state","1: 4개 모두 HTTP 404
-2: 재화·pity 변화 없음 (give·set-pity가 반영되지 않음)",API,N,N,"서버 재시작 필요 → 현재 자동 스위트에서 제외, 수동 실행. 7.5단계 CI에서 GM 없는 서버를 따로 띄워서 자동화할 예정"
-TC-GM-017,"GD-GM-05, D-07",GM 꺼짐 시 일반 API,경계값,P2,GD-GM-05 꺼짐 상태 서버,"1. GET /api/state, POST /api/gacha {count:1}","일반 API는 HTTP 200으로 정상 동작 (state 조회, 뽑기 차감액 = 100)",API,N,N,D-07로 확정. 서버 재시작 필요
+2: 재화·pity 변화 없음 (give·set-pity가 반영되지 않음)",API,Y,N,"7.5단계 자동화 (tests/api/gm-disabled.spec.ts, 2026-11-30). 3001 서버 예외: GM이 꺼져 reset을 못 하므로 reset 대신 시작 전후 state 비교, 3001 서버는 이 파일만 씀, TC-GM-016 → 017 순서 고정(serial). 사전조건에서 GET /api/config gmEnabled:false 확인. 이전: 서버 재시작 필요 → 수동"
+TC-GM-017,"GD-GM-05, D-07",GM 꺼짐 시 일반 API,경계값,P2,"GD-GM-05 꺼짐 상태 서버 (자동: TC-GM-016과 같은 3001 서버, 016 다음에 실행)","1. GET /api/state, POST /api/gacha {count:1}","일반 API는 HTTP 200으로 정상 동작 (state 조회, 뽑기 차감액 = 100)",API,Y,N,"D-07로 확정. 7.5단계 자동화 (tests/api/gm-disabled.spec.ts, 2026-11-30). 3001 서버 예외는 TC-GM-016 비고와 같음 (reset 대신 시작 전후 state 비교: 차감액 = 전후 젬 차이). 이전: 서버 재시작 필요 → 수동"
 TC-GM-018,"GD-GM-05, D-07",true 외 값,경계값,P3,"GM_ENABLED=TRUE, 1, yes 로 각각 서버 재시작",1. POST /api/gm/reset,"모두 HTTP 404 (소문자 ""true""일 때만 동작)",API,N,N,D-07로 확정. 서버 재시작 필요 → 수동
 TC-GM-019,"GD-GM-02, D-04",give 경계 (-1·0·1),경계값,P2,reset,"1. give {gold:-1} → GET /api/state
 2. give {gold:0, gems:0} → GET /api/state

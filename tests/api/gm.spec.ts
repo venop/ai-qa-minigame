@@ -4,7 +4,7 @@ import { expectOk, expectStateUnchanged, must, pre, softError, softOk, stateOf }
 
 /**
  * GM API 영역 테스트: reset·give(D-04)·seed(D-05)·set-pity(D-06).
- * 대상: tc/testcases.csv의 기능 GM · 검증 방식 API · 자동화 1차 대상 Y (GM 꺼진 서버 TC-GM-016~018은 수동).
+ * 대상: tc/testcases.csv의 기능 GM · 검증 방식 API · 자동화 1차 대상 Y (GM 꺼진 서버 TC-GM-016·017은 gm-disabled.spec.ts, TC-GM-018은 수동).
  * 기대값은 testcases.csv 그대로 둔다. 다르게 나오면 기대값을 고치지 않고 reports/candidates.md에 보고한다.
  * 여러 입력값을 하나의 TC에서 확인할 때는 expect.soft로 모든 값을 확인한다 (하나라도 다르면 Fail).
  *
