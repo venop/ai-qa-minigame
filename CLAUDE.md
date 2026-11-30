@@ -57,7 +57,7 @@
 
 ## CI
 - GitHub Actions(`.github/workflows/playwright.yml`)가 minigame-app `tested-build`를 받아 webServer로 서버를 켜고 `tests/api`, `tests/ui`를 실행한다. CI 결과는 참고용이고 공식 기록은 `tc/test-run.csv`다.
-- CI 토큰 `GAME_REPO_TOKEN`: minigame-app 읽기 전용, 만료 2026-12-30. 8단계 공개 전환 뒤 토큰 삭제.
+- CI 토큰 `GAME_REPO_TOKEN`: 삭제됨(2026-11-30, 공개 전환 후 Secret 삭제·PAT 폐기)
 - Job Summary 작성: `node scripts/ci-summary.ts [results.json]` (test.fail로 통과한 TC와 버그 번호 포함)
 
 ## 작업 방식
