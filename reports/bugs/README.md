@@ -10,6 +10,7 @@
   - 서버 재시작 전(16:36 전)에 한 확인은 기본 지연 서버(뽑기 응답 약 0.31초), 재시작 뒤 확인(BUG-12 재시작 경로, BUG-11 원래 규모)은 지연 0 서버(약 6ms)
   - BUG-13: `node scripts/exploration/c13-toast-after-success.ts 3`
   - 독립 검토(reports/review-7stage-bugs.md R-01·R-03) 반영 뒤 재실행: 지연 0 서버(응답 최대 17ms)에서 BUG-01~10 3회씩 → reports/bugs/raw/repro-2026-11-27_180206.json (BUG-03만 2/3, 나머지 회차별 값까지 이전과 같음, `node scripts/bugs/compare-repro.ts`로 비교), 기본 지연 서버(응답 약 0.31초)로 다시 켠 뒤 BUG-03만 3회 → reports/bugs/raw/repro-2026-11-27_180735.json (3/3, 16:21과 판정 값 같음). 지연 0의 BUG-03 차이는 BUG-03.md "환경에 따른 증상 정도 차이"
+- 7.5단계 재확인 (2026-11-30): BUG-03을 새 판정 기준(기대 결과와 하나라도 다르면 재현, 기준 커밋 `d3cc913`)으로 `GACHA_DELAY_MS` 기본 300·0 두 조건에서 3회씩 → 둘 다 3/3. reports/bugs/raw/repro-2026-11-30_104123.json, repro-2026-11-30_104204.json
 - 분류: "심은 버그 #N" = 채점 정답지와 일치. "기획 미반영" = 빌드 후 확정한 기획 결정(D-xx)이 게임에 반영되지 않음. "기획 공백" = 기획서에 규칙이 없음
 
 ## 요약 (심각도 순)
@@ -37,4 +38,7 @@
 ## 공통 환경
 - 서버: 로컬 게임 서버 http://localhost:3000, `npm run start:gm` (GM_ENABLED=true). 서버 상태는 하나뿐이라 모든 재현은 `POST /api/gm/reset`으로 시작
 - 클라이언트: API는 Node 26.13.1 fetch, 화면은 Playwright 1.65.1 Chromium 159.0.8154.6 (headless), Windows 11 Pro
-- 서버 내부 설정(뽑기 지연 등)은 블랙박스라 확인 못 함. 이번 확인에서 뽑기 응답은 약 0.31초 (BUG-03 재현에 이 지연이 필요)
+- 서버 조건 `GACHA_DELAY_MS` (뽑기 지연, 7.5단계 확인 2026-11-30: minigame-app `server.js`, 값이 없으면 기본 300ms)
+  - 기본 300: `npm run start:gm` 그대로 (뽑기 응답 약 0.31초). 7단계 16:36 전 확인과 CI(webServer)가 이 조건
+  - 0: PowerShell에서 `$env:GACHA_DELAY_MS="0"` 후 `npm run start:gm` (7단계 16:36 사용자 재시작 뒤, 응답 약 6~17ms)
+  - 7단계 당시 "블랙박스라 확인 못 함, BUG-03 재현에 이 지연이 필요"라고 적었으나 틀림: 지연 0에서도 BUG-03은 재현되고 소실 건수만 다름 (BUG-03.md "재현 확인 (7.5단계)")

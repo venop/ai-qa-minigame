@@ -1,0 +1,157 @@
+{
+  "job": "gacha-009-010",
+  "label": "recheck",
+  "scale": 3,
+  "seeded": true,
+  "startedAt": "2026-11-30T01:43:07.473Z",
+  "finishedAt": "2026-11-30T01:43:53.730Z",
+  "durationSec": 46.3,
+  "requests": 8016,
+  "msPerRequest": 5.763,
+  "tcs": [
+    "TC-GACHA-009",
+    "TC-GACHA-010"
+  ],
+  "verdicts": [
+    {
+      "tc": "TC-GACHA-009",
+      "item": "10연 A 이상 보장 위반",
+      "kind": "det",
+      "pass": true,
+      "observed": "위반 0/3006",
+      "criterion": "0건"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "1번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "247/3006 = 8.22%",
+      "criterion": "8.4~11.6%",
+      "direction": "low"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "2번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "233/3006 = 7.75%",
+      "criterion": "8.4~11.6%",
+      "direction": "low"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "3번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "239/3006 = 7.95%",
+      "criterion": "8.4~11.6%",
+      "direction": "low"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "4번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "249/3006 = 8.28%",
+      "criterion": "8.4~11.6%",
+      "direction": "low"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "5번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "243/3006 = 8.08%",
+      "criterion": "8.4~11.6%",
+      "direction": "low"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "6번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "246/3006 = 8.18%",
+      "criterion": "8.4~11.6%",
+      "direction": "low"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "7번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "229/3006 = 7.62%",
+      "criterion": "8.4~11.6%",
+      "direction": "low"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "8번째 칸 A 이상",
+      "kind": "prob",
+      "pass": true,
+      "observed": "264/3006 = 8.78%",
+      "criterion": "8.4~11.6%"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "9번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "227/3006 = 7.55%",
+      "criterion": "8.4~11.6%",
+      "direction": "low"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "10번째 칸 A 이상",
+      "kind": "prob",
+      "pass": false,
+      "observed": "1666/3006 = 55.42%",
+      "criterion": "42.1~47.6%",
+      "direction": "high"
+    },
+    {
+      "tc": "TC-GACHA-010",
+      "item": "10번째 칸 S (1~9번째 A 이상 없는 10연)",
+      "kind": "prob",
+      "pass": false,
+      "observed": "0/1406 = 0.00% (P(X≤0)=7.30e-7, P(X≥0)=1.00e+0)",
+      "criterion": "이항 정확 검정 p=0.01, 양측 꼬리마다 0.005 (α 0.01)",
+      "direction": "low"
+    }
+  ],
+  "aggregates": {
+    "tenPulls": 3006,
+    "slotAplus": [
+      247,
+      233,
+      239,
+      249,
+      243,
+      246,
+      229,
+      264,
+      227,
+      1666
+    ],
+    "slot10S": 13,
+    "violations": [],
+    "cond": {
+      "n": 1406,
+      "minN": 528,
+      "slot10S": 0
+    }
+  },
+  "baseP": {
+    "S": 0.01,
+    "A": 0.09,
+    "B": 0.3,
+    "C": 0.6
+  },
+  "grades": [
+    "S",
+    "A",
+    "B",
+    "C"
+  ]
+}

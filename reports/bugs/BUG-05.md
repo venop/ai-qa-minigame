@@ -46,6 +46,7 @@
 - TC: TC-GACHA-011 천장 S가 10번째면 그대로 S (test-run.csv Fail), TC-GACHA-010 보장 교체 위치는 10번째, TC-GACHA-012 천장 S 포함 10연은 교체 없음 (통계 1차·재검증 모두 걸려 Fail)
 - 결과 파일: reports/stats/gacha-009-010-{main,recheck}-*.json, reports/stats/gacha-012-{main,recheck}-*.json, reports/stats/c05-impact-main-2026-11-26_163528.json
 - 재현 확인 원본: reports/bugs/raw/repro-2026-11-27_162113.json
+- 7.5단계 조건부 판정(TC-GACHA-010 ③)으로 C-05 재확인 (2026-11-30, 기준 커밋 `d3cc913` 뒤 실행, `GACHA_DELAY_MS=0` 서버, 10연 3,006회): 1~9번째에 A 이상이 없는 10연의 10번째 S **0/1,386**, 재검증(새 시드) **0/1,406** (기획 기대 약 1%, 이항 정확 검정 P(X≤0)=8.9×10⁻⁷·7.3×10⁻⁷). 원본: reports/stats/gacha-009-010-main-2026-11-30_104257.json, reports/stats/gacha-009-010-recheck-2026-11-30_104353.json
 - 후보 기록: reports/candidates.md C-05
 
 ## 원인 추정 (블랙박스)
